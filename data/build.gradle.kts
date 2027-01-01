@@ -6,6 +6,7 @@ plugins {
 
 android {
     namespace = "foodies.data"
+    sourceSets.getByName("main").assets.directories.add(rootDir.resolve("catalog").path)
 }
 
 dependencies {

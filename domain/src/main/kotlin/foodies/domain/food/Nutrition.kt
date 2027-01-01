@@ -1,5 +1,8 @@
 package foodies.domain.food
 
+private const val KCAL_PER_GRAM = 4
+private const val KCAL_PER_FAT_GRAM = 9
+private const val KCAL_PER_FIBER_GRAM = 2
 private const val MILLIGRAMS_IN_100_GRAMS = 100_000L
 
 @JvmInline
@@ -27,6 +30,13 @@ data class Nutrition(
     )
 
     val wholeKcal: Int get() = milliKcal.toWhole()
+
+    val milliKcalFromMacros: Long
+        get() = KCAL_PER_GRAM * (protein.milligrams + carbs.milligrams) +
+            KCAL_PER_FAT_GRAM * fat.milligrams + KCAL_PER_FIBER_GRAM * fiber.milligrams
+
+    val totalMass: Mass
+        get() = Mass(protein.milligrams + carbs.milligrams + fat.milligrams + fiber.milligrams)
 
     operator fun plus(other: Nutrition) = Nutrition(
         milliKcal = milliKcal + other.milliKcal,

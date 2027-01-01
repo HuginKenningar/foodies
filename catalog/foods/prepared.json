@@ -1,0 +1,10 @@
+[
+  {"id": "hummus", "name": "Hummus", "category": "prepared", "unit": "g", "place": "fridge", "origin": "plant", "kcal": 237.0, "protein": 7.78, "carbs": 9.5, "fat": 17.82, "fiber": 5.5, "priceCents": 438, "source": "USDA FDC 174289"},
+  {"id": "patatas-chips", "name": "Patatas fritas de bolsa", "category": "prepared", "unit": "g", "place": "pantry", "origin": "plant", "kcal": 532.0, "protein": 6.39, "carbs": 50.73, "fat": 33.98, "fiber": 3.1, "priceCents": 600, "source": "USDA FDC 169677"},
+  {"id": "patatas-congeladas", "name": "Patatas fritas congeladas", "category": "prepared", "unit": "g", "place": "freezer", "origin": "plant", "kcal": 147.0, "protein": 2.24, "carbs": 22.91, "fat": 4.66, "fiber": 1.9, "priceCents": 307, "source": "USDA FDC 168442"},
+  {"id": "palomitas", "name": "Palomitas de maíz", "category": "prepared", "unit": "g", "place": "pantry", "origin": "plant", "kcal": 387.0, "protein": 12.94, "carbs": 63.28, "fat": 4.54, "fiber": 14.5, "priceCents": 508, "source": "USDA FDC 167959"},
+  {"id": "nuggets-pollo", "name": "Nuggets de pollo", "category": "prepared", "unit": "g", "place": "freezer", "origin": "meat", "kcal": 268.0, "protein": 12.02, "carbs": 14.49, "fat": 17.31, "fiber": 1.6, "priceCents": 520, "source": "USDA FDC 172111"},
+  {"id": "varitas-merluza", "name": "Varitas de pescado", "category": "prepared", "unit": "g", "place": "freezer", "origin": "fish", "kcal": 277.0, "protein": 11.01, "carbs": 20.16, "fat": 16.23, "fiber": 1.5, "priceCents": 750, "source": "USDA FDC 174195"},
+  {"id": "gazpacho", "name": "Gazpacho", "category": "prepared", "unit": "ml", "place": "fridge", "origin": "plant", "kcal": 41.94, "protein": 0.71, "carbs": 2.33, "fat": 3.21, "fiber": 0.97, "priceCents": 160, "source": "USDA FDC 170457 x 0.6 + 168409 x 0.12 + 170427 x 0.1 + 171413 x 0.03"},
+  {"id": "pure-patata", "name": "Puré de patata en copos", "category": "prepared", "unit": "g", "place": "pantry", "origin": "plant", "kcal": 354.0, "protein": 8.34, "carbs": 74.57, "fat": 0.41, "fiber": 6.6, "priceCents": 400, "source": "USDA FDC 170445"}
+]

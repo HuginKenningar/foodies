@@ -6,11 +6,11 @@ internal const val THOUSAND = 1000L
 
 private val decimalNumber = Regex("\\d{1,9}([.,]\\d{1,9})?")
 
-fun parseThousandths(text: String, max: Long): Long? {
+internal fun parseThousandths(text: String, range: LongRange): Long? {
     val trimmed = text.trim()
     if (!decimalNumber.matches(trimmed)) return null
     val value = trimmed.replace(',', '.').toDouble().toThousandths()
-    return value.takeIf { it in 1..max }
+    return value.takeIf { it in range }
 }
 
 internal fun Double.toThousandths(): Long = (this * THOUSAND).roundToLong()

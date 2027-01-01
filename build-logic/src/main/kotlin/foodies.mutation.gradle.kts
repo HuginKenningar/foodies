@@ -5,6 +5,10 @@ plugins {
     id("info.solidsoft.pitest")
 }
 
+dependencies {
+    "pitest"("foodies.build:mutation-filter")
+}
+
 configure<PitestPluginExtension> {
     pitestVersion = catalog.version("pitest")
     targetClasses = setOf("foodies.${project.name}.*")

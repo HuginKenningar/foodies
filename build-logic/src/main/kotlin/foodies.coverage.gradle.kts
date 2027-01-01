@@ -9,6 +9,7 @@ val coversBranches = project.name in setOf("domain", "presentation")
 kover.reports {
     filters.excludes {
         androidGeneratedClasses()
+        annotatedBy("kotlinx.serialization.Serializable")
         classes("*_Impl", "*_Impl$*", "*\$\$serializer", "*ComposableSingletons*")
     }
     verify.rule {

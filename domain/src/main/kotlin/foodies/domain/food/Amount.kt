@@ -1,7 +1,7 @@
 package foodies.domain.food
 
-private const val MAX_AMOUNT = 100_000_000L
-private const val MAX_PORTIONS = 1_000_000L
+private val amountRange = 1L..100_000_000L
+private val portionsRange = 1L..1_000_000L
 
 @JvmInline
 value class Amount(val milligrams: Long) {
@@ -16,7 +16,7 @@ value class Amount(val milligrams: Long) {
 
         fun ofPieces(pieces: Portions, pieceWeight: Amount) = pieceWeight.times(pieces)
 
-        fun parse(text: String): Amount? = parseThousandths(text, MAX_AMOUNT)?.let(::Amount)
+        fun parse(text: String): Amount? = parseThousandths(text, amountRange)?.let(::Amount)
     }
 }
 
@@ -27,6 +27,6 @@ value class Portions(val thousandths: Long) {
     companion object {
         fun of(value: Double) = Portions(value.toThousandths())
 
-        fun parse(text: String): Portions? = parseThousandths(text, MAX_PORTIONS)?.let(::Portions)
+        fun parse(text: String): Portions? = parseThousandths(text, portionsRange)?.let(::Portions)
     }
 }

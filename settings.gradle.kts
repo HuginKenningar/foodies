@@ -19,4 +19,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "foodies"
 
+includeBuild("build-logic")
+
 include(":domain", ":presentation", ":data", ":designsystem", ":app")
