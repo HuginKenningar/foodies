@@ -59,6 +59,9 @@ class FakeExerciseRepository(vararg initial: Exercise) : ExerciseRepository {
 
     override fun entriesOn(date: LocalDate) = entries.map { all -> all.filter { it.date == date } }
 
+    override fun entriesBetween(days: ClosedRange<LocalDate>) =
+        entries.map { all -> all.filter { it.date in days } }
+
     override suspend fun saveCustom(exercise: Exercise) =
         exercises.update { all -> all.filter { it.id != exercise.id } + exercise }
 

@@ -50,6 +50,8 @@ class ExerciseStorageTest {
         val saved = repository.entriesOn(monday).first().single()
         assertEquals(entry, saved.copy(id = 0))
         assertEquals(emptyList(), repository.entriesOn(monday.plusDays(1)).first())
+        assertEquals(listOf(saved), repository.entriesBetween(monday..monday).first())
+        assertEquals(emptyList(), repository.entriesBetween(monday.minusDays(2)..monday.minusDays(1)).first())
         repository.deleteEntry(saved.id)
         assertEquals(emptyList(), repository.entriesOn(monday).first())
     }

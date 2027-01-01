@@ -21,8 +21,11 @@ import foodies.designsystem.theme.FoodiesTheme
 
 data class ChartPoint(val x: Float, val y: Float)
 
-data class ChartLine(val points: List<ChartPoint>, val color: Color, val isDashed: Boolean = false)
+enum class LineStyle { SOLID, DASHED, DOTS }
 
+data class ChartLine(val points: List<ChartPoint>, val color: Color, val style: LineStyle = LineStyle.SOLID)
+
+internal val ChartHeight = 160.dp
 private val LineWidth = 2.dp
 private val Margin = 8.dp
 private val Dash = 6.dp
@@ -30,7 +33,7 @@ private val Dash = 6.dp
 @Composable
 fun LineChart(lines: List<ChartLine>, description: String, modifier: Modifier = Modifier) {
     val gridColor = FoodiesTheme.colors.cardBorder
-    Canvas(modifier.fillMaxWidth().height(160.dp).semantics { contentDescription = description }) {
+    Canvas(modifier.fillMaxWidth().height(ChartHeight).semantics { contentDescription = description }) {
         val scale = ChartScale(lines.flatMap { it.points }, size, Margin.toPx())
         listOf(0f, 0.5f, 1f).forEach { drawGridLine(gridColor, Margin.toPx() + it * (size.height - 2 * Margin.toPx())) }
         lines.forEach { drawLine(it, scale) }
@@ -58,10 +61,20 @@ private fun DrawScope.drawGridLine(color: Color, y: Float) =
 
 private fun DrawScope.drawLine(line: ChartLine, scale: ChartScale) {
     val offsets = line.points.map(scale::place)
+    if (line.style == LineStyle.DOTS) {
+        offsets.forEach { drawCircle(line.color, radius = LineWidth.toPx(), center = it) }
+    } else {
+        drawPath(offsets, line)
+    }
+}
+
+private fun DrawScope.drawPath(offsets: List<Offset>, line: ChartLine) {
     val path = Path().apply {
         offsets.forEachIndexed { index, (x, y) -> if (index == 0) moveTo(x, y) else lineTo(x, y) }
     }
-    val dash = if (line.isDashed) PathEffect.dashPathEffect(floatArrayOf(Dash.toPx(), Dash.toPx())) else null
-    drawPath(path, line.color, style = Stroke(LineWidth.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round, pathEffect = dash))
+    val isDashed = line.style == LineStyle.DASHED
+    val dash = if (isDashed) PathEffect.dashPathEffect(floatArrayOf(Dash.toPx(), Dash.toPx())) else null
+    val stroke = Stroke(LineWidth.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round, pathEffect = dash)
+    drawPath(path, line.color, style = stroke)
     drawCircle(line.color, radius = 2 * LineWidth.toPx(), center = offsets.last())
 }

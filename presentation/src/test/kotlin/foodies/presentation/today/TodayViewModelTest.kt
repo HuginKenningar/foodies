@@ -173,4 +173,16 @@ class TodayViewModelTest : ViewModelTest() {
         assertTrue(diary.stored.isEmpty())
         assertNull(state.deleted)
     }
+
+    @Test
+    fun `AC-19-1 marks the shown day as complete`() = observing(viewModel.state) {
+        viewModel.previousDay()
+        viewModel.markComplete(true)
+        assertEquals(true, viewModel.state.value.isComplete)
+        viewModel.nextDay()
+        assertEquals(false, viewModel.state.value.isComplete)
+        viewModel.previousDay()
+        viewModel.markComplete(false)
+        assertEquals(false, viewModel.state.value.isComplete)
+    }
 }

@@ -19,6 +19,9 @@ interface ExerciseDao {
     @Query("SELECT * FROM exercise_entry WHERE epochDay = :epochDay ORDER BY id")
     fun observeDay(epochDay: Long): Flow<List<ExerciseEntryEntity>>
 
+    @Query("SELECT * FROM exercise_entry WHERE epochDay BETWEEN :first AND :last ORDER BY id")
+    fun observeBetween(first: Long, last: Long): Flow<List<ExerciseEntryEntity>>
+
     @Upsert
     suspend fun upsertEntry(entry: ExerciseEntryEntity)
 

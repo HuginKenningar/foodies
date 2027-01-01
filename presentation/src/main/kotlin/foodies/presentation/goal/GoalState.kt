@@ -51,6 +51,7 @@ data class GoalState(
     val step: GoalStep = GoalStep.LOADING,
     val today: LocalDate,
     val currentWeight: Weight? = null,
+    val adjustmentKcal: Int = 0,
     val input: GoalInput = GoalInput(),
     val result: PlanResult? = null,
     val macros: MacrosInput = MacrosInput(),
@@ -68,6 +69,6 @@ data class GoalState(
         get() {
             val target = plan ?: return null
             val grams = macros.toMacros() ?: return null
-            return if (macrosExcess == 0) Goal(today, target.choice, target.kcal, grams) else null
+            return if (macrosExcess == 0) Goal(today, target.choice, target.kcal, grams, adjustmentKcal) else null
         }
 }

@@ -23,6 +23,9 @@ data class DiaryEntryEntity(
     @Embedded val nutritionPer100: NutritionColumns,
 )
 
+@Entity(tableName = "diary_day")
+data class CompleteDayEntity(@PrimaryKey val epochDay: Long)
+
 data class RecentFoodRow(val foodId: String, val amountMg: Long)
 
 internal fun DiaryEntry.toEntity() = DiaryEntryEntity(

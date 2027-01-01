@@ -17,6 +17,7 @@ import foodies.app.common.weightText
 import foodies.designsystem.component.FoodiesCard
 import foodies.designsystem.component.FoodiesIconButton
 import foodies.designsystem.component.FoodiesListItem
+import foodies.designsystem.component.FoodiesSwitchRow
 import foodies.designsystem.icon.FoodiesIcon
 import foodies.presentation.today.TodayState
 
@@ -48,6 +49,18 @@ fun WeightCard(state: TodayState, onWeight: () -> Unit) {
         stringResource(R.string.weight_on, weightText(entry.weight), dayName(entry.date, state.today))
     }
     RecordCard(R.string.weight, detail, FoodiesIcon.EDIT, R.string.record_weight, onWeight) {}
+}
+
+@Composable
+fun CompleteDayCard(isComplete: Boolean, onChange: (Boolean) -> Unit) {
+    FoodiesCard {
+        FoodiesSwitchRow(
+            title = stringResource(R.string.complete_day),
+            detail = stringResource(R.string.complete_day_detail),
+            isOn = isComplete,
+            onChange = onChange,
+        )
+    }
 }
 
 @Composable

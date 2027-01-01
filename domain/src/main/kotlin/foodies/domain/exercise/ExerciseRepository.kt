@@ -8,6 +8,8 @@ interface ExerciseRepository {
 
     fun entriesOn(date: LocalDate): Flow<List<ExerciseEntry>>
 
+    fun entriesBetween(days: ClosedRange<LocalDate>): Flow<List<ExerciseEntry>>
+
     suspend fun saveCustom(exercise: Exercise)
 
     suspend fun deleteCustom(id: ExerciseId)

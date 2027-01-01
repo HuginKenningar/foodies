@@ -80,4 +80,20 @@ class DiaryStorageTest {
         assertEquals(recent, diary.recentFoods(20).first())
         assertEquals(recent.take(1), diary.recentFoods(1).first())
     }
+
+    @Test
+    fun `AC-19-1 marks a day as complete and lists the entries between two days`() = databaseTest {
+        diary.markComplete(monday, isComplete = true)
+        diary.markComplete(monday, isComplete = true)
+        diary.markComplete(monday.plusDays(1), isComplete = true)
+        assertEquals(setOf(monday, monday.plusDays(1)), diary.completeDays.first())
+        diary.markComplete(monday, isComplete = false)
+        assertEquals(setOf(monday.plusDays(1)), diary.completeDays.first())
+        val banana = catalogFood("platano")
+        listOf(0L, 1L, 2L).forEach { day ->
+            diary.save(banana.toEntry(Amount.ofGrams(120.0), monday.plusDays(day), MealSlot.SNACK))
+        }
+        val days = diary.entriesBetween(monday..monday.plusDays(1)).first().map { it.date }
+        assertEquals(listOf(monday, monday.plusDays(1)), days)
+    }
 }

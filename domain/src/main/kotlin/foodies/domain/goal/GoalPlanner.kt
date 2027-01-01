@@ -13,8 +13,13 @@ private const val SEARCH_STEPS = 40
 private const val MAX_SEARCH_KCAL = 20_000.0
 private const val PERCENT = 100
 
-class GoalPlanner(private val body: Body, private val weight: Weight, private val today: LocalDate) {
-    private val energy = EnergyExpenditure(body, today)
+class GoalPlanner(
+    private val body: Body,
+    private val weight: Weight,
+    private val today: LocalDate,
+    adjustmentKcal: Int = 0,
+) {
+    private val energy = EnergyExpenditure(body, today, adjustmentKcal)
     private val dailyKcal = energy.dailyKcal(weight.kilos)
 
     fun evaluate(choice: GoalChoice): PlanResult {

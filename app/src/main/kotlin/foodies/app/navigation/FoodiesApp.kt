@@ -23,6 +23,7 @@ import foodies.app.profile.BodyRoute
 import foodies.app.profile.FoodEditorRoute
 import foodies.app.profile.FoodsRoute
 import foodies.app.profile.ProfileRoute
+import foodies.app.progress.ProgressRoute
 import foodies.app.today.TodayRoute
 import foodies.data.DataContainer
 import foodies.domain.profile.AppMode
@@ -71,6 +72,7 @@ private fun TabContent(tab: Tab, container: DataContainer, navigator: Navigator)
     when (tab) {
         Tab.TODAY -> TodayRoute(container, navigator)
         Tab.MENUS -> MenusRoute(container, navigator)
+        Tab.PROGRESS -> ProgressRoute(container)
         Tab.PROFILE -> ProfileRoute(container, navigator)
         else -> TabTitle(tab)
     }

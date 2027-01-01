@@ -37,6 +37,9 @@ fun weightText(weight: Weight): String = stringResource(R.string.kilos, weight.t
 fun shortDateText(date: LocalDate): String =
     date.format(DateTimeFormatter.ofPattern(stringResource(R.string.short_date_pattern), spanish))
 
+@Composable
+fun kilosText(kilos: Double): String = stringResource(R.string.kilos, "%.1f".format(spanish, kilos))
+
 fun signedKilos(kilos: Double): String = "%+.2f".format(spanish, kilos).replace('-', '−')
 
 fun signed(value: Int): String = if (value > 0) "+${groupThousands(value)}" else groupThousands(value)

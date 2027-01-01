@@ -23,13 +23,13 @@ import kotlin.test.assertTrue
 class ProfileViewModelTest : ViewModelTest() {
     private val profiles = FakeProfileRepository()
     private val weights = FakeWeightRepository()
-    private val goal = Goal(sampleToday, GoalChoice.Maintenance, 1_987, Macros(100, 200, 50))
+    private val goal = Goal(sampleToday, GoalChoice.Maintenance, 2_087, Macros(100, 200, 50), adjustmentKcal = 100)
     private val viewModel = ProfileViewModel(profiles, weights, FakeGoalRepository(goal)) { sampleToday }
     private val state get() = viewModel.state.value
 
     @Test
     fun `AC-03-1 AC-04-2 shows weight, goal and daily expenditure`() = observing(viewModel.state) {
-        assertEquals(ProfileState(sampleProfile, Weight(70_000), goal, dailyKcal = 1_987), state)
+        assertEquals(ProfileState(sampleProfile, Weight(70_000), goal, dailyKcal = 2_087), state)
         weights.delete(sampleToday)
         assertNull(state.weight)
         assertNull(state.dailyKcal)
@@ -63,5 +63,14 @@ class ProfileViewModelTest : ViewModelTest() {
         assertNull(profiles.profile.value)
         assertNull(state.goal)
         assertNull(state.dailyKcal)
+    }
+
+    @Test
+    fun `AC-04-2 shows the expenditure without a goal`() {
+        val viewModel = ProfileViewModel(profiles, weights, FakeGoalRepository()) { sampleToday }
+        observing(viewModel.state) {
+            assertNull(viewModel.state.value.goal)
+            assertEquals(1_987, viewModel.state.value.dailyKcal)
+        }
     }
 }

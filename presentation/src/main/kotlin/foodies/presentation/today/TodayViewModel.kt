@@ -40,6 +40,7 @@ data class TodayState(
     val meals: List<Meal> = emptyList<DiaryEntry>().toMeals(),
     val exercises: List<ExerciseEntry> = emptyList(),
     val weight: WeightEntry? = null,
+    val isComplete: Boolean = false,
     val deleted: DiaryEntry? = null,
     val editing: EditingEntry? = null,
     val copying: Meal? = null,
@@ -64,16 +65,24 @@ class TodayViewModel(
 
     val state: StateFlow<TodayState> = combine(view, day, person, ::stateOf).toState(viewModelScope, view.value)
 
-    private class Day(val entries: List<DiaryEntry>, val exercises: List<ExerciseEntry>)
+    private class Day(
+        val entries: List<DiaryEntry>,
+        val exercises: List<ExerciseEntry>,
+        val isComplete: Boolean,
+    )
 
     private class Person(val profile: Profile?, val goals: List<Goal>, val weights: WeightHistory)
 
-    private fun recordsOn(date: LocalDate) = combine(diary.entriesOn(date), exercises.entriesOn(date), ::Day)
+    private fun recordsOn(date: LocalDate) =
+        combine(diary.entriesOn(date), exercises.entriesOn(date), diary.completeDays) { entries, exercises, complete ->
+            Day(entries, exercises, date in complete)
+        }
 
     private fun stateOf(view: TodayState, day: Day, person: Person) = view.copy(
         summary = summaryOn(view.date, day.entries, day.exercises, person.profile, person.goals),
         meals = day.entries.toMeals(),
         exercises = day.exercises,
+        isComplete = day.isComplete,
         weight = person.weights.latestUntil(view.date),
     )
 
@@ -87,6 +96,10 @@ class TodayViewModel(
     fun nextDay() = view.update { if (it.canGoForward) it.copy(date = it.date.plusDays(1)) else it }
 
     fun goTo(date: LocalDate) = view.update { if (canRecordOn(date, it.today)) it.copy(date = date) else it }
+
+    fun markComplete(isComplete: Boolean) {
+        viewModelScope.launch { diary.markComplete(view.value.date, isComplete) }
+    }
 
     fun edit(entry: DiaryEntry) =
         view.update { it.copy(editing = TodayState.EditingEntry(entry, entry.toEditor())) }

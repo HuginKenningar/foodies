@@ -65,6 +65,7 @@ fun TodayScreen(state: TodayState, viewModel: TodayViewModel, actions: TodayActi
             items(state.meals, key = { it.slot }) { meal ->
                 MealCard(meal, actions.onAddFood, viewModel::edit, viewModel::startCopying, actions.onSaveAsMenu)
             }
+            item(key = "complete") { CompleteDayCard(state.isComplete, viewModel::markComplete) }
             item(key = "exercise") { ExerciseCard(state, actions) }
             item(key = "weight") { WeightCard(state, actions.onWeight) }
         }

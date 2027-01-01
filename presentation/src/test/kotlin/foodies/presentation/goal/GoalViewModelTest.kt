@@ -43,6 +43,15 @@ class GoalViewModelTest : ViewModelTest() {
     }
 
     @Test
+    fun `a new goal keeps the accepted adjustment`() {
+        val current = Goal(sampleToday.minusDays(1), GoalChoice.Maintenance, 2_087, Macros(1, 2, 3), adjustmentKcal = 100)
+        val goals = FakeGoalRepository(current)
+        viewModel(goals = goals).save()
+        assertEquals(2_087, goals.goals.value.last().kcal)
+        assertEquals(100, goals.goals.value.last().adjustmentKcal)
+    }
+
+    @Test
     fun `AC-09-1 does not save the first deficit until the notice is accepted`() {
         val viewModel = viewModel()
         viewModel.change { copy(isByDate = false, percent = " 10 ") }

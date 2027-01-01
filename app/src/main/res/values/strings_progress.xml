@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="period_month">30 días</string>
+    <string name="period_quarter">90 días</string>
+    <string name="period_year">1 año</string>
+    <string name="period_all">Todo</string>
+    <string name="chart_needs_weights">Para dibujar la gráfica hacen falta al menos dos pesos en este periodo. Apúntalos en «Hoy».</string>
+    <string name="chart_description">Gráfica de peso. Último peso: %1$s. Tendencia: %2$s.</string>
+    <string name="legend_weight">Peso del día</string>
+    <string name="legend_trend">Tendencia</string>
+    <string name="legend_forecast">Previsto</string>
+    <string name="see_list">Ver lista</string>
+    <string name="weight_list">Lista de pesos</string>
+    <string name="row_trend">Tendencia: %1$s</string>
+    <string name="row_trend_forecast">Tendencia: %1$s · Previsto: %2$s</string>
+    <string name="forecast_end">Previsto para el %1$s: %2$s</string>
+    <string name="averages">Medias al día</string>
+    <string name="last_days">Últimos %1$d días</string>
+    <plurals name="days_with_records">
+        <item quantity="one">%1$d día con registro</item>
+        <item quantity="other">%1$d días con registro</item>
+    </plurals>
+    <string name="no_records">Aún no hay comidas apuntadas.</string>
+    <string name="adjustment">Ajuste con tus datos</string>
+    <string name="adjustment_needs_data">Cuando haya datos suficientes de los últimos %1$d días, la aplicación calculará tu gasto real.</string>
+    <string name="complete_days_count">Días completos: %1$d de %2$d</string>
+    <string name="weights_count">Pesos: %1$d de %2$d</string>
+    <string name="observed_expenditure">Según tus registros gastas %1$s al día. La estimación era de %2$s.</string>
+    <string name="adjustment_fits">Tu objetivo se ajusta bien a tus datos.</string>
+    <string name="adjustment_unsafe">Con este gasto, tu objetivo ya no es seguro o no llega a la fecha. Revísalo en «Perfil».</string>
+    <string name="adjustment_proposal">Objetivo propuesto: %1$s al día.</string>
+    <string name="accept_adjustment">Cambiar mi objetivo</string>
+    <string name="complete_day">Día completo</string>
+    <string name="complete_day_detail">Márcalo cuando hayas apuntado todo lo que has comido.</string>
+</resources>

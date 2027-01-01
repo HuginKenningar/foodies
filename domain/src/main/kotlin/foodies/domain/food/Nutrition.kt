@@ -48,6 +48,8 @@ data class Nutrition(
 
     fun forAmount(amount: Amount) = scaled(amount.milligrams, MILLIGRAMS_IN_100_GRAMS)
 
+    fun averagedOver(days: Int) = scaled(factor = 1, days.toLong())
+
     fun forPortions(portions: Portions) = scaled(portions.thousandths, THOUSAND)
 
     private fun scaled(factor: Long, divisor: Long): Nutrition {

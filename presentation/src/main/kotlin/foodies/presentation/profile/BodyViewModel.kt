@@ -3,11 +3,8 @@ package foodies.presentation.profile
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import foodies.domain.goal.Goal
-import foodies.domain.goal.GoalPlanner
 import foodies.domain.goal.GoalRepository
-import foodies.domain.goal.PlanResult
 import foodies.domain.goal.on
-import foodies.domain.goal.proposeMacros
 import foodies.domain.profile.AppMode
 import foodies.domain.profile.Body
 import foodies.domain.profile.BodyDraft
@@ -96,9 +93,6 @@ class BodyViewModel(
     private suspend fun newGoal(body: Body): Goal? {
         val goal = goals.goals.first().on(today()) ?: return null
         val current = weights.history.first().latest ?: return null
-        val result = GoalPlanner(body, current.weight, today()).evaluate(goal.choice)
-        if (result !is PlanResult.Accepted || result.plan.kcal == goal.kcal) return null
-        val macros = proposeMacros(goal.choice.type, result.plan.kcal, current.weight, body)
-        return Goal(today(), goal.choice, result.plan.kcal, macros)
+        return goal.recalculated(body, current.weight, today())?.takeIf { it.kcal != goal.kcal }
     }
 }

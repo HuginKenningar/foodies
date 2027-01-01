@@ -65,6 +65,13 @@ class FakeDiaryRepository : DiaryRepository {
 
     override fun entriesOn(date: LocalDate) = entries.map { all -> all.filter { it.date == date } }
 
+    override fun entriesBetween(days: ClosedRange<LocalDate>) = entries.map { all -> all.filter { it.date in days } }
+
+    override val completeDays = MutableStateFlow(emptySet<LocalDate>())
+
+    override suspend fun markComplete(date: LocalDate, isComplete: Boolean) =
+        completeDays.update { if (isComplete) it + date else it - date }
+
     override fun recentFoods(limit: Int) = entries.map { all ->
         all.reversed().distinctBy { it.foodId }.take(limit).map { RecentFood(it.foodId, it.amount) }
     }

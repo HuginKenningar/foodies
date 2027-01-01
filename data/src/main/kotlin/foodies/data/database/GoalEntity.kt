@@ -1,5 +1,6 @@
 package foodies.data.database
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 import foodies.domain.goal.Goal
@@ -20,6 +21,7 @@ data class GoalEntity(
     val proteinGrams: Int,
     val carbsGrams: Int,
     val fatGrams: Int,
+    @ColumnInfo(defaultValue = "0") val adjustmentKcal: Int,
 )
 
 internal fun Goal.toEntity() = GoalEntity(
@@ -32,6 +34,7 @@ internal fun Goal.toEntity() = GoalEntity(
     proteinGrams = macros.proteinGrams,
     carbsGrams = macros.carbsGrams,
     fatGrams = macros.fatGrams,
+    adjustmentKcal = adjustmentKcal,
 )
 
 internal fun GoalEntity.toGoal() = Goal(
@@ -39,6 +42,7 @@ internal fun GoalEntity.toGoal() = Goal(
     choice = choice(),
     kcal = kcal,
     macros = Macros(proteinGrams, carbsGrams, fatGrams),
+    adjustmentKcal = adjustmentKcal,
 )
 
 private fun GoalEntity.choice(): GoalChoice {

@@ -13,6 +13,13 @@ class RoomDiaryRepository(private val dao: DiaryDao) : DiaryRepository {
     override fun entriesOn(date: LocalDate): Flow<List<DiaryEntry>> =
         dao.observeDay(date.toEpochDay()).map { rows -> rows.map(DiaryEntryEntity::toEntry) }
 
+    override fun entriesBetween(days: ClosedRange<LocalDate>): Flow<List<DiaryEntry>> =
+        dao.observeBetween(days.start.toEpochDay(), days.endInclusive.toEpochDay())
+            .map { rows -> rows.map(DiaryEntryEntity::toEntry) }
+
+    override val completeDays: Flow<Set<LocalDate>> =
+        dao.observeCompleteDays().map { days -> days.map(LocalDate::ofEpochDay).toSet() }
+
     override fun recentFoods(limit: Int): Flow<List<RecentFood>> =
         dao.observeRecent(limit).map { rows -> rows.map { RecentFood(FoodId(it.foodId), Amount(it.amountMg)) } }
 
@@ -21,4 +28,9 @@ class RoomDiaryRepository(private val dao: DiaryDao) : DiaryRepository {
     override suspend fun saveAll(entries: List<DiaryEntry>) = dao.upsert(entries.map(DiaryEntry::toEntity))
 
     override suspend fun delete(id: Long) = dao.delete(id)
+
+    override suspend fun markComplete(date: LocalDate, isComplete: Boolean) {
+        val epochDay = date.toEpochDay()
+        if (isComplete) dao.saveCompleteDay(CompleteDayEntity(epochDay)) else dao.deleteCompleteDay(epochDay)
+    }
 }

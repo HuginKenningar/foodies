@@ -15,6 +15,10 @@ class RoomExerciseRepository(private val dao: ExerciseDao) : ExerciseRepository 
     override fun entriesOn(date: LocalDate): Flow<List<ExerciseEntry>> =
         dao.observeDay(date.toEpochDay()).map { rows -> rows.map(ExerciseEntryEntity::toEntry) }
 
+    override fun entriesBetween(days: ClosedRange<LocalDate>): Flow<List<ExerciseEntry>> =
+        dao.observeBetween(days.start.toEpochDay(), days.endInclusive.toEpochDay())
+            .map { rows -> rows.map(ExerciseEntryEntity::toEntry) }
+
     override suspend fun saveCustom(exercise: Exercise) = dao.upsert(listOf(exercise.copy(source = null).toEntity()))
 
     override suspend fun deleteCustom(id: ExerciseId) = dao.deleteCustom(id.value)

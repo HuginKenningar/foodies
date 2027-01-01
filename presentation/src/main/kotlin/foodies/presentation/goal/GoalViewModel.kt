@@ -81,7 +81,13 @@ class GoalViewModel(
         val current = previous.on(today())
         person = Person(body, weight)
         hasAcceptedNotice = previous.any { it.choice.type != GoalType.MAINTENANCE }
-        mutableState.update { it.copy(step = GoalStep.EDITING, currentWeight = weight) }
+        mutableState.update { 
+            it.copy(
+                step = GoalStep.EDITING,
+                currentWeight = weight,
+                adjustmentKcal = if (current == null) 0 else current.adjustmentKcal,
+            )
+        }
         evaluate(if (current == null) GoalInput() else current.choice.toInput())
     }
 
@@ -89,7 +95,8 @@ class GoalViewModel(
 
     private fun evaluate(input: GoalInput) {
         val person = person ?: return
-        val result = input.toChoice()?.let { GoalPlanner(person.body, person.weight, today()).evaluate(it) }
+        val planner = GoalPlanner(person.body, person.weight, today(), mutableState.value.adjustmentKcal)
+        val result = input.toChoice()?.let(planner::evaluate)
         mutableState.update { it.copy(input = input, result = result, macros = macrosFor(person, result)) }
     }
 

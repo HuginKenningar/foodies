@@ -50,7 +50,7 @@ class ProfileStorageTest {
     fun `AC-13-1 a past day keeps its own goal`() = databaseTest {
         val macros = Macros(100, 200, 50)
         val first = Goal(monday, GoalChoice.Maintenance, 2_000, macros)
-        val percentage = Goal(monday.plusDays(5), GoalChoice.Percentage(GoalType.SURPLUS, 10), 2_200, macros)
+        val percentage = Goal(monday.plusDays(5), GoalChoice.Percentage(GoalType.SURPLUS, 10), 2_200, macros, adjustmentKcal = 90)
         val target = GoalChoice.TargetWeight(GoalType.DEFICIT, Weight(64_000), monday.plusDays(90))
         val last = Goal(monday.plusDays(10), target, 1_700, macros)
         listOf(last, first, percentage).forEach { goals.save(it) }

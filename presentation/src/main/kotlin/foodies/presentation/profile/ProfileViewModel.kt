@@ -53,11 +53,12 @@ class ProfileViewModel(
     private fun stateOf(stored: Profile?, history: WeightHistory, goals: List<Goal>): ProfileState {
         val profile = stored ?: Profile(AppMode.DIET)
         val weight = history.latest?.weight
-        val energy = profile.body?.let { EnergyExpenditure(it, today()) }
+        val goal = goals.on(today())
+        val energy = profile.body?.let { EnergyExpenditure(it, today(), goal?.adjustmentKcal ?: 0) }
         return ProfileState(
             profile = profile,
             weight = weight,
-            goal = goals.on(today()).takeIf { profile.body?.canHaveGoal(today()) == true },
+            goal = goal.takeIf { profile.body?.canHaveGoal(today()) == true },
             dailyKcal = weight?.let { energy?.dailyKcal(it.kilos) }?.roundToInt(),
         )
     }

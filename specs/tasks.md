@@ -329,22 +329,22 @@ Catálogo de 207 menús, menús propios y filtros.
 
 Evolución del peso y ajuste del objetivo con datos reales.
 
-- [ ] `FOOD-T-48` Calcular la tendencia y las medias.
+- [x] `FOOD-T-48` Calcular la tendencia y las medias.
   - Cumple: AC-23.1; plan §5
-  - Resultado: `domain/diary`
+  - Resultado: `domain/progress`
   - Comprobación: Unitarias y mutación
   - Depende de: T-17, T-25
-- [ ] `FOOD-T-49` Crear la gráfica de peso y su lista accesible.
+- [x] `FOOD-T-49` Crear la gráfica de peso y su lista accesible.
   - Cumple: AC-22.1, AC-22.2, AC-22.3, AC-22.4; plan §7
-  - Resultado: `designsystem/chart`
+  - Resultado: `designsystem/component`
   - Comprobación: Unitarias de escala y fechas; capturas para Hugin
   - Depende de: T-08, T-26, T-48
-- [ ] `FOOD-T-50` Crear el día completo y el ajuste del gasto observado.
+- [x] `FOOD-T-50` Crear el día completo y el ajuste del gasto observado.
   - Cumple: AC-11.1, AC-11.2, AC-11.3, AC-19.1; plan §5
-  - Resultado: `domain/goal`
+  - Resultado: `domain/progress`
   - Comprobación: Unitarias y mutación
   - Depende de: T-29, T-35, T-48
-- [ ] `FOOD-T-51` Crear la pantalla «Progreso» y probar S-05.
+- [x] `FOOD-T-51` Crear la pantalla «Progreso» y probar S-05.
   - Cumple: AC-11.3, AC-13.1, AC-19.1, AC-22.1, AC-23.1; plan §6, §9
   - Resultado: `presentation/progress`, `app/progress`
   - Comprobación: Unitarias, interfaz y recorrido S-05

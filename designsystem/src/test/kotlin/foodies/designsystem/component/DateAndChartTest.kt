@@ -47,12 +47,23 @@ class DateAndChartTest {
     @Test
     fun `chart describes and draws its lines`() {
         val points = listOf(ChartPoint(0f, 70f), ChartPoint(1f, 64f))
+        val axes = ChartAxes(top = "70 kg", bottom = "64 kg", start = "1 March", end = "2 March")
         compose.setContent {
             FoodiesTheme {
-                LineChart(listOf(ChartLine(points, Color.Blue), ChartLine(points, Color.Red, isDashed = true)), "Weight")
+                ChartFrame(LineStyle.entries.map { ChartLine(points, Color.Blue, it) }, "Weight", axes)
+                ChartLegend(listOf(LegendItem("Trend", Color.Blue)))
             }
         }
         compose.onNodeWithContentDescription("Weight").assertIsDisplayed().captureToImage()
+        listOf("70 kg", "64 kg", "1 March", "2 March", "Trend").forEach { compose.onNodeWithText(it).assertExists() }
+    }
+
+    @Test
+    fun `switch row toggles from its whole surface`() {
+        val changes = mutableListOf<Boolean>()
+        compose.setContent { FoodiesTheme { FoodiesSwitchRow("Done", "Detail", isOn = false, changes::add) } }
+        compose.onNodeWithText("Done").performClick()
+        assertEquals(listOf(true), changes)
     }
 
     @Test
