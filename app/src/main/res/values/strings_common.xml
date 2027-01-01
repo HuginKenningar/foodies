@@ -57,8 +57,8 @@
     <string name="kilos">%1$s kg</string>
     <string name="macro_of_target">%1$s de %2$s</string>
     <string name="short_date_pattern">d \'de\' MMMM \'de\' yyyy</string>
-    <string name="cost">%1$s €</string>
-    <string name="incomplete_cost">%1$s € (falta algún precio)</string>
+    <string name="cost">%1$s €</string>
+    <string name="incomplete_cost">%1$s € (falta algún precio)</string>
     <string name="name_and_count">%1$s (%2$d)</string>
     <string name="delete_question">¿Borrar %1$s?</string>
 </resources>

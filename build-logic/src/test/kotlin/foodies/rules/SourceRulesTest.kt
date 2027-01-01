@@ -66,6 +66,7 @@ class SourceRulesTest {
             listOf(Rule.FORBIDDEN_IMPORT),
             rulesBroken("data/src/main/kotlin/foodies/data/backup/A.kt", source),
         )
+        assertEquals(emptyList(), rulesBroken("app/src/main/kotlin/A.kt", "import android.net.Uri\n"))
     }
 
     @Test

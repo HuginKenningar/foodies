@@ -33,7 +33,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6
-      - run: ./gradlew coverageCheck lintDebug assembleDebug
+      - run: ./gradlew coverageCheck lintDebug packageCheck assembleDebug
       - uses: actions/upload-artifact@v7
         if: success()
         with:

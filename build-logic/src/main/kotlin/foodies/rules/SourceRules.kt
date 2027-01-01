@@ -45,6 +45,7 @@ private fun isSpanish(text: String) =
 
 private val networkPackages = listOf("java.net.", "javax.net.", "android.net.", "java.nio.channels.")
 
+private const val FILE_ADDRESS = "android.net.Uri"
 private val networkFolders = listOf("/foodies/data/sync/", "/foodies/data/products/")
 
 private fun importRule(file: SourceFile) = file.text.lines().withIndex()
@@ -54,7 +55,7 @@ private fun importRule(file: SourceFile) = file.text.lines().withIndex()
 
 private fun isForbidden(file: SourceFile, name: String): Boolean {
     val isAndroid = name.startsWith("android.") || name.startsWith("androidx.")
-    val isNetwork = networkPackages.any(name::startsWith) && networkFolders.none(file.path::contains)
+    val isNetwork = networkPackages.any(name::startsWith) && name != FILE_ADDRESS && networkFolders.none(file.path::contains)
     return isNetwork || when (file.module) {
         "domain" -> isAndroid
         "presentation" -> isAndroid && !name.startsWith("androidx.lifecycle.")
