@@ -41,7 +41,7 @@ class FoodsJourneyTest {
         app.tap("Crear «Quinoto de prueba»")
         fillNutrition()
         app.tap("Guardar")
-        app.tap("Por 100 g", substring = true)
+        app.tap("Quinoto de prueba")
         app.tap("Guardar")
         app.doesNotSee("Añadir alimento")
         app.sees("Quinoto de prueba")
