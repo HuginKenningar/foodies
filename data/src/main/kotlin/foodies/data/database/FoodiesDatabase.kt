@@ -8,6 +8,8 @@ import androidx.room3.RoomDatabase
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import kotlinx.coroutines.Dispatchers
 
+internal const val DATABASE_VERSION = 6
+
 @Database(
     entities = [
         FoodEntity::class, FoodPriceEntity::class, CatalogStateEntity::class, DiaryEntryEntity::class,
@@ -16,8 +18,9 @@ import kotlinx.coroutines.Dispatchers
         MenuEntity::class, MenuIngredientEntity::class, CompleteDayEntity::class,
         MemberEntity::class, AttendanceEntity::class, PlannedMealEntity::class, FamilyGroupEntity::class,
         SyncPeerEntity::class, PantryItemEntity::class, PantryDeductionEntity::class, ScannedProductEntity::class,
+        BackupStateEntity::class,
     ],
-    version = 6,
+    version = DATABASE_VERSION,
     autoMigrations = [
         AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4),
         AutoMigration(from = 4, to = 5), AutoMigration(from = 5, to = 6),
@@ -43,6 +46,8 @@ abstract class FoodiesDatabase : RoomDatabase() {
     abstract fun pantryDao(): PantryDao
 
     abstract fun productDao(): ProductDao
+
+    abstract fun backupDao(): BackupDao
 
     companion object {
         fun open(context: Context, name: String): FoodiesDatabase =

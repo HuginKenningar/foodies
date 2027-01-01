@@ -1,6 +1,7 @@
 package foodies.data
 
 import android.content.Context
+import foodies.data.backup.DatabaseBackup
 import foodies.data.catalog.CatalogLoader
 import foodies.data.database.FoodiesDatabase
 import foodies.data.database.RoomDiaryRepository
@@ -18,6 +19,7 @@ import foodies.data.products.OpenFoodFacts
 import foodies.data.sync.CodeVault
 import foodies.data.sync.NsdPeerFinder
 import foodies.data.sync.WifiFamilySync
+import foodies.domain.backup.BackupRepository
 import foodies.domain.diary.DiaryRepository
 import foodies.domain.exercise.ExerciseRepository
 import foodies.domain.food.FoodRepository
@@ -48,6 +50,8 @@ class DataContainer(private val context: Context) {
     val productCatalog: ProductCatalog = OpenFoodFacts()
     val family: FamilyLinkRepository = RoomFamilyLinkRepository(database.familyLinkDao(), household, CodeVault())
     val sync: FamilySync = WifiFamilySync(family, household, NsdPeerFinder(context))
+
+    val backup: BackupRepository = DatabaseBackup(context, database, ::loadCatalog)
 
     suspend fun loadCatalog() {
         val version = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime

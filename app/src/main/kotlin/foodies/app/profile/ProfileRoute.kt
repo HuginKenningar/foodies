@@ -42,6 +42,7 @@ fun ProfileRoute(container: DataContainer, navigator: Navigator) {
         if (state.isDiet) GoalCard(state, navigator)
         CatalogCard(state.isDiet, navigator)
         SettingsCard(state, viewModel)
+        BackupCard(container)
     }
 }
 

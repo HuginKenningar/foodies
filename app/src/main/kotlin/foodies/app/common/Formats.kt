@@ -30,7 +30,7 @@ fun groupThousands(value: Int): String {
 }
 
 @Composable
-private fun longDateText(date: LocalDate): String =
+fun longDateText(date: LocalDate): String =
     date.format(DateTimeFormatter.ofPattern(stringResource(R.string.long_date_pattern), spanish))
         .replaceFirstChar { it.uppercase(spanish) }
 

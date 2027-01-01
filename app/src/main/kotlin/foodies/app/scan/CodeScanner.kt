@@ -12,6 +12,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.google.zxing.BarcodeFormat
 import foodies.designsystem.theme.CardShape
@@ -24,7 +25,7 @@ fun CodeScanner(formats: List<BarcodeFormat>, onCode: (String) -> Unit, modifier
     val controller = remember { LifecycleCameraController(context) }
     DisposableEffect(controller) {
         val executor = Executors.newSingleThreadExecutor()
-        val analyzer = CodeAnalyzer(formats) { code -> context.mainExecutor.execute { onCode(code) } }
+        val analyzer = CodeAnalyzer(formats) { code -> ContextCompat.getMainExecutor(context).execute { onCode(code) } }
         controller.setImageAnalysisAnalyzer(executor, analyzer)
         controller.bindToLifecycle(owner)
         onDispose {

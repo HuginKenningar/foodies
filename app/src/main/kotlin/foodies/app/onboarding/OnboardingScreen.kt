@@ -14,13 +14,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import foodies.app.R
 import foodies.app.common.Note
 import foodies.app.common.ScreenColumn
+import foodies.app.profile.BackupResult
 import foodies.app.profile.BodyRoute
+import foodies.app.profile.rememberRestoreLauncher
 import foodies.data.DataContainer
 import foodies.designsystem.component.FoodiesCard
 import foodies.designsystem.component.FoodiesListItem
+import foodies.presentation.profile.BackupViewModel
 
 @Composable
 fun OnboardingScreen(container: DataContainer, onOnlyMeals: () -> Unit) {
@@ -28,12 +33,12 @@ fun OnboardingScreen(container: DataContainer, onOnlyMeals: () -> Unit) {
     if (wantsDiet) {
         BodyRoute(container, onBack = { wantsDiet = false }, onDone = {}, Modifier.safeDrawingPadding())
     } else {
-        ModeChoice(onDiet = { wantsDiet = true }, onOnlyMeals)
+        ModeChoice(container, onDiet = { wantsDiet = true }, onOnlyMeals)
     }
 }
 
 @Composable
-private fun ModeChoice(onDiet: () -> Unit, onOnlyMeals: () -> Unit) {
+private fun ModeChoice(container: DataContainer, onDiet: () -> Unit, onOnlyMeals: () -> Unit) {
     ScreenColumn(Modifier.safeDrawingPadding()) {
         Text(
             text = stringResource(R.string.welcome),
@@ -55,6 +60,18 @@ private fun ModeChoice(onDiet: () -> Unit, onOnlyMeals: () -> Unit) {
                 detail = stringResource(R.string.mode_meals_detail),
             )
         }
+        RestoreChoice(container)
         Note(stringResource(R.string.privacy_note))
+    }
+}
+
+@Composable
+private fun RestoreChoice(container: DataContainer) {
+    val viewModel = viewModel { BackupViewModel(container.backup) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val restore = rememberRestoreLauncher(viewModel)
+    FoodiesCard {
+        FoodiesListItem(stringResource(R.string.restore_backup), { restore.launch(arrayOf("*/*")) })
+        BackupResult(state)
     }
 }

@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 6,
-    "identityHash": "12b5830aa7875df1cf6321cf78bc239f",
+    "identityHash": "4e3ccafc9ac7bcdecf23e5357021ae6f",
     "entities": [
       {
         "tableName": "food",
@@ -993,11 +993,35 @@
             "barcode"
           ]
         }
+      },
+      {
+        "tableName": "backup_state",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `epochDay` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "epochDay",
+            "columnName": "epochDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '12b5830aa7875df1cf6321cf78bc239f')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4e3ccafc9ac7bcdecf23e5357021ae6f')"
     ]
   }
 }

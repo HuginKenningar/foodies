@@ -9,11 +9,17 @@ import foodies.designsystem.component.FoodiesButton
 import foodies.designsystem.component.FoodiesSheet
 
 @Composable
-fun ConfirmSheet(title: String, consequence: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
+fun ConfirmSheet(
+    title: String,
+    consequence: String,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+    action: String = stringResource(R.string.confirm),
+) {
     FoodiesSheet(title, stringResource(R.string.close), onDismiss, scrolls = true) {
         Note(consequence)
         FoodiesButton(
-            text = stringResource(R.string.confirm),
+            text = action,
             onClick = {
                 onDismiss()
                 onConfirm()
