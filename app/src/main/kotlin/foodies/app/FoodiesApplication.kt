@@ -14,6 +14,7 @@ class FoodiesApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        scope.launch { container.loadCatalog() }
+        val ready = container
+        scope.launch { ready.loadCatalog() }
     }
 }

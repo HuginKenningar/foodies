@@ -74,4 +74,22 @@ class NetworkTest {
         job.join()
         assertTrue(failures.single() is IOException)
     }
+
+    @Test
+    fun `keeps searching whatever Android says about the announcement`() = runTest(UnconfinedTestDispatcher()) {
+        val job = launch { finder.find(ownPort = 5_000).collect {} }
+        discoveries.single().apply {
+            onDiscoveryStarted(SERVICE_TYPE)
+            onStopDiscoveryFailed(SERVICE_TYPE, 1)
+            onDiscoveryStopped(SERVICE_TYPE)
+        }
+        Registration().apply {
+            onServiceRegistered(service("one"))
+            onRegistrationFailed(service("one"), 1)
+            onUnregistrationFailed(service("one"), 1)
+            onServiceUnregistered(service("one"))
+        }
+        assertTrue(job.isActive)
+        job.cancel()
+    }
 }

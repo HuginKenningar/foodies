@@ -63,7 +63,7 @@ class NsdPeerFinder(context: Context) : PeerFinder {
 
 private class ServiceEvent(val service: NsdServiceInfo, val isLost: Boolean)
 
-private class Registration : NsdManager.RegistrationListener {
+internal class Registration : NsdManager.RegistrationListener {
     override fun onServiceRegistered(service: NsdServiceInfo) = Unit
 
     override fun onRegistrationFailed(service: NsdServiceInfo, errorCode: Int) = Unit

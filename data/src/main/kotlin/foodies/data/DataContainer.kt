@@ -34,7 +34,9 @@ import foodies.domain.product.ProductRepository
 import foodies.domain.profile.ProfileRepository
 import foodies.domain.weight.WeightRepository
 
-class DataContainer(private val context: Context) {
+class DataContainer(context: Context) {
+    private val assets = context.assets
+    private val installedAt = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
     private val database = FoodiesDatabase.open(context, "foodies.db")
 
     val foods: FoodRepository = RoomFoodRepository(database.foodDao())
@@ -54,7 +56,6 @@ class DataContainer(private val context: Context) {
     val backup: BackupRepository = DatabaseBackup(context, database, ::loadCatalog)
 
     suspend fun loadCatalog() {
-        val version = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
-        CatalogLoader(context.assets, database).loadIfNeeded(version)
+        CatalogLoader(assets, database).loadIfNeeded(installedAt)
     }
 }
