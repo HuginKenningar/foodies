@@ -25,6 +25,8 @@ data class FoodEditorState(
     val isNew: Boolean,
     val showsErrors: Boolean = false,
     val isDone: Boolean = false,
+    val isUsedInMenu: Boolean = false,
+    val isLoading: Boolean = false,
 ) {
     val errors: Map<FoodField, FieldError> get() = if (showsErrors) draft.errors() else emptyMap()
 }
@@ -36,7 +38,13 @@ class FoodEditorViewModel(
     private val newId: () -> String = { UUID.randomUUID().toString() },
 ) : ViewModel() {
     private val mutableState =
-        MutableStateFlow(FoodEditorState(FoodDraft().with(FoodField.NAME, initialName), isNew = foodId == null))
+        MutableStateFlow(
+            FoodEditorState(
+                draft = FoodDraft().with(FoodField.NAME, initialName),
+                isNew = foodId == null,
+                isLoading = foodId != null,
+            ),
+        )
 
     val state: StateFlow<FoodEditorState> = mutableState.asStateFlow()
 
@@ -60,25 +68,25 @@ class FoodEditorViewModel(
             mutableState.update { it.copy(showsErrors = true) }
             return
         }
-        finishAfter { repository.saveCustom(food) }
+        viewModelScope.launch {
+            repository.saveCustom(food)
+            mutableState.update { it.copy(isDone = true) }
+        }
     }
 
     fun delete() {
-        if (foodId != null) finishAfter { repository.deleteCustom(foodId) }
+        if (foodId == null) return
+        viewModelScope.launch {
+            val isDeleted = repository.deleteCustom(foodId)
+            mutableState.update { it.copy(isDone = isDeleted, isUsedInMenu = !isDeleted) }
+        }
     }
 
     private suspend fun load(id: FoodId) {
         val food = repository.foods.first().first { it.id == id }
-        updateDraft { food.toDraft() }
+        mutableState.update { it.copy(draft = food.toDraft(), isLoading = false) }
     }
 
     private fun updateDraft(change: (FoodDraft) -> FoodDraft) =
         mutableState.update { it.copy(draft = change(it.draft)) }
-
-    private fun finishAfter(action: suspend () -> Unit) {
-        viewModelScope.launch {
-            action()
-            mutableState.update { it.copy(isDone = true) }
-        }
-    }
 }

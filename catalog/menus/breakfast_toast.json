@@ -1,0 +1,92 @@
+[
+  {"id": "tostada-tomate", "name": "Tostada con tomate y aceite", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"pan-integral": 70, "tomate": 80, "aceite": 8, "sal": 0.5},
+   "steps": [
+     "Tuesta el pan.",
+     "Ralla el tomate y repártelo por encima.",
+     "Termina con el aceite y la sal."]},
+  {"id": "tostada-aguacate-huevo", "name": "Tostada de aguacate y huevo", "slots": ["breakfast", "dinner"], "minutes": 10,
+   "ingredients": {"pan-integral": 70, "aguacate": 70, "huevo": 55, "limon": 5, "aceite": 4, "sal": 0.5},
+   "steps": [
+     "Tuesta el pan y haz el huevo a la plancha con el aceite.",
+     "Aplasta el aguacate con el limón y la sal.",
+     "Unta el aguacate y pon el huevo encima."]},
+  {"id": "tostada-jamon-tomate", "name": "Tostada con tomate y jamón serrano", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"barra-pan": 70, "tomate": 70, "jamon-serrano": 30, "aceite": 6},
+   "steps": [
+     "Tuesta el pan y ralla el tomate.",
+     "Reparte el tomate y el aceite.",
+     "Coloca el jamón por encima."]},
+  {"id": "tostada-queso-fresco-miel", "name": "Tostada de queso fresco y miel", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"pan-integral": 60, "queso-fresco": 70, "miel": 10, "nueces": 8},
+   "steps": [
+     "Tuesta el pan.",
+     "Coloca el queso en lonchas.",
+     "Añade la miel y las nueces picadas."]},
+  {"id": "tostada-requeson-fresas", "name": "Tostada de requesón y fresas", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"pan-integral": 60, "requeson": 80, "fresas": 80, "miel": 6},
+   "steps": [
+     "Tuesta el pan y unta el requesón.",
+     "Corta las fresas y repártelas.",
+     "Añade la miel."]},
+  {"id": "tostada-salmon", "name": "Tostada de salmón ahumado y queso crema", "slots": ["breakfast", "dinner"], "minutes": 5,
+   "ingredients": {"pan-centeno": 70, "queso-crema": 25, "salmon-ahumado": 45, "pepino": 40, "eneldo": 0.5},
+   "steps": [
+     "Tuesta el pan y unta el queso crema.",
+     "Coloca el pepino en rodajas finas y el salmón.",
+     "Termina con el eneldo."]},
+  {"id": "tostada-cacahuete-platano", "name": "Tostada de crema de cacahuete y plátano", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"pan-integral": 60, "crema-cacahuete": 18, "platano": 80, "canela": 0.3},
+   "steps": [
+     "Tuesta el pan y unta la crema de cacahuete.",
+     "Coloca el plátano en rodajas.",
+     "Espolvorea la canela."]},
+  {"id": "tostada-hummus-tomate", "name": "Tostada de hummus y cherry", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"pan-integral": 70, "hummus": 50, "cherry": 70, "pimenton": 0.3, "aceite": 3},
+   "steps": [
+     "Tuesta el pan y unta el hummus.",
+     "Añade los tomates cherry cortados.",
+     "Termina con el pimentón y el aceite."]},
+  {"id": "tostada-pavo-queso", "name": "Tostada de pavo y queso", "slots": ["breakfast", "snack"], "minutes": 7,
+   "ingredients": {"pan-molde": 56, "pechuga-pavo-fiambre": 45, "queso-lonchas": 20, "tomate": 50},
+   "steps": [
+     "Tuesta el pan.",
+     "Pon el pavo y el queso, y calienta hasta que se funda.",
+     "Añade el tomate en rodajas."]},
+  {"id": "tostada-sardinas", "name": "Tostada de sardinas y tomate", "slots": ["breakfast", "dinner"], "minutes": 5,
+   "ingredients": {"pan-centeno": 70, "sardinas-lata": 60, "tomate": 80, "perejil": 2, "limon": 5},
+   "steps": [
+     "Tuesta el pan y ralla el tomate por encima.",
+     "Coloca las sardinas escurridas.",
+     "Añade el limón y el perejil."]},
+  {"id": "tostada-mantequilla-mermelada", "name": "Tostadas con mantequilla y mermelada", "slots": ["breakfast"], "minutes": 5,
+   "ingredients": {"barra-pan": 70, "mantequilla": 10, "mermelada": 25, "leche-semi": 200},
+   "steps": [
+     "Tuesta el pan.",
+     "Unta la mantequilla y la mermelada.",
+     "Sirve con el vaso de leche."]},
+  {"id": "tostada-ricotta-pera", "name": "Tostada de ricotta, pera y nueces", "slots": ["breakfast", "snack"], "minutes": 6,
+   "ingredients": {"pan-integral": 60, "ricotta": 60, "pera": 90, "nueces": 8, "miel": 6},
+   "steps": [
+     "Tuesta el pan y unta la ricotta.",
+     "Corta la pera en láminas y colócala encima.",
+     "Termina con las nueces y la miel."]},
+  {"id": "sandwich-mixto", "name": "Sándwich mixto a la plancha", "slots": ["breakfast", "snack", "dinner"], "minutes": 8,
+   "ingredients": {"pan-molde": 56, "jamon-cocido": 40, "queso-lonchas": 30, "mantequilla": 5},
+   "steps": [
+     "Rellena el pan con el jamón y el queso.",
+     "Unta la mantequilla por fuera.",
+     "Dora a la plancha 2 minutos por cada lado."]},
+  {"id": "bagel-huevo-queso", "name": "Bagel de huevo y queso", "slots": ["breakfast"], "minutes": 10,
+   "ingredients": {"bagel": 85, "huevo": 55, "queso-lonchas": 20, "espinacas": 20, "aceite": 4, "sal": 0.5},
+   "steps": [
+     "Abre y tuesta el bagel.",
+     "Haz el huevo a la plancha con el aceite y la sal.",
+     "Monta el bagel con las espinacas, el huevo y el queso."]},
+  {"id": "bocadillo-tortilla-francesa", "name": "Bocadillo de tortilla francesa", "slots": ["breakfast", "dinner"], "minutes": 10,
+   "ingredients": {"barra-pan": 90, "huevo": 110, "tomate": 50, "aceite": 6, "sal": 0.8},
+   "steps": [
+     "Bate los huevos con la sal y cuaja la tortilla en el aceite.",
+     "Ralla el tomate sobre el pan abierto.",
+     "Rellena con la tortilla."]}
+]

@@ -1,0 +1,36 @@
+[
+  {"id": "quinoa-feta", "name": "Ensalada templada de quinoa y feta", "slots": ["lunch", "dinner"], "minutes": 25,
+   "ingredients": {"quinoa": 65, "feta": 40, "pepino": 60, "cherry": 80, "aceitunas-negras": 20, "limon": 25, "aceite": 10, "oregano": 0.5, "sal": 1},
+   "steps": [
+     "Lava la quinoa y cuécela 15 minutos en el doble de agua. Escurre y deja templar.",
+     "Corta el pepino y los cherry.",
+     "Mezcla todo con las aceitunas y el feta.",
+     "Aliña con zumo de limón, aceite, orégano y sal."]},
+  {"id": "ensalada-garbanzos", "name": "Ensalada de garbanzos y atún", "slots": ["lunch"], "minutes": 10,
+   "ingredients": {"garbanzos": 150, "atun": 60, "tomate": 100, "pimiento-verde": 40, "cebolla-roja": 30, "aceite": 10, "vinagre": 5, "sal": 1},
+   "steps": [
+     "Enjuaga y escurre los garbanzos.",
+     "Pica el tomate, el pimiento y la cebolla.",
+     "Mezcla con el atún escurrido y aliña con aceite, vinagre y sal."]},
+  {"id": "ensalada-lentejas", "name": "Ensalada de lentejas y feta", "slots": ["lunch"], "minutes": 10,
+   "ingredients": {"lentejas-cocidas": 150, "feta": 40, "cherry": 80, "zanahoria": 40, "canonigos": 25, "aceite": 10, "vinagre": 5, "mostaza": 5, "sal": 1},
+   "steps": [
+     "Enjuaga y escurre las lentejas.",
+     "Ralla la zanahoria y parte los cherry.",
+     "Bate aceite, vinagre, una puntita de mostaza y sal.",
+     "Mezcla todo y termina con el feta y los canónigos."]},
+  {"id": "ensalada-cesar", "name": "Ensalada César con pollo", "slots": ["lunch", "dinner"], "minutes": 20,
+   "ingredients": {"pollo-pechuga": 110, "lechuga": 120.0, "picatostes": 20, "grana": 15, "yogur": 40, "mostaza": 5, "limon": 15, "ajo": 2, "aceite": 10, "sal": 1},
+   "steps": [
+     "Haz el pollo a la plancha hasta que no quede rosa por dentro y córtalo en tiras.",
+     "Para la salsa, mezcla yogur, mostaza, limón, ajo picado, la mitad del queso y aceite.",
+     "Trocea la lechuga y mézclala con la salsa.",
+     "Añade los picatostes, el pollo y el resto del queso."]},
+  {"id": "ensalada-cabra", "name": "Ensalada de queso de cabra y nueces", "slots": ["lunch", "dinner"], "minutes": 10,
+   "ingredients": {"queso-cabra": 60, "canonigos": 50, "manzana": 70, "nueces": 20, "barra-pan": 50, "miel": 7, "vinagre": 5, "aceite": 8, "sal": 1},
+   "steps": [
+     "Tuesta rebanadas de pan con el queso de cabra encima, en el horno o la sartén tapada.",
+     "Corta la manzana en láminas y mézclala con los canónigos y las nueces.",
+     "Aliña con aceite, vinagre y un poco de miel.",
+     "Coloca las tostas de queso encima."]}
+]

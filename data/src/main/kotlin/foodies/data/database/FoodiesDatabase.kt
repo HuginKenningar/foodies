@@ -13,9 +13,10 @@ import kotlinx.coroutines.Dispatchers
         FoodEntity::class, FoodPriceEntity::class, CatalogStateEntity::class, DiaryEntryEntity::class,
         ProfileEntity::class, GoalEntity::class, WeightEntity::class,
         ExerciseEntity::class, ExerciseEntryEntity::class,
+        MenuEntity::class, MenuIngredientEntity::class,
     ],
-    version = 2,
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    version = 3,
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 abstract class FoodiesDatabase : RoomDatabase() {
     abstract fun foodDao(): FoodDao
@@ -27,6 +28,8 @@ abstract class FoodiesDatabase : RoomDatabase() {
     abstract fun weightDao(): WeightDao
 
     abstract fun exerciseDao(): ExerciseDao
+
+    abstract fun menuDao(): MenuDao
 
     companion object {
         fun open(context: Context, name: String): FoodiesDatabase =

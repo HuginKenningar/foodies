@@ -40,7 +40,7 @@ fun AddFoodSheet(state: AddFoodState, viewModel: AddFoodViewModel, onCreateFood:
 private fun MeasureChips(editor: AmountEditor, onMeasureInPieces: (Boolean) -> Unit) {
     if (editor.piece == null) return
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FoodiesChip(stringResource(R.string.pieces), editor.inPieces, { onMeasureInPieces(true) })
+        FoodiesChip(stringResource(pieceLabel(editor)), editor.inPieces, { onMeasureInPieces(true) })
         FoodiesChip(editor.unit.symbol(), !editor.inPieces, { onMeasureInPieces(false) })
     }
 }

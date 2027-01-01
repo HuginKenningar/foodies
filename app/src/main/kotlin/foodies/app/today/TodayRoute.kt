@@ -12,6 +12,7 @@ import foodies.app.exercise.ExerciseSheet
 import foodies.app.navigation.ExercisesDestination
 import foodies.app.navigation.FoodEditorDestination
 import foodies.app.navigation.GoalDestination
+import foodies.app.navigation.MenuEditorDestination
 import foodies.app.navigation.Navigator
 import foodies.app.weight.WeightSheet
 import foodies.presentation.diary.AddFoodViewModel
@@ -24,7 +25,7 @@ fun TodayRoute(container: DataContainer, navigator: Navigator) {
     val today = viewModel { 
         TodayViewModel(container.diary, container.exercises, container.weights, container.profile, container.goals)
     }
-    val addFood = viewModel { AddFoodViewModel(container.foods, container.diary) }
+    val addFood = viewModel { AddFoodViewModel(container.foods, container.menus, container.diary) }
     val weight = viewModel { WeightViewModel(container.weights) }
     val addExercise = viewModel { AddExerciseViewModel(container.exercises, container.weights) }
     val state by today.state.collectAsStateWithLifecycle()
@@ -35,6 +36,9 @@ fun TodayRoute(container: DataContainer, navigator: Navigator) {
         viewModel = today,
         actions = TodayActions(
             onAddFood = { slot -> addFood.open(state.date, slot) },
+            onSaveAsMenu = { slot ->
+                navigator.open(MenuEditorDestination(epochDay = state.date.toEpochDay(), slot = slot))
+            },
             onCreateGoal = { navigator.open(GoalDestination) },
             onWeight = { weight.open(state.date) },
             onAddExercise = { addExercise.open(state.date) },

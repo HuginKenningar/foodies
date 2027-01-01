@@ -100,4 +100,29 @@ class FoodsJourneyTest {
         app.tap("Volver")
         app.sees("Crea alimentos propios", substring = true)
     }
+
+    @Test
+    fun `keeps an own food while a menu uses it`() {
+        openFoods()
+        app.tap("Crear alimento")
+        app.write("Nombre", "Pan de casa")
+        fillNutrition()
+        app.tap("Guardar")
+        app.sees("Alimentos y precios")
+        app.tap("Menús")
+        app.tap("Crear menú")
+        app.write("Nombre", "Tostada de casa")
+        app.tap("Añadir ingrediente")
+        app.write("Buscar alimento", "Pan de casa")
+        app.tap("Pan de casa")
+        app.write("Pan de casa", "50")
+        app.tap("Guardar")
+        app.sees("Por ración")
+        openFoods()
+        app.write("Buscar alimento", "Pan de casa")
+        app.tap("Pan de casa")
+        app.tap("Borrar alimento")
+        app.tap("Borrar")
+        app.sees("Este alimento está en un menú tuyo", substring = true)
+    }
 }

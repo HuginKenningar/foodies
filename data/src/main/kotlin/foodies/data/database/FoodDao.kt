@@ -20,8 +20,13 @@ interface FoodDao {
     @Upsert
     suspend fun upsert(foods: List<FoodEntity>)
 
-    @Query("DELETE FROM food WHERE id = :id AND source IS NULL")
-    suspend fun deleteCustom(id: String)
+    @Query(
+        """
+        DELETE FROM food WHERE id = :id AND source IS NULL
+            AND NOT EXISTS (SELECT 1 FROM menu_ingredient WHERE foodId = :id)
+        """,
+    )
+    suspend fun deleteCustom(id: String): Int
 
     @Upsert
     suspend fun upsertPrice(price: FoodPriceEntity)

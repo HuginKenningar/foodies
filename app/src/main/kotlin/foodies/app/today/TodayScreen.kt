@@ -37,6 +37,7 @@ private val ListPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 96.
 
 class TodayActions(
     val onAddFood: (MealSlot?) -> Unit,
+    val onSaveAsMenu: (MealSlot) -> Unit,
     val onCreateGoal: () -> Unit,
     val onWeight: () -> Unit,
     val onAddExercise: () -> Unit,
@@ -62,7 +63,7 @@ fun TodayScreen(state: TodayState, viewModel: TodayViewModel, actions: TodayActi
             item(key = "day") { DayHeader(state, viewModel) }
             item(key = "summary") { SummaryCard(state.summary, actions.onCreateGoal) }
             items(state.meals, key = { it.slot }) { meal ->
-                MealCard(meal, actions.onAddFood, viewModel::edit, viewModel::startCopying)
+                MealCard(meal, actions.onAddFood, viewModel::edit, viewModel::startCopying, actions.onSaveAsMenu)
             }
             item(key = "exercise") { ExerciseCard(state, actions) }
             item(key = "weight") { WeightCard(state, actions.onWeight) }

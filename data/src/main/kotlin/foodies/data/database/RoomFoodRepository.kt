@@ -12,7 +12,7 @@ class RoomFoodRepository(private val dao: FoodDao) : FoodRepository {
 
     override suspend fun saveCustom(food: Food) = dao.upsert(listOf(food.copy(source = null).toEntity()))
 
-    override suspend fun deleteCustom(id: FoodId) = dao.deleteCustom(id.value)
+    override suspend fun deleteCustom(id: FoodId): Boolean = dao.deleteCustom(id.value) > 0
 
     override suspend fun changePrice(id: FoodId, price: Price) =
         dao.upsertPrice(FoodPriceEntity(id.value, price.centsPerKilo))

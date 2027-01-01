@@ -27,8 +27,10 @@ fun BodyRoute(container: DataContainer, onBack: () -> Unit, onDone: () -> Unit, 
     LaunchedEffect(state.isDone) { if (state.isDone) onDone() }
     ScreenColumn(modifier) {
         ScreenHeader(stringResource(R.string.body_data), stringResource(R.string.back), onBack)
-        BodyForm(state, viewModel)
-        FoodiesButton(stringResource(R.string.save), viewModel::save, Modifier.fillMaxWidth())
+        if (!state.isLoading) {
+            BodyForm(state, viewModel)
+            FoodiesButton(stringResource(R.string.save), viewModel::save, Modifier.fillMaxWidth())
+        }
     }
     state.proposal?.let { ProposalSheet(it, viewModel) }
 }

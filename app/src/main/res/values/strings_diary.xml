@@ -21,11 +21,12 @@
     <string name="add_food">Añadir alimento</string>
     <string name="search_food">Buscar alimento</string>
     <string name="recents">Recientes</string>
-    <string name="no_recents">Escribe el nombre de un alimento. Aquí verás los últimos que uses.</string>
+    <string name="no_recents">Escribe el nombre de un alimento o de un menú. Aquí verás los últimos que uses.</string>
     <string name="no_results">No hay ningún alimento con ese nombre.</string>
     <string name="create_food_named">Crear «%1$s»</string>
     <string name="last_amount">Última vez: %1$s</string>
     <string name="another_food">Otro alimento</string>
     <string name="amount">Cantidad</string>
     <string name="amount_error">Escribe una cantidad mayor que cero.</string>
+    <string name="save_as_menu">Guardar como menú</string>
 </resources>

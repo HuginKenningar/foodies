@@ -9,6 +9,8 @@ private val priceRange = 1L..10_000_000L
 
 fun Amount.toText(): String = decimalText(milligrams, THOUSANDTHS_DECIMALS)
 
+fun Portions.toText(): String = decimalText(thousandths, THOUSANDTHS_DECIMALS)
+
 fun Mass.toText(): String = decimalText(milligrams, THOUSANDTHS_DECIMALS)
 
 fun Price.toText(): String = decimalText(centsPerKilo.toLong(), CENT_DECIMALS)

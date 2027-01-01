@@ -43,6 +43,12 @@ class AmountTest {
     }
 
     @Test
+    fun `AC-14-3 expresses an amount in pieces`() {
+        assertEquals(Portions.of(1.5), Amount.ofGrams(90.0).inPieces(Amount.ofGrams(60.0)))
+        assertEquals("1,5", Portions.of(1.5).toText())
+    }
+
+    @Test
     fun `exposes grams and portions as decimals`() {
         assertEquals(82.5, Amount.ofGrams(82.5).grams)
         assertEquals(1.5, Portions.of(1.5).value)

@@ -15,6 +15,7 @@ class DataContainerTest {
         val container = DataContainer(ApplicationProvider.getApplicationContext())
         container.loadCatalog()
         assertTrue(container.foods.foods.first().size > 300)
+        assertTrue(container.menus.menus.first().size > 200)
         assertTrue(container.diary.recentFoods(limit = 20).first().isEmpty())
     }
 }

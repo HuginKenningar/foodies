@@ -8,6 +8,9 @@ import foodies.domain.exercise.Intensity
 import foodies.domain.goal.GoalType
 import foodies.domain.goal.Rejection
 import foodies.domain.goal.SafetyLimit
+import foodies.domain.menu.Diet
+import foodies.domain.menu.MenuOrigin
+import foodies.domain.menu.MenuProblem
 import foodies.domain.profile.Activity
 import foodies.domain.profile.AppMode
 import foodies.domain.profile.Sex
@@ -37,6 +40,17 @@ private val labels: Map<Enum<*>, Int> = mapOf(
     Macro.PROTEIN to R.string.protein,
     Macro.CARBS to R.string.carbs,
     Macro.FAT to R.string.fat,
+    Diet.MEAT to R.string.diet_meat,
+    Diet.FISH to R.string.diet_fish,
+    Diet.VEGETARIAN to R.string.diet_vegetarian,
+    Diet.VEGAN to R.string.diet_vegan,
+    MenuOrigin.ALL to R.string.origin_all,
+    MenuOrigin.CATALOG to R.string.origin_catalog,
+    MenuOrigin.CUSTOM to R.string.origin_custom,
+    MenuProblem.NAME to R.string.menu_needs_name,
+    MenuProblem.MINUTES to R.string.menu_wrong_minutes,
+    MenuProblem.INGREDIENTS to R.string.menu_needs_ingredients,
+    MenuProblem.AMOUNTS to R.string.menu_wrong_amounts,
     SafetyLimit.MIN_KCAL to R.string.limit_min_kcal,
     SafetyLimit.MAX_DEFICIT to R.string.limit_max_deficit,
     SafetyLimit.MAX_LOSS_RATE to R.string.limit_max_loss,

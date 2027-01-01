@@ -7,7 +7,7 @@ interface FoodRepository {
 
     suspend fun saveCustom(food: Food)
 
-    suspend fun deleteCustom(id: FoodId)
+    suspend fun deleteCustom(id: FoodId): Boolean
 
     suspend fun changePrice(id: FoodId, price: Price)
 

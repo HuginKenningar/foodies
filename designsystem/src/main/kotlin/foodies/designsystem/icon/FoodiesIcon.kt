@@ -10,6 +10,7 @@ enum class FoodiesIcon(@param:DrawableRes val drawable: Int) {
     PROGRESS(R.drawable.ic_monitoring),
     PROFILE(R.drawable.ic_person),
     ADD(R.drawable.ic_add),
+    REMOVE(R.drawable.ic_remove),
     CLOSE(R.drawable.ic_close),
     SEARCH(R.drawable.ic_search),
     PREVIOUS(R.drawable.ic_chevron_left),

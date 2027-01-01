@@ -6,7 +6,7 @@
     <string name="mode_diet">Dieta y comidas</string>
     <string name="mode_diet_detail">Diario de calorías, peso, ejercicio y objetivo, además de los menús de la familia.</string>
     <string name="mode_meals">Solo comidas</string>
-    <string name="mode_meals_detail">Menús, despensa y quién come en casa. Sin calorías ni datos corporales.</string>
+    <string name="mode_meals_detail">Menús, despensa y quién come en casa. Sin contar calorías ni pedir datos corporales.</string>
     <string name="privacy_note">Tus datos se quedan en este móvil.</string>
     <string name="body_data">Tus datos</string>
     <string name="body_data_detail">Sexo, nacimiento, altura y actividad</string>

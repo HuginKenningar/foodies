@@ -1,0 +1,79 @@
+[
+  {"id": "lubina-plancha-ensalada", "name": "Lubina a la plancha con ensalada y patata", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"lubina": 150, "patata": 150, "lechuga": 60, "tomate": 80, "limon": 10, "aceite": 9, "sal": 0.8},
+   "steps": [
+     "La cantidad de lubina es sin espinas.",
+     "Cuece la patata en rodajas 12 minutos.",
+     "Haz la lubina a la plancha con un poco de aceite, 4 minutos por el lado de la piel y 2 por el otro.",
+     "Sirve con la ensalada aliñada con el resto del aceite y el limón."]},
+  {"id": "merluza-papillote", "name": "Merluza en papillote con verduras", "slots": ["dinner", "lunch"], "minutes": 30,
+   "ingredients": {"merluza": 170, "calabacin": 100, "zanahoria": 60, "puerro": 40, "patata": 130, "limon": 10, "aceite": 8, "sal": 0.8},
+   "steps": [
+     "Corta la patata en rodajas muy finas y el resto de la verdura en tiras.",
+     "Coloca todo sobre papel de horno con la merluza encima, el limón, el aceite y la sal.",
+     "Cierra el paquete y hornea a 200 °C unos 20 minutos."]},
+  {"id": "salmon-esparragos", "name": "Salmón con espárragos y cuscús", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"salmon": 120, "esparragos-verdes": 150, "cuscus": 45, "limon": 10, "aceite": 5, "sal": 0.8},
+   "steps": [
+     "Hidrata el cuscús con agua caliente y sal 5 minutos.",
+     "Haz los espárragos a la plancha con el aceite 6 minutos.",
+     "Haz el salmón 3 minutos por cada lado y sirve con el limón."]},
+  {"id": "bacalao-pil-garbanzos", "name": "Bacalao con garbanzos y espinacas", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"bacalao": 140, "garbanzos": 130, "espinacas": 80, "ajo": 5, "pimenton": 1, "aceite": 9, "sal": 0.5},
+   "steps": [
+     "Dora el ajo con el aceite.",
+     "Añade las espinacas, los garbanzos y el pimentón, y cocina 4 minutos.",
+     "Coloca el bacalao encima, tapa y cocina 7 minutos a fuego suave."]},
+  {"id": "trucha-almendras", "name": "Trucha con almendras y judías verdes", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"trucha": 140, "almendras": 12, "judias-verdes": 150, "patata": 130, "limon": 10, "aceite": 6, "sal": 0.8},
+   "steps": [
+     "Cuece la patata en dados 8 minutos, añade las judías y cuece 7 minutos más.",
+     "Haz la trucha a la plancha con el aceite, 3 minutos por lado.",
+     "Tuesta las almendras en la misma sartén y sirve con el limón."]},
+  {"id": "gambas-ajillo-calabacin", "name": "Gambas al ajillo con calabacín y pan", "slots": ["dinner"], "minutes": 15,
+   "ingredients": {"gambas": 160, "calabacin": 180, "ajo": 8, "cayena": 0.1, "perejil": 3, "aceite": 10, "barra-pan": 50, "sal": 0.8},
+   "steps": [
+     "Dora el calabacín en medias lunas con la mitad del aceite.",
+     "Añade el resto del aceite, el ajo y la cayena, y cocina 1 minuto.",
+     "Incorpora las gambas, cocina 3 minutos y sirve con el perejil y el pan."]},
+  {"id": "calamares-plancha-arroz", "name": "Calamares a la plancha con arroz", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"calamar": 180, "arroz-largo": 55, "ajo": 4, "perejil": 4, "limon": 10, "aceite": 9, "canonigos": 30, "sal": 0.8},
+   "steps": [
+     "Cuece el arroz.",
+     "Haz los calamares a la plancha muy caliente con un poco de aceite, 2 minutos por lado.",
+     "Mezcla el resto del aceite con el ajo, el perejil y el limón.",
+     "Sirve todo con los canónigos y el aliño."]},
+  {"id": "tacos-pescado", "name": "Tacos de merluza con col y lima", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"tortillas-maiz": 75, "merluza": 140, "lombarda": 60, "yogur": 40, "lima": 10, "aguacate": 40, "aceite": 5, "comino": 0.5, "sal": 0.8},
+   "steps": [
+     "Haz la merluza a la plancha con el aceite, el comino y la sal.",
+     "Corta la col muy fina y mézclala con la lima.",
+     "Calienta las tortillas y rellénalas con la col, el pescado, el aguacate y el yogur."]},
+  {"id": "sardinas-horno-tomate", "name": "Sardinas al horno con tomate", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"sardinas": 140, "tomate": 180, "cebolla": 50, "barra-pan": 50, "aceite": 6, "oregano": 0.5, "sal": 0.8},
+   "steps": [
+     "La cantidad de sardinas es limpia y sin espinas.",
+     "Coloca el tomate y la cebolla en rodajas en una bandeja con el aceite y el orégano, y hornea a 200 °C 12 minutos.",
+     "Añade las sardinas, hornea 8 minutos más y sirve con el pan."]},
+  {"id": "lenguado-pure", "name": "Lenguado con puré de patata y guisantes", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"lenguado": 170, "patata": 200, "guisantes": 70, "leche-semi": 50, "mantequilla": 8, "limon": 10, "aceite": 4, "sal": 0.8},
+   "steps": [
+     "Cuece la patata 15 minutos y añade los guisantes al final.",
+     "Aplasta la patata con la leche, la mantequilla y la sal.",
+     "Haz el lenguado a la plancha con el aceite, 2 minutos por lado.",
+     "Sirve con el puré, los guisantes y el limón."]},
+  {"id": "hamburguesa-salmon", "name": "Hamburguesa de salmón con yogur y eneldo", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"salmon": 110, "pan-burger": 75, "pepino": 50, "lechuga": 20, "yogur": 30, "eneldo": 1, "pan-rallado": 8, "aceite": 4, "sal": 0.5},
+   "steps": [
+     "Pica el salmón a cuchillo y mézclalo con el pan rallado y la sal.",
+     "Forma la hamburguesa y hazla con el aceite 3 minutos por lado.",
+     "Mezcla el yogur con el eneldo.",
+     "Monta el pan con la lechuga, el pepino, la hamburguesa y la salsa."]},
+  {"id": "boquerones-limon", "name": "Boquerones al limón con pimientos", "slots": ["dinner"], "minutes": 25,
+   "ingredients": {"boquerones": 150, "piquillo": 80, "harina": 12, "limon": 20, "aceite": 14, "lechuga": 60, "barra-pan": 40, "sal": 0.8},
+   "steps": [
+     "La cantidad de boquerones es limpia y sin espinas.",
+     "Deja los boquerones 10 minutos con el limón y la sal, y sécalos.",
+     "Pásalos por harina y fríelos con el aceite 1 minuto por lado.",
+     "Sirve con los pimientos, la lechuga y el pan."]}
+]

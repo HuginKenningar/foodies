@@ -1,0 +1,53 @@
+[
+  {"id": "arroz-tres-delicias", "name": "Arroz tres delicias", "slots": ["lunch", "dinner"], "minutes": 25,
+   "ingredients": {"arroz-largo": 80, "jamon-cocido": 40, "huevo": 55, "guisantes": 40, "zanahoria": 40, "salsa-soja": 10, "aceite": 8, "sal": 1},
+   "steps": [
+     "Cuece el arroz en agua con sal, escúrrelo y enfríalo bajo el grifo.",
+     "Cuece los guisantes y la zanahoria en daditos 6 minutos.",
+     "Cuaja los huevos batidos como una tortilla fina y córtala en tiras.",
+     "Saltea el arroz con las verduras, el jamón y la tortilla. Termina con salsa de soja."]},
+  {"id": "arroz-cubana", "name": "Arroz a la cubana", "slots": ["lunch", "dinner"], "minutes": 25,
+   "ingredients": {"arroz-redondo": 80, "tomate-frito": 110, "huevo": 55, "ajo": 4, "aceite": 8, "sal": 1},
+   "steps": [
+     "Dora un diente de ajo, añade el arroz y el doble de agua que de arroz. Cuece 18 minutos.",
+     "Calienta el tomate frito a fuego suave.",
+     "Fríe los huevos en aceite bien caliente.",
+     "Sirve el arroz con el tomate y el huevo encima."]},
+  {"id": "cuscus-verduras", "name": "Cuscús con verduras y garbanzos", "slots": ["lunch"], "minutes": 20,
+   "ingredients": {"cuscus": 70, "garbanzos": 100, "calabacin": 100, "zanahoria": 50, "cebolla": 40, "caldo-verduras": 100, "comino": 0.5, "curry": 2, "aceite": 8, "sal": 1},
+   "steps": [
+     "Corta las verduras en dados y saltéalas 10 minutos con aceite, comino y curry.",
+     "Añade los garbanzos escurridos y cocina 3 minutos.",
+     "Vierte el caldo hirviendo sobre el cuscús, tapa y espera 5 minutos.",
+     "Suelta el cuscús con un tenedor y sirve con las verduras encima."]},
+  {"id": "tofu-teriyaki", "name": "Tofu teriyaki con arroz", "slots": ["lunch", "dinner"], "minutes": 20,
+   "ingredients": {"tofu": 130, "teriyaki": 35, "wok-verduras": 130, "arroz-basmati": 65, "sesamo": 5, "aceite": 8},
+   "steps": [
+     "Pon a cocer el arroz.",
+     "Seca el tofu, córtalo en dados y dóralo 6 minutos.",
+     "Saltea las verduras congeladas en otra sartén 7 minutos.",
+     "Junta todo con la salsa teriyaki, deja que se glasee y sirve con sésamo."]},
+  {"id": "paella-marisco", "name": "Paella de marisco", "slots": ["lunch", "dinner"], "minutes": 50,
+   "ingredients": {"arroz-redondo": 85, "marisco-paella": 130, "tomate-triturado": 40, "pimiento-rojo": 40, "ajo": 4, "caldo-pescado": 260, "colorante": 0.1, "pimenton": 1, "limon": 20, "aceite": 8, "sal": 1},
+   "steps": [
+     "Saltea el marisco descongelado 3 minutos y resérvalo.",
+     "Sofríe el pimiento y el ajo, añade el tomate y el pimentón y cocina 6 minutos.",
+     "Echa el arroz y remueve un minuto.",
+     "Añade el caldo caliente y el colorante. Cuece 10 minutos a fuego medio-alto sin remover.",
+     "Reparte el marisco, baja el fuego y cuece 8 minutos. Deja reposar 5 minutos tapada."]},
+  {"id": "arroz-pollo", "name": "Arroz con pollo y verduras", "slots": ["lunch"], "minutes": 50,
+   "ingredients": {"arroz-redondo": 85, "pollo-contramuslo": 120, "judias-verdes": 50, "alcachofas": 40, "tomate-triturado": 50, "ajo": 4, "caldo-verduras": 260, "pimenton": 1, "colorante": 0.1, "aceite": 8, "sal": 1},
+   "steps": [
+     "Dora el pollo troceado 8 minutos y resérvalo.",
+     "Sofríe las judías y las alcachofas 5 minutos. Añade el ajo, el tomate y el pimentón.",
+     "Devuelve el pollo, echa el arroz y remueve.",
+     "Añade el caldo caliente y el colorante y cuece 18 minutos.",
+     "Deja reposar 5 minutos antes de servir."]},
+  {"id": "risotto-setas", "name": "Risotto de setas", "slots": ["lunch", "dinner"], "minutes": 35,
+   "ingredients": {"arroz-redondo": 80, "setas": 100, "cebolla": 40, "vino-blanco": 40, "caldo-verduras": 300, "mantequilla": 12, "grana": 20, "aceite": 8, "sal": 1},
+   "steps": [
+     "Saltea las setas hasta que se doren y resérvalas.",
+     "Sofríe la cebolla, añade el arroz y remueve 2 minutos.",
+     "Vierte el vino y, cuando se evapore, ve añadiendo el caldo caliente a cazos, removiendo, 18 minutos.",
+     "Apaga el fuego, añade la mantequilla, el queso y las setas y reposa 2 minutos."]}
+]

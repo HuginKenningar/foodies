@@ -6,8 +6,10 @@ import foodies.domain.food.Amount
 import foodies.domain.food.Piece
 import foodies.presentation.FakeDiaryRepository
 import foodies.presentation.FakeFoodRepository
+import foodies.presentation.FakeMenuRepository
 import foodies.presentation.ViewModelTest
 import foodies.presentation.food
+import foodies.presentation.menu
 import java.time.LocalDate
 import java.time.LocalTime
 import kotlin.test.Test
@@ -20,8 +22,9 @@ class AddFoodViewModelTest : ViewModelTest() {
     private val monday = LocalDate.of(2026, 3, 2)
     private val rice = food("rice", "Arroz")
     private val egg = food("egg", "Huevo", piece = Piece(Amount.ofGrams(55.0)))
+    private val paella = menu("Paella", rice, grams = 250.0)
     private val diary = FakeDiaryRepository()
-    private val viewModel = AddFoodViewModel(FakeFoodRepository(rice, egg), diary) { LocalTime.of(9, 0) }
+    private val viewModel = AddFoodViewModel(FakeFoodRepository(rice, egg), FakeMenuRepository(paella), diary) { LocalTime.of(9, 0) }
     private val state get() = viewModel.state.value
 
     @Test
@@ -87,6 +90,28 @@ class AddFoodViewModelTest : ViewModelTest() {
         assertTrue(state.canCreateFood)
         viewModel.search("huevo")
         assertFalse(state.canCreateFood)
+    }
+
+    @Test
+    fun `AC-14-2 AC-15-1 finds a menu and saves its portions`() = observing(viewModel.state) {
+        viewModel.open(monday)
+        viewModel.search("paella")
+        viewModel.select(state.matches.single())
+        assertEquals("1", state.selected?.editor?.text)
+        viewModel.changeAmount("1,5")
+        viewModel.save()
+        assertEquals(750, diary.stored.single().nutrition.wholeKcal)
+        viewModel.open(monday)
+        viewModel.select(state.matches.single())
+        assertEquals("1,5", state.selected?.editor?.text)
+        assertEquals(true, state.selected?.editor?.isMenu)
+    }
+
+    @Test
+    fun `AC-14-2 opens with a chosen menu`() = observing(viewModel.state) {
+        viewModel.openWith(paella, monday)
+        assertEquals(500, state.selected?.editor?.nutrition?.wholeKcal)
+        assertEquals(AddFoodState.Target(monday, MealSlot.BREAKFAST), state.target)
     }
 
     @Test

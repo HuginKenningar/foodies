@@ -11,6 +11,9 @@ import foodies.domain.diary.suggestedSlot
 import foodies.domain.diary.toEntry
 import foodies.domain.food.Food
 import foodies.domain.food.FoodRepository
+import foodies.domain.menu.Menu
+import foodies.domain.menu.MenuRepository
+import foodies.domain.menu.toFood
 import foodies.presentation.common.toState
 import java.time.LocalDate
 import java.time.LocalTime
@@ -38,11 +41,16 @@ data class AddFoodState(
 
 class AddFoodViewModel(
     foods: FoodRepository,
+    menus: MenuRepository,
     private val diary: DiaryRepository,
     private val now: () -> LocalTime = LocalTime::now,
 ) : ViewModel() {
     private val input = MutableStateFlow(AddFoodState())
-    private val finder = combine(foods.foods, diary.recentFoods(RECENT_LIMIT), ::FoodFinder)
+    private val finder = combine(
+        foods.foods,
+        menus.menus,
+        diary.recentFoods(RECENT_LIMIT),
+    ) { foods, menus, recent -> FoodFinder(foods + menus.map(Menu::toFood), recent) }
     private val matches = combine(finder, input.map { it.query }.distinctUntilChanged(), FoodFinder::find)
 
     val state: StateFlow<AddFoodState> =
@@ -50,6 +58,11 @@ class AddFoodViewModel(
 
     fun open(date: LocalDate, slot: MealSlot? = null) {
         input.value = AddFoodState(AddFoodState.Target(date, slot ?: suggestedSlot(now())))
+    }
+
+    fun openWith(menu: Menu, date: LocalDate) {
+        open(date)
+        select(FoodMatch(menu.toFood(), lastAmount = null))
     }
 
     fun close() {

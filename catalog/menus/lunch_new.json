@@ -1,0 +1,48 @@
+[
+  {"id": "arroz-sepia", "name": "Arroz con sepia y guisantes", "slots": ["lunch"], "minutes": 40,
+   "ingredients": {"arroz-redondo": 85, "sepia": 130, "guisantes": 50, "tomate-triturado": 50, "ajo": 4, "caldo-pescado": 260, "aceite": 9, "pimenton": 1, "sal": 0.8},
+   "steps": [
+     "Dora la sepia en dados con el aceite.",
+     "Añade el ajo, el pimentón y el tomate, y sofríe 5 minutos.",
+     "Incorpora el arroz y el caldo caliente, y cuece 18 minutos.",
+     "Añade los guisantes a mitad de cocción y deja reposar 5 minutos."]},
+  {"id": "macarrones-pollo-espinacas", "name": "Macarrones integrales con pollo y espinacas", "slots": ["lunch"], "minutes": 20,
+   "ingredients": {"pasta-integral": 85, "pollo-pechuga": 110, "espinacas": 80, "queso-crema": 25, "ajo": 3, "aceite": 7, "pimienta": 0.2, "sal": 0.8},
+   "steps": [
+     "Cuece la pasta y guarda medio vaso del agua.",
+     "Dora el pollo en tiras con el ajo y el aceite.",
+     "Añade las espinacas, el queso y un poco del agua guardada.",
+     "Mezcla con la pasta y la pimienta."]},
+  {"id": "espaguetis-bolonesa-lentejas", "name": "Espaguetis con boloñesa de lentejas", "slots": ["lunch"], "minutes": 30,
+   "ingredients": {"espaguetis": 80, "lentejas-cocidas": 120, "tomate-triturado": 130, "cebolla": 40, "zanahoria": 40, "aceite": 8, "grana": 10, "oregano": 0.5, "sal": 0.8},
+   "steps": [
+     "Sofríe la cebolla y la zanahoria picadas con el aceite 8 minutos.",
+     "Añade el tomate, las lentejas y el orégano, y cuece 12 minutos.",
+     "Cuece los espaguetis, mézclalos con la salsa y sirve con el queso."]},
+  {"id": "alubias-verduras", "name": "Alubias blancas con verduras", "slots": ["lunch"], "minutes": 30,
+   "ingredients": {"alubias-blancas": 220, "zanahoria": 60, "puerro": 50, "calabaza": 100, "tomate-triturado": 50, "caldo-verduras": 150, "pimenton": 1, "aceite": 10, "sal": 0.8},
+   "steps": [
+     "Pocha el puerro y la zanahoria con el aceite 8 minutos.",
+     "Añade el pimentón, el tomate, la calabaza en dados y el caldo, y cuece 12 minutos.",
+     "Incorpora las alubias y cuece 5 minutos más."]},
+  {"id": "ternera-guisantes-pure", "name": "Ternera guisada con guisantes y puré", "slots": ["lunch"], "minutes": 90,
+   "ingredients": {"ternera-guiso": 140, "guisantes": 80, "zanahoria": 50, "cebolla": 50, "vino-tinto": 50, "caldo-verduras": 150, "patata": 200, "leche-semi": 50, "aceite": 9, "laurel": 0.2, "sal": 0.8},
+   "steps": [
+     "Dora la carne con el aceite y resérvala.",
+     "Sofríe la cebolla y la zanahoria, y añade el vino.",
+     "Devuelve la carne con el caldo y el laurel, y cuece tapado 70 minutos.",
+     "Añade los guisantes al final y sirve con la patata cocida aplastada con la leche."]},
+  {"id": "ensalada-campera", "name": "Ensalada campera de patata", "slots": ["lunch", "dinner"], "minutes": 25,
+   "ingredients": {"patata": 220, "huevo": 55, "atun-natural": 56, "tomate": 90, "pimiento-verde": 40, "cebolla-roja": 20, "aceitunas-verdes": 15, "aceite": 10, "vinagre": 5, "sal": 0.8},
+   "steps": [
+     "Cuece la patata en dados 12 minutos y el huevo 10 minutos, y deja que se enfríen.",
+     "Corta el tomate, el pimiento y la cebolla.",
+     "Mezcla todo con el atún y las aceitunas, y aliña con el aceite, el vinagre y la sal."]},
+  {"id": "pollo-tomate-polenta", "name": "Pollo con tomate y polenta", "slots": ["lunch"], "minutes": 35,
+   "ingredients": {"pollo-contramuslo": 150, "polenta": 50, "tomate-triturado": 130, "cebolla": 50, "aceitunas-negras": 15, "grana": 8, "aceite": 7, "romero": 0.5, "sal": 0.8},
+   "steps": [
+     "Dora el pollo con el aceite y resérvalo.",
+     "Sofríe la cebolla, añade el tomate, el romero y las aceitunas, y devuelve el pollo.",
+     "Cuece 20 minutos a fuego suave.",
+     "Cuece la polenta en agua con sal sin dejar de remover, añade el queso y sirve con el pollo."]}
+]

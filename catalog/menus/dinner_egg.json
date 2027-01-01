@@ -1,0 +1,51 @@
+[
+  {"id": "tortilla-espinacas-queso", "name": "Tortilla de espinacas y queso fresco", "slots": ["dinner"], "minutes": 15,
+   "ingredients": {"huevo": 110, "espinacas": 100, "queso-fresco": 50, "pan-integral": 50, "aceite": 6, "sal": 0.8},
+   "steps": [
+     "Saltea las espinacas con la mitad del aceite.",
+     "Bate los huevos con la sal y mézclalos con las espinacas y el queso en dados.",
+     "Cuaja la tortilla con el resto del aceite y sirve con el pan."]},
+  {"id": "tortilla-atun-pimiento", "name": "Tortilla de atún y pimiento", "slots": ["dinner"], "minutes": 15,
+   "ingredients": {"huevo": 110, "atun-natural": 56, "pimiento-rojo": 60, "cebolla": 30, "barra-pan": 50, "aceite": 6, "sal": 0.8},
+   "steps": [
+     "Sofríe el pimiento y la cebolla picados con la mitad del aceite.",
+     "Mézclalos con los huevos batidos, el atún y la sal.",
+     "Cuaja la tortilla con el resto del aceite y sirve con el pan."]},
+  {"id": "frittata-calabacin-feta", "name": "Frittata de calabacín, cherry y feta", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"huevo": 110, "calabacin": 120, "cherry": 60, "feta": 35, "barra-pan": 40, "aceite": 6, "oregano": 0.5},
+   "steps": [
+     "Dora el calabacín en rodajas con el aceite en una sartén apta para horno.",
+     "Añade los huevos batidos, los tomates, el queso y el orégano.",
+     "Hornea a 190 °C unos 12 minutos y sirve con el pan."]},
+  {"id": "huevos-plancha-pisto", "name": "Huevos a la plancha con verduras asadas", "slots": ["dinner"], "minutes": 30,
+   "ingredients": {"huevo": 110, "berenjena": 120, "pimiento-rojo": 80, "calabacin": 100, "barra-pan": 40, "aceite": 9, "tomillo": 0.5, "sal": 0.8},
+   "steps": [
+     "Corta la verdura en dados y mézclala con casi todo el aceite, el tomillo y la sal.",
+     "Hornea a 210 °C unos 22 minutos.",
+     "Haz los huevos a la plancha con el resto del aceite y sirve con el pan."]},
+  {"id": "revuelto-esparragos-jamon", "name": "Revuelto de espárragos y jamón", "slots": ["dinner"], "minutes": 15,
+   "ingredients": {"huevo": 110, "esparragos-verdes": 130, "jamon-serrano": 25, "barra-pan": 50, "aceite": 6},
+   "steps": [
+     "Saltea los espárragos troceados con el aceite 6 minutos.",
+     "Añade el jamón en tiras y los huevos batidos.",
+     "Remueve a fuego suave hasta que cuajen y sirve con el pan."]},
+  {"id": "revuelto-bacalao", "name": "Revuelto de bacalao y cebolla", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"huevo": 110, "bacalao": 90, "cebolla": 100, "patata": 120, "aceite": 9, "perejil": 3, "aceitunas-negras": 10},
+   "steps": [
+     "Pocha la cebolla y la patata en bastones finos con el aceite 15 minutos.",
+     "Añade el bacalao desmigado y cocina 3 minutos.",
+     "Incorpora los huevos batidos, remueve hasta que cuajen y sirve con el perejil y las aceitunas."]},
+  {"id": "judias-verdes-huevo-tomate", "name": "Judías verdes con tomate y huevo escalfado", "slots": ["dinner"], "minutes": 25,
+   "ingredients": {"judias-verdes": 220, "tomate-triturado": 130, "huevo": 110, "ajo": 4, "barra-pan": 40, "aceite": 7, "sal": 0.8},
+   "steps": [
+     "Cuece las judías 10 minutos y escúrrelas.",
+     "Sofríe el ajo con el aceite, añade el tomate y cuece 8 minutos.",
+     "Mezcla con las judías, casca los huevos encima y tapa 4 minutos.",
+     "Sirve con el pan."]},
+  {"id": "arroz-frito-huevo", "name": "Arroz salteado con huevo y guisantes", "slots": ["dinner", "lunch"], "minutes": 15,
+   "ingredients": {"arroz-cocido": 180, "huevo": 110, "guisantes": 60, "zanahoria": 40, "salsa-soja": 12, "aceite": 7, "sesamo": 3},
+   "steps": [
+     "Saltea la zanahoria en dados y los guisantes con el aceite 4 minutos.",
+     "Aparta la verdura a un lado y cuaja los huevos revueltos.",
+     "Añade el arroz y la soja, saltea 3 minutos y sirve con el sésamo."]}
+]

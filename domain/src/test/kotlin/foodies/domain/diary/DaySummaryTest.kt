@@ -1,10 +1,19 @@
 package foodies.domain.diary
 
+import foodies.domain.exercise.ExerciseEntry
+import foodies.domain.exercise.ExerciseId
+import foodies.domain.exercise.ExerciseReturn
+import foodies.domain.food.Amount
 import foodies.domain.food.Nutrition
+import foodies.domain.food.sampleFood
 import foodies.domain.food.sampleNutrition
 import foodies.domain.goal.Goal
 import foodies.domain.goal.GoalChoice
 import foodies.domain.goal.Macros
+import foodies.domain.goal.sampleBody
+import foodies.domain.profile.AppMode
+import foodies.domain.profile.Profile
+import foodies.domain.weight.Weight
 import java.time.LocalDate
 import java.time.LocalTime
 import kotlin.test.Test
@@ -20,6 +29,20 @@ class DaySummaryTest {
 
     private fun summary(consumed: Double, target: Int = 1_800, returned: Int = 245) =
         DaySummary(sampleNutrition(kcal = consumed), goal(target), returned)
+
+    @Test
+    fun `AC-26-1 joins the food, the exercise and the goal of a day`() {
+        val profile = Profile(AppMode.DIET, sampleBody, ExerciseReturn.HALF)
+        val entry = sampleFood().toEntry(Amount.ofGrams(150.0), monday, MealSlot.LUNCH)
+        val exercise = ExerciseEntry(1, monday, ExerciseId("run"), "Run", met = 8.0, Weight(70_000), 30, kcal = 240)
+        fun summaryOf(profile: Profile?) =
+            summaryOn(monday, listOf(entry), listOf(exercise, exercise), profile, listOf(goal(1_800)))
+        assertEquals(DaySummary(entry.nutrition, goal(1_800), returnedKcal = 240), summaryOf(profile))
+        assertEquals(DaySummary(entry.nutrition), summaryOf(null))
+        assertEquals(DaySummary(entry.nutrition, returnedKcal = 240), summaryOf(profile.copy(body = null)))
+        val minor = sampleBody.copy(birthDate = monday.minusYears(16))
+        assertNull(summaryOf(profile.copy(body = minor)).goal)
+    }
 
     @Test
     fun `compares every macro with its target`() {

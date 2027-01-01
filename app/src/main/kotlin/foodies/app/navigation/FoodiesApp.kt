@@ -16,6 +16,9 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import foodies.app.exercise.ExercisesRoute
 import foodies.app.goal.GoalRoute
+import foodies.app.menus.MenuDetailRoute
+import foodies.app.menus.MenuEditorRoute
+import foodies.app.menus.MenusRoute
 import foodies.app.profile.BodyRoute
 import foodies.app.profile.FoodEditorRoute
 import foodies.app.profile.FoodsRoute
@@ -43,10 +46,16 @@ fun FoodiesApp(container: DataContainer, mode: AppMode) {
             ),
             entryProvider = entryProvider<NavKey> {
                 entry<Tab> { TabContent(it, container, navigator) }
+                menuEntries(container, navigator)
                 profileEntries(container, navigator)
             },
         )
     }
+}
+
+private fun EntryProviderScope<NavKey>.menuEntries(container: DataContainer, navigator: Navigator) {
+    entry<MenuDestination> { MenuDetailRoute(it, container, navigator) }
+    entry<MenuEditorDestination> { MenuEditorRoute(it, container, navigator) }
 }
 
 private fun EntryProviderScope<NavKey>.profileEntries(container: DataContainer, navigator: Navigator) {
@@ -61,6 +70,7 @@ private fun EntryProviderScope<NavKey>.profileEntries(container: DataContainer, 
 private fun TabContent(tab: Tab, container: DataContainer, navigator: Navigator) {
     when (tab) {
         Tab.TODAY -> TodayRoute(container, navigator)
+        Tab.MENUS -> MenusRoute(container, navigator)
         Tab.PROFILE -> ProfileRoute(container, navigator)
         else -> TabTitle(tab)
     }

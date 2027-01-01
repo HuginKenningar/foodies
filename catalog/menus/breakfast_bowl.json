@@ -1,0 +1,97 @@
+[
+  {"id": "porridge-platano", "name": "Gachas de avena con plátano y canela", "slots": ["breakfast"], "minutes": 10,
+   "ingredients": {"avena": 50, "leche-semi": 250, "platano": 90, "canela": 0.5, "miel": 6},
+   "steps": [
+     "Calienta la avena con la leche a fuego suave 6 minutos, sin dejar de remover.",
+     "Sirve con el plátano en rodajas.",
+     "Añade la canela y la miel."]},
+  {"id": "porridge-manzana-nueces", "name": "Gachas de avena con manzana y nueces", "slots": ["breakfast"], "minutes": 12,
+   "ingredients": {"avena": 50, "leche-semi": 250, "manzana": 100, "nueces": 10, "canela": 0.5},
+   "steps": [
+     "Ralla media manzana y corta el resto en dados.",
+     "Cuece la avena con la leche y la manzana rallada 6 minutos.",
+     "Sirve con los dados, las nueces y la canela."]},
+  {"id": "porridge-cacao", "name": "Gachas de avena con cacao y fresas", "slots": ["breakfast"], "minutes": 10,
+   "ingredients": {"avena": 50, "bebida-soja": 250, "cacao": 8, "fresas": 100, "miel": 10},
+   "steps": [
+     "Disuelve el cacao en un poco de bebida de soja.",
+     "Cuece la avena con el resto de la bebida 6 minutos y añade el cacao.",
+     "Sirve con las fresas y la miel."]},
+  {"id": "porridge-vegano-pera", "name": "Gachas de avena con pera y almendras", "slots": ["breakfast"], "minutes": 10,
+   "ingredients": {"avena": 50, "bebida-almendra": 250, "pera": 120, "almendras": 12, "canela": 0.5},
+   "steps": [
+     "Cuece la avena con la bebida de almendras 6 minutos.",
+     "Corta la pera en dados y añade la mitad al cazo.",
+     "Sirve con el resto de la pera, las almendras y la canela."]},
+  {"id": "avena-noche-frutos-rojos", "name": "Avena reposada con frutos rojos", "slots": ["breakfast"], "minutes": 5,
+   "ingredients": {"avena": 50, "yogur": 125, "leche-semi": 100, "frutos-rojos": 80, "chia": 8},
+   "steps": [
+     "Mezcla la avena, el yogur, la leche y la chía en un tarro.",
+     "Deja reposar en la nevera toda la noche.",
+     "Añade los frutos rojos al servir."]},
+  {"id": "avena-noche-mango", "name": "Avena reposada con mango y coco", "slots": ["breakfast"], "minutes": 5,
+   "ingredients": {"avena": 50, "bebida-soja": 180, "mango": 100, "coco-rallado": 8, "chia": 8},
+   "steps": [
+     "Mezcla la avena, la bebida de soja y la chía en un tarro.",
+     "Deja reposar en la nevera toda la noche.",
+     "Añade el mango en dados y el coco."]},
+  {"id": "avena-noche-cacao-platano", "name": "Avena reposada con cacao y plátano", "slots": ["breakfast"], "minutes": 5,
+   "ingredients": {"avena": 50, "leche-semi": 180, "platano": 80, "cacao": 8, "crema-cacahuete": 10},
+   "steps": [
+     "Mezcla la avena, la leche y el cacao en un tarro.",
+     "Deja reposar en la nevera toda la noche.",
+     "Añade el plátano y la crema de cacahuete."]},
+  {"id": "yogur-griego-granada", "name": "Yogur griego con granada y pistachos", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"yogur-griego": 150, "granada": 80, "pistachos": 12, "miel": 8},
+   "steps": [
+     "Sirve el yogur en un cuenco.",
+     "Reparte la granada y los pistachos picados.",
+     "Añade la miel."]},
+  {"id": "yogur-muesli-arandanos", "name": "Yogur con muesli y arándanos", "slots": ["breakfast", "snack"], "minutes": 3,
+   "ingredients": {"yogur": 200, "muesli": 45, "arandanos": 80},
+   "steps": [
+     "Sirve el yogur en un cuenco.",
+     "Añade el muesli y los arándanos."]},
+  {"id": "yogur-kiwi-avena", "name": "Yogur con kiwi, avena y semillas", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"yogur": 200, "kiwi": 120, "avena": 25, "pipas-calabaza": 10},
+   "steps": [
+     "Tuesta la avena 3 minutos en una sartén sin aceite.",
+     "Pela y corta los kiwis.",
+     "Sirve el yogur con el kiwi, la avena y las pipas."]},
+  {"id": "cuenco-kefir-platano", "name": "Cuenco de kéfir con plátano y cereales", "slots": ["breakfast"], "minutes": 3,
+   "ingredients": {"kefir": 250, "platano": 90, "copos-maiz": 25, "chia": 5},
+   "steps": [
+     "Sirve el kéfir en un cuenco.",
+     "Añade el plátano en rodajas, los copos y la chía."]},
+  {"id": "cereales-leche-fruta", "name": "Copos de maíz con leche y fresas", "slots": ["breakfast"], "minutes": 3,
+   "ingredients": {"copos-maiz": 40, "leche-semi": 250, "fresas": 120},
+   "steps": [
+     "Sirve la leche en un cuenco.",
+     "Añade los copos y las fresas cortadas."]},
+  {"id": "muesli-leche-manzana", "name": "Muesli con leche y manzana", "slots": ["breakfast"], "minutes": 3,
+   "ingredients": {"muesli": 55, "leche-semi": 220, "manzana": 100},
+   "steps": [
+     "Ralla o corta la manzana.",
+     "Mezcla el muesli con la leche y añade la manzana."]},
+  {"id": "pudin-chia-frambuesa", "name": "Pudin de chía con frambuesas", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"chia": 25, "bebida-almendra": 200, "frambuesas": 100, "miel": 12, "almendras": 10},
+   "steps": [
+     "Mezcla la chía con la bebida de almendras y la mitad de la miel.",
+     "Remueve a los 10 minutos y deja reposar en la nevera al menos 3 horas.",
+     "Sirve con las frambuesas, las almendras y el resto de la miel."]},
+  {"id": "batido-platano-avena", "name": "Batido de plátano y avena", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"platano": 120, "leche-semi": 250, "avena": 30, "canela": 0.3},
+   "steps": [
+     "Pon todo en el vaso de la batidora.",
+     "Tritura hasta que quede fino y sirve enseguida."]},
+  {"id": "batido-verde", "name": "Batido verde de espinacas y manzana", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"espinacas": 40, "manzana": 120, "platano": 80, "yogur": 125, "agua": 100},
+   "steps": [
+     "Lava las espinacas y trocea la fruta.",
+     "Tritura todo con el yogur y el agua hasta que quede fino."]},
+  {"id": "batido-fresas-kefir", "name": "Batido de fresas y kéfir", "slots": ["breakfast", "snack"], "minutes": 5,
+   "ingredients": {"fresas": 150, "kefir": 200, "avena": 20, "miel": 8},
+   "steps": [
+     "Lava las fresas y quítales las hojas.",
+     "Tritura todo hasta que quede fino."]}
+]

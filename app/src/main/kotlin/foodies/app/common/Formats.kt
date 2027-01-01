@@ -10,6 +10,7 @@ import foodies.domain.food.MeasureUnit
 import foodies.domain.food.Nutrition
 import foodies.domain.food.Price
 import foodies.domain.food.toText
+import foodies.domain.menu.MenuCost
 import foodies.domain.weight.Weight
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -67,7 +68,13 @@ fun priceText(food: Food): String = food.price?.let { price ->
     stringResource(R.string.price_with_unit, price.toMoney(), stringResource(food.unit.priceSuffix))
 } ?: stringResource(R.string.price_missing)
 
-private fun Price.toMoney() = "%d,%02d".format(spanish, centsPerKilo / CENTS, centsPerKilo % CENTS)
+private fun Price.toMoney() = money(centsPerKilo)
+
+private fun money(cents: Int) = "%d,%02d".format(spanish, cents / CENTS, cents % CENTS)
+
+@Composable
+fun costText(cost: MenuCost): String =
+    stringResource(if (cost.isComplete) R.string.cost else R.string.incomplete_cost, money(cost.cents))
 
 @Composable
 fun dayName(date: LocalDate, today: LocalDate): String = when (date) {

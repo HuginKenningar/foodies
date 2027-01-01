@@ -33,6 +33,7 @@ data class BodyState(
     val showsErrors: Boolean = false,
     val proposal: Goal? = null,
     val isDone: Boolean = false,
+    val isLoading: Boolean = true,
 ) {
     val isMissingSex: Boolean get() = showsErrors && draft.sex == null
     val hasWrongBirthDate: Boolean get() = showsErrors && !draft.hasValidBirthDate(today)
@@ -56,7 +57,7 @@ class BodyViewModel(
             val body = profiles.profile.first()?.body
             val draft = if (body == null) BodyDraft() else body.toDraft()
             val asksWeight = weights.history.first().latest == null
-            mutableState.update { it.copy(draft = draft, asksWeight = asksWeight) }
+            mutableState.update { it.copy(draft = draft, asksWeight = asksWeight, isLoading = false) }
         }
     }
 

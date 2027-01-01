@@ -13,7 +13,6 @@
     <string name="origin">Origen</string>
     <string name="place">Dónde se guarda</string>
     <string name="delete_food">Borrar alimento</string>
-    <string name="delete_food_question">¿Borrar %1$s?</string>
     <string name="delete_food_consequence">Lo que ya apuntaste en el diario se conserva.</string>
     <string name="field_name">Nombre</string>
     <string name="field_kcal">Calorías</string>
@@ -23,4 +22,5 @@
     <string name="error_required">Falta este dato.</string>
     <string name="error_invalid">Escribe un número válido.</string>
     <string name="error_macros">Proteínas, hidratos, grasas y fibra no pueden sumar más de 100 g.</string>
+    <string name="food_used_in_menu">Este alimento está en un menú tuyo. Quítalo antes de ese menú.</string>
 </resources>

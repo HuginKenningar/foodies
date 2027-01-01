@@ -7,6 +7,8 @@ private val portionsRange = 1L..1_000_000L
 value class Amount(val milligrams: Long) {
     val grams: Double get() = milligrams.toDouble() / THOUSAND
 
+    fun inPieces(pieceWeight: Amount) = Portions(divideRounded(milligrams * THOUSAND, pieceWeight.milligrams))
+
     operator fun plus(other: Amount) = Amount(milligrams + other.milligrams)
 
     fun times(portions: Portions) = Amount(divideRounded(milligrams * portions.thousandths, THOUSAND))

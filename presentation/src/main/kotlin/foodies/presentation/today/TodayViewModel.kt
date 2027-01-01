@@ -7,14 +7,13 @@ import foodies.domain.diary.DiaryEntry
 import foodies.domain.diary.DiaryRepository
 import foodies.domain.diary.Meal
 import foodies.domain.diary.canRecordOn
+import foodies.domain.diary.summaryOn
 import foodies.domain.diary.toMeals
 import foodies.domain.exercise.ExerciseEntry
 import foodies.domain.exercise.ExerciseRepository
 import foodies.domain.food.Nutrition
-import foodies.domain.food.total
 import foodies.domain.goal.Goal
 import foodies.domain.goal.GoalRepository
-import foodies.domain.goal.on
 import foodies.domain.profile.Profile
 import foodies.domain.profile.ProfileRepository
 import foodies.domain.weight.WeightEntry
@@ -67,20 +66,12 @@ class TodayViewModel(
 
     private class Day(val entries: List<DiaryEntry>, val exercises: List<ExerciseEntry>)
 
-    private class Person(val profile: Profile?, val goals: List<Goal>, val weights: WeightHistory) {
-        fun goalOn(date: LocalDate) = goals.on(date).takeIf { profile?.body?.canHaveGoal(date) == true }
-
-        fun returnedKcal(kcal: Int) = if (profile == null) 0 else profile.exerciseReturn.of(kcal)
-    }
+    private class Person(val profile: Profile?, val goals: List<Goal>, val weights: WeightHistory)
 
     private fun recordsOn(date: LocalDate) = combine(diary.entriesOn(date), exercises.entriesOn(date), ::Day)
 
     private fun stateOf(view: TodayState, day: Day, person: Person) = view.copy(
-        summary = DaySummary(
-            consumed = day.entries.map(DiaryEntry::nutrition).total(),
-            goal = person.goalOn(view.date),
-            returnedKcal = person.returnedKcal(day.exercises.sumOf { it.kcal }),
-        ),
+        summary = summaryOn(view.date, day.entries, day.exercises, person.profile, person.goals),
         meals = day.entries.toMeals(),
         exercises = day.exercises,
         weight = person.weights.latestUntil(view.date),

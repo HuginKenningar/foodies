@@ -1,0 +1,78 @@
+[
+  {"id": "sopa-fideos-pollo", "name": "Sopa de fideos con pollo", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"fideos": 40, "pollo-pechuga": 90, "zanahoria": 50, "apio": 30, "puerro": 40, "caldo-pollo": 350, "aceite": 5, "sal": 0.5},
+   "steps": [
+     "Sofríe la verdura en dados pequeños con el aceite 5 minutos.",
+     "Añade el caldo y el pollo, y cuece 12 minutos.",
+     "Saca el pollo, desmenúzalo y cuece los fideos en el caldo el tiempo del paquete.",
+     "Devuelve el pollo a la olla y sirve."]},
+  {"id": "sopa-ajo-huevo", "name": "Sopa de ajo con huevo", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"ajo": 10, "barra-pan": 60, "huevo": 55, "taquitos-jamon": 20, "caldo-pollo": 350, "pimenton": 1.5, "aceite": 8, "sal": 0.5},
+   "steps": [
+     "Dora el ajo en láminas con el aceite y el jamón.",
+     "Añade el pan en rebanadas y el pimentón, y remueve fuera del fuego.",
+     "Vierte el caldo y cuece 10 minutos.",
+     "Casca el huevo encima y tapa 3 minutos."]},
+  {"id": "sopa-miso-tofu", "name": "Sopa de fideos de arroz con tofu y setas", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"fideos-arroz": 50, "tofu": 120, "setas": 80, "espinacas": 40, "jengibre": 4, "salsa-soja": 15, "caldo-verduras": 350, "sesamo": 4},
+   "steps": [
+     "Calienta el caldo con el jengibre y la soja.",
+     "Añade las setas en láminas y el tofu en dados, y cuece 6 minutos.",
+     "Incorpora los fideos y las espinacas el tiempo del paquete.",
+     "Sirve con el sésamo."]},
+  {"id": "crema-brocoli-queso", "name": "Crema de brócoli con queso", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"brocoli": 220, "patata": 120, "puerro": 50, "queso-curado": 20, "caldo-verduras": 250, "aceite": 7, "pipas-calabaza": 8, "sal": 0.8},
+   "steps": [
+     "Pocha el puerro con el aceite 5 minutos.",
+     "Añade la patata, el brócoli y el caldo, y cuece 15 minutos.",
+     "Tritura con el queso.",
+     "Sirve con las pipas."]},
+  {"id": "crema-champinones", "name": "Crema de champiñones", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"champinones": 220, "patata": 120, "cebolla": 50, "leche-semi": 100, "caldo-verduras": 200, "aceite": 8, "picatostes": 15, "pimienta": 0.2, "sal": 0.8},
+   "steps": [
+     "Sofríe la cebolla y los champiñones con el aceite 8 minutos.",
+     "Añade la patata y el caldo, y cuece 12 minutos.",
+     "Tritura con la leche y la pimienta.",
+     "Sirve con los picatostes."]},
+  {"id": "crema-lentejas-zanahoria", "name": "Crema de lentejas y zanahoria al curry", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"lentejas-cocidas": 180, "zanahoria": 120, "cebolla": 50, "caldo-verduras": 250, "yogur": 40, "curry": 2, "aceite": 7, "sal": 0.8},
+   "steps": [
+     "Pocha la cebolla y la zanahoria con el aceite 8 minutos.",
+     "Añade el curry, las lentejas y el caldo, y cuece 12 minutos.",
+     "Tritura y sirve con el yogur."]},
+  {"id": "crema-guisantes-menta", "name": "Crema de guisantes con menta y jamón", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"guisantes": 220, "patata": 100, "cebolla": 50, "caldo-verduras": 220, "jamon-serrano": 15, "menta": 2, "aceite": 7, "sal": 0.5},
+   "steps": [
+     "Pocha la cebolla con el aceite.",
+     "Añade la patata en dados y el caldo, y cuece 10 minutos.",
+     "Incorpora los guisantes, cuece 5 minutos más y tritura con la menta.",
+     "Sirve con el jamón tostado en la sartén."]},
+  {"id": "crema-coliflor", "name": "Crema de coliflor con almendras", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"coliflor": 250, "patata": 120, "puerro": 50, "leche-semi": 120, "caldo-verduras": 150, "almendras": 12, "aceite": 7, "nuez-moscada": 0.1, "sal": 0.8},
+   "steps": [
+     "Pocha el puerro con el aceite.",
+     "Añade la coliflor, la patata y el caldo, y cuece 15 minutos.",
+     "Tritura con la leche y la nuez moscada.",
+     "Sirve con las almendras tostadas."]},
+  {"id": "sopa-tomate-albahaca", "name": "Sopa de tomate y albahaca con garbanzos", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"tomate-triturado": 250, "garbanzos": 130, "cebolla": 60, "ajo": 4, "caldo-verduras": 200, "albahaca": 3, "aceite": 8, "azucar": 2, "sal": 0.8},
+   "steps": [
+     "Sofríe la cebolla y el ajo con el aceite.",
+     "Añade el tomate, el azúcar y el caldo, y cuece 12 minutos.",
+     "Tritura, incorpora los garbanzos y calienta 5 minutos.",
+     "Sirve con la albahaca."]},
+  {"id": "salmorejo", "name": "Salmorejo con huevo y jamón", "slots": ["dinner", "lunch"], "minutes": 15,
+   "ingredients": {"tomate": 320, "barra-pan": 60, "aceite": 15, "ajo": 2, "huevo": 55, "jamon-serrano": 20, "vinagre": 5, "sal": 0.8},
+   "steps": [
+     "Cuece el huevo 10 minutos.",
+     "Tritura el tomate con el pan, el ajo, el vinagre y la sal.",
+     "Añade el aceite poco a poco sin dejar de triturar.",
+     "Sirve muy frío con el huevo y el jamón picados."]},
+  {"id": "minestrone", "name": "Minestrone de verduras y alubias", "slots": ["dinner", "lunch"], "minutes": 35,
+   "ingredients": {"alubias-blancas": 120, "macarrones": 30, "calabacin": 80, "zanahoria": 50, "apio": 30, "tomate-triturado": 100, "caldo-verduras": 300, "aceite": 8, "grana": 8, "sal": 0.5},
+   "steps": [
+     "Sofríe las verduras en dados con el aceite 8 minutos.",
+     "Añade el tomate y el caldo, y cuece 12 minutos.",
+     "Incorpora la pasta y las alubias, y cuece hasta que la pasta esté tierna.",
+     "Sirve con el queso."]}
+]

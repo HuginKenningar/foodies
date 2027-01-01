@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +29,7 @@ fun MealCard(
     onAdd: (MealSlot) -> Unit,
     onEdit: (DiaryEntry) -> Unit,
     onCopy: (Meal) -> Unit,
+    onSaveAsMenu: (MealSlot) -> Unit,
 ) {
     val name = stringResource(meal.slot.label)
     FoodiesCard {
@@ -52,6 +54,9 @@ fun MealCard(
                 detail = amountText(entry.amount, entry.unit),
                 value = kcalText(entry.nutrition.wholeKcal),
             )
+        }
+        if (meal.entries.size > 1) {
+            TextButton(onClick = { onSaveAsMenu(meal.slot) }) { Text(stringResource(R.string.save_as_menu)) }
         }
     }
 }

@@ -259,52 +259,62 @@ Perfil, plan con fecha, peso y ejercicio.
 
 Catálogo de 207 menús, menús propios y filtros.
 
-- [ ] `FOOD-T-37` Crear el menú y el cálculo de calorías, macros y coste por ración.
+- [x] `FOOD-T-37` Crear el menú y el cálculo de calorías, macros y coste por ración.
+  - Hecha: 2027-01-01
   - Cumple: AC-31.1, AC-31.2, AC-32.2, AC-28.3; plan §4
   - Resultado: `domain/menu`
   - Comprobación: Unitarias y mutación
   - Depende de: T-11
-- [ ] `FOOD-T-38` Clasificar los menús por dieta.
+- [x] `FOOD-T-38` Clasificar los menús por dieta.
+  - Hecha: 2027-01-01
   - Cumple: AC-34.1; plan §4
   - Resultado: `domain/menu`
   - Comprobación: Unitarias y mutación
   - Depende de: T-37
-- [ ] `FOOD-T-39` Completar los 69 menús actuales, con aceite y todos los ingredientes con calorías.
+- [x] `FOOD-T-39` Completar los 69 menús actuales, con aceite y todos los ingredientes con calorías.
+  - Hecha: 2027-01-01
   - Cumple: AC-30.2; plan §4
   - Resultado: `catalog/menus`
   - Comprobación: Validador en verde; revisión de calorías por ración
   - Depende de: T-13, T-37
-- [ ] `FOOD-T-40` Guardar menús, copias propias y precios cambiados.
+- [x] `FOOD-T-40` Guardar menús, copias propias y precios cambiados.
+  - Hecha: 2027-01-01
   - Cumple: AC-29.1, AC-31.2, AC-32.1, AC-32.2; plan §4
   - Resultado: `data/database`
   - Comprobación: Integración
   - Depende de: T-14, T-37
-- [ ] `FOOD-T-41` Crear la lista y los filtros.
+- [x] `FOOD-T-41` Crear la lista y los filtros.
+  - Hecha: 2027-01-01
   - Cumple: AC-33.1, AC-33.2, AC-33.3; plan §6
   - Resultado: `presentation/menus`, `app/menus`
   - Comprobación: Unitarias, integración e interfaz
   - Depende de: T-17, T-38, T-40
-- [ ] `FOOD-T-42` Crear el detalle con raciones, pasos, coste y aviso de alergias.
+- [x] `FOOD-T-42` Crear el detalle con raciones, pasos, coste y aviso de alergias.
+  - Hecha: 2027-01-01
   - Cumple: AC-31.1, AC-31.2, AC-34.2; plan §6
   - Resultado: `presentation/menus`, `app/menus`
   - Comprobación: Unitarias e interfaz
   - Depende de: T-41
-- [ ] `FOOD-T-43` Crear el editor de menús.
+- [x] `FOOD-T-43` Crear el editor de menús.
+  - Hecha: 2027-01-01
   - Cumple: AC-32.1, AC-32.2; plan §6
   - Resultado: `presentation/menus`, `app/menus`
   - Comprobación: Unitarias e interfaz
   - Depende de: T-42
-- [ ] `FOOD-T-44` Registrar raciones de un menú en el diario y guardar una comida como menú.
+- [x] `FOOD-T-44` Registrar raciones de un menú en el diario y guardar una comida como menú.
+  - Hecha: 2027-01-01
   - Cumple: AC-14.2, AC-15.1, AC-16.1; plan §6
   - Resultado: `domain/diary`, `app/diary`
   - Comprobación: Integración
   - Depende de: T-19, T-43
-- [ ] `FOOD-T-45` Escribir los primeros 69 menús nuevos: desayunos y meriendas.
+- [x] `FOOD-T-45` Escribir los primeros 69 menús nuevos: desayunos y meriendas.
+  - Hecha: 2027-01-01
   - Cumple: AC-30.1, AC-30.2; plan §4
   - Resultado: `catalog/menus`
   - Comprobación: Validador en verde; revisión por tandas
   - Depende de: T-39
-- [ ] `FOOD-T-46` Escribir los otros 69 menús nuevos: cenas y comidas.
+- [x] `FOOD-T-46` Escribir los otros 69 menús nuevos: cenas y comidas.
+  - Hecha: 2027-01-01
   - Cumple: AC-30.1, AC-30.2, AC-33.1; plan §4
   - Resultado: `catalog/menus`
   - Comprobación: El validador cuenta 207 menús y los mínimos por momento

@@ -14,6 +14,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import foodies.app.R
 import foodies.app.common.ChipGroup
+import foodies.app.common.DeleteButton
+import foodies.app.common.ErrorNote
 import foodies.app.common.label
 import foodies.designsystem.component.FoodiesButton
 import foodies.designsystem.component.ScreenHeader
@@ -40,13 +42,26 @@ fun FoodEditorScreen(state: FoodEditorState, viewModel: FoodEditorViewModel, onB
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ScreenHeader(title, stringResource(R.string.back), onBack)
-        FoodFields(listOf(FoodField.NAME), state, viewModel::change)
-        ChipGroup(MeasureUnit.entries, state.draft.unit, MeasureUnit::label, viewModel::chooseUnit)
-        FoodFields(nutritionFields, state, viewModel::change)
-        FoodFields(listOf(FoodField.PRICE, FoodField.PIECE), state, viewModel::change)
-        FoodClassification(state, viewModel)
-        FoodiesButton(stringResource(R.string.save), viewModel::save, Modifier.fillMaxWidth())
-        if (!state.isNew) DeleteFoodButton(state.draft.text(FoodField.NAME), viewModel::delete)
+        if (!state.isLoading) FoodForm(state, viewModel)
+    }
+}
+
+@Composable
+private fun FoodForm(state: FoodEditorState, viewModel: FoodEditorViewModel) {
+    FoodFields(listOf(FoodField.NAME), state, viewModel::change)
+    ChipGroup(MeasureUnit.entries, state.draft.unit, MeasureUnit::label, viewModel::chooseUnit)
+    FoodFields(nutritionFields, state, viewModel::change)
+    FoodFields(listOf(FoodField.PRICE, FoodField.PIECE), state, viewModel::change)
+    FoodClassification(state, viewModel)
+    FoodiesButton(stringResource(R.string.save), viewModel::save, Modifier.fillMaxWidth())
+    if (state.isUsedInMenu) ErrorNote(stringResource(R.string.food_used_in_menu))
+    if (!state.isNew) {
+        DeleteButton(
+            label = stringResource(R.string.delete_food),
+            name = state.draft.text(FoodField.NAME),
+            consequence = stringResource(R.string.delete_food_consequence),
+            onDelete = viewModel::delete,
+        )
     }
 }
 

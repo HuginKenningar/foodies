@@ -1,9 +1,13 @@
 package foodies.domain.diary
 
+import foodies.domain.exercise.ExerciseEntry
 import foodies.domain.food.Mass
 import foodies.domain.food.Nutrition
 import foodies.domain.food.total
 import foodies.domain.goal.Goal
+import foodies.domain.goal.on
+import foodies.domain.profile.Profile
+import java.time.LocalDate
 
 enum class Macro { PROTEIN, CARBS, FAT }
 
@@ -26,6 +30,18 @@ data class DaySummary(val consumed: Nutrition, val goal: Goal? = null, val retur
             )
         }
 }
+
+fun summaryOn(
+    date: LocalDate,
+    entries: List<DiaryEntry>,
+    exercises: List<ExerciseEntry>,
+    profile: Profile?,
+    goals: List<Goal>,
+) = DaySummary(
+    consumed = entries.map(DiaryEntry::nutrition).total(),
+    goal = goals.on(date).takeIf { profile?.body?.canHaveGoal(date) == true },
+    returnedKcal = if (profile == null) 0 else profile.exerciseReturn.of(exercises.sumOf { it.kcal }),
+)
 
 private fun fractionOf(part: Int, whole: Int): Float = if (whole <= 0) 1f else part.toFloat() / whole
 

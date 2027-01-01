@@ -1,7 +1,6 @@
-package foodies.app.profile
+package foodies.app.common
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,24 +14,27 @@ import foodies.designsystem.component.FoodiesButton
 import foodies.designsystem.component.FoodiesSheet
 
 @Composable
-fun DeleteFoodButton(name: String, onDelete: () -> Unit) {
+fun DeleteButton(label: String, name: String, consequence: String, onDelete: () -> Unit) {
     var isConfirming by rememberSaveable { mutableStateOf(false) }
     FoodiesButton(
-        text = stringResource(R.string.delete_food),
+        text = label,
         onClick = { isConfirming = true },
         modifier = Modifier.fillMaxWidth(),
         style = ButtonStyle.DANGER,
     )
     if (isConfirming) {
         FoodiesSheet(
-            title = stringResource(R.string.delete_food_question, name),
+            title = stringResource(R.string.delete_question, name),
             closeLabel = stringResource(R.string.close),
             onDismiss = { isConfirming = false },
         ) {
-            Text(stringResource(R.string.delete_food_consequence))
+            Note(consequence)
             FoodiesButton(
                 text = stringResource(R.string.delete),
-                onClick = onDelete,
+                onClick = {
+                    isConfirming = false
+                    onDelete()
+                },
                 modifier = Modifier.fillMaxWidth(),
                 style = ButtonStyle.DANGER,
             )

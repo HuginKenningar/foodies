@@ -66,6 +66,14 @@ class FoodEditorViewModelTest : ViewModelTest() {
     }
 
     @Test
+    fun `keeps an own food while a menu uses it`() {
+        repository.usedInMenus = repository.stored.map { it.id }.toSet()
+        editor.delete()
+        assertTrue(editor.state.value.isUsedInMenu)
+        assertFalse(editor.state.value.isDone)
+    }
+
+    @Test
     fun `new foods get different ids`() {
         val ids = List(2) {
             FoodEditorViewModel(repository, foodId = null, initialName = "$it").apply {

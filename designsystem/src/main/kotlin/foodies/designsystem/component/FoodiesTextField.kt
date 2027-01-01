@@ -18,6 +18,7 @@ fun FoodiesTextField(
     isNumeric: Boolean = false,
     suffix: String? = null,
     error: String? = null,
+    isMultiline: Boolean = false,
 ) {
     OutlinedTextField(
         value = value,
@@ -27,7 +28,7 @@ fun FoodiesTextField(
         suffix = suffix?.let { { Text(it) } },
         supportingText = error?.let { { Text(it) } },
         isError = error != null,
-        singleLine = true,
+        singleLine = !isMultiline,
         keyboardOptions = KeyboardOptions(
             keyboardType = if (isNumeric) KeyboardType.Decimal else KeyboardType.Text,
         ),

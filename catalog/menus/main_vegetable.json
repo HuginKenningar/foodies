@@ -1,0 +1,24 @@
+[
+  {"id": "judias-patata", "name": "Judías verdes con patata y huevo", "slots": ["lunch", "dinner"], "minutes": 25,
+   "ingredients": {"judias-verdes": 200, "patata": 150, "huevo": 55, "ajo": 5, "pimenton": 1, "aceite": 8, "sal": 1},
+   "steps": [
+     "Cuece las patatas en trozos 8 minutos en agua con sal.",
+     "Añade las judías congeladas y los huevos lavados. Cuece 10 minutos más.",
+     "Dora el ajo laminado, aparta del fuego y añade el pimentón.",
+     "Escurre, pela los huevos y riega todo con el refrito."]},
+  {"id": "pisto-huevo", "name": "Pisto con huevo", "slots": ["lunch", "dinner"], "minutes": 45,
+   "ingredients": {"calabacin": 130, "berenjena": 100, "pimiento-rojo": 60, "pimiento-verde": 50, "cebolla": 60, "tomate-triturado": 130, "huevo": 55, "azucar": 2, "aceite": 8, "sal": 1},
+   "steps": [
+     "Corta todas las verduras en dados iguales.",
+     "Sofríe la cebolla y los pimientos 10 minutos.",
+     "Añade la berenjena y el calabacín y cocina 10 minutos más.",
+     "Agrega el tomate y una pizca de azúcar. Cuece 20 minutos a fuego suave.",
+     "Sirve con un huevo frito o a la plancha."]},
+  {"id": "coliflor-gratinada", "name": "Coliflor gratinada", "slots": ["lunch", "dinner"], "minutes": 40,
+   "ingredients": {"coliflor": 280, "leche": 150, "harina": 12, "mantequilla": 12, "queso-rallado": 40, "huevo": 55, "nuez-moscada": 0.1, "sal": 1},
+   "steps": [
+     "Cuece la coliflor en ramilletes 10 minutos y escúrrela bien. Cuece también los huevos.",
+     "Haz una bechamel con la mantequilla, la harina, la leche y la nuez moscada.",
+     "Pon la coliflor y los huevos partidos en una fuente, cubre con la bechamel y el queso.",
+     "Gratina a 200 °C 15 minutos."]}
+]

@@ -1,0 +1,67 @@
+[
+  {"id": "merluza-verde", "name": "Merluza en salsa verde", "slots": ["lunch", "dinner"], "minutes": 20,
+   "ingredients": {"merluza": 150, "guisantes": 50, "ajo": 5, "vino-blanco": 40, "caldo-pescado": 80, "harina": 5, "patata": 120, "perejil": 3, "aceite": 8, "sal": 1},
+   "steps": [
+     "Cuece las patatas en rodajas 12 minutos.",
+     "Dora el ajo picado, añade la harina y remueve un minuto.",
+     "Vierte el vino y el caldo sin dejar de remover. Añade los guisantes.",
+     "Pon la merluza descongelada y cocina 4 minutos por lado. Termina con mucho perejil."]},
+  {"id": "salmon-soja", "name": "Salmón con soja y miel", "slots": ["lunch", "dinner"], "minutes": 20,
+   "ingredients": {"salmon": 125, "brocoli": 120, "arroz-basmati": 65, "ajo": 3, "salsa-soja": 10, "miel": 7, "sesamo": 5, "aceite": 8},
+   "steps": [
+     "Pon a cocer el arroz y el brócoli al vapor o en agua 6 minutos.",
+     "Haz el salmón descongelado en la sartén 3 minutos por cada lado.",
+     "Mezcla dos partes de soja con una de miel y el ajo picado, viértelo y deja que se glasee un minuto.",
+     "Sirve con el arroz, el brócoli y sésamo por encima."]},
+  {"id": "bacalao-tomate", "name": "Bacalao con tomate", "slots": ["lunch", "dinner"], "minutes": 25,
+   "ingredients": {"bacalao": 130, "tomate-triturado": 150, "cebolla": 60, "pimiento-verde": 40, "barra-pan": 50, "azucar": 2, "aceite": 8, "sal": 1},
+   "steps": [
+     "Pocha la cebolla y el pimiento picados 8 minutos.",
+     "Añade el tomate y una pizca de azúcar. Cocina 10 minutos.",
+     "Pon el bacalao descongelado sobre la salsa, tapa y cocina 6 minutos.",
+     "Prueba de sal al final y sirve con pan."]},
+  {"id": "mejillones-vino", "name": "Mejillones al vino blanco", "slots": ["lunch", "dinner"], "minutes": 20,
+   "ingredients": {"mejillones": 120, "vino-blanco": 60, "cebolla": 40, "ajo": 5, "limon": 20, "barra-pan": 80, "laurel": 0.2, "perejil": 3, "aceite": 8},
+   "steps": [
+     "La cantidad de mejillones es sin concha: compra unos 400 g por persona.",
+     "Limpia los mejillones y tira los que estén rotos o abiertos y no se cierren al tocarlos.",
+     "Sofríe la cebolla y el ajo con el laurel 5 minutos.",
+     "Añade el vino y los mejillones, tapa y cocina 4 o 5 minutos, hasta que se abran.",
+     "Descarta los que sigan cerrados. Sirve con limón, perejil y pan."]},
+  {"id": "sepia-plancha", "name": "Sepia con ajo y perejil", "slots": ["lunch", "dinner"], "minutes": 20,
+   "ingredients": {"sepia": 160, "patata": 180, "ajo": 6, "limon": 20, "perejil": 3, "aceite": 8, "sal": 1},
+   "steps": [
+     "Cuece las patatas en dados 12 minutos.",
+     "Seca muy bien la sepia descongelada.",
+     "Saltéala a fuego muy fuerte 5 minutos, en tandas para que se dore.",
+     "Tritura ajo, perejil y aceite, y repártelo por encima con unas gotas de limón."]},
+  {"id": "dorada-horno", "name": "Dorada al horno con patatas", "slots": ["lunch", "dinner"], "minutes": 45,
+   "ingredients": {"dorada": 170, "patata": 200, "cebolla": 60, "tomate": 70, "limon": 25, "vino-blanco": 40, "ajo": 4, "perejil": 3, "aceite": 8, "sal": 1},
+   "steps": [
+     "La cantidad de dorada limpia es sin espinas: compra más o menos el doble.",
+     "Precalienta el horno a 190 °C.",
+     "Hornea las patatas y la cebolla en rodajas finas, con aceite y sal, 20 minutos.",
+     "Pon encima el tomate en rodajas y las doradas con limón. Riega con el vino.",
+     "Hornea 18-20 minutos y termina con ajo y perejil picados."]},
+  {"id": "salmon-verduras", "name": "Salmón al horno con verduras", "slots": ["lunch", "dinner"], "minutes": 35,
+   "ingredients": {"salmon": 125, "calabacin": 100, "zanahoria": 60, "pimiento-rojo": 60, "batata": 120, "limon": 20, "tomillo": 0.5, "aceite": 8, "sal": 1},
+   "steps": [
+     "Precalienta el horno a 200 °C.",
+     "Corta las verduras en bastones, mézclalas con aceite, sal y tomillo y hornea 20 minutos.",
+     "Pon el salmón descongelado encima, con limón, y hornea 10 minutos más."]},
+  {"id": "calabacines-atun", "name": "Calabacines rellenos de atún", "slots": ["lunch", "dinner"], "minutes": 45,
+   "ingredients": {"calabacin": 320, "atun": 60, "tomate-frito": 60, "cebolla": 50, "queso-rallado": 30, "aceite": 8, "oregano": 0.5, "sal": 1},
+   "steps": [
+     "Parte los calabacines a lo largo, vacíalos y hornéalos a 200 °C 15 minutos.",
+     "Sofríe la cebolla con la pulpa picada 10 minutos.",
+     "Añade el tomate frito, el atún y el orégano.",
+     "Rellena, cubre con queso y gratina 12 minutos."]},
+  {"id": "empanada-atun", "name": "Empanada de atún", "slots": ["lunch"], "minutes": 55,
+   "ingredients": {"masa-empanada": 150, "atun": 60, "cebolla": 60, "pimiento-rojo": 50, "tomate-frito": 60, "huevo": 27.5, "aceite": 8, "pimenton": 1, "sal": 1},
+   "steps": [
+     "Cuece un huevo por cada tres personas y guarda otro para pintar.",
+     "Sofríe la cebolla y el pimiento 12 minutos. Añade el tomate, el pimentón y el atún.",
+     "Extiende una lámina de masa, reparte el relleno frío y el huevo duro picado.",
+     "Cubre con la otra lámina, sella los bordes, pincha la masa y píntala con huevo.",
+     "Hornea a 200 °C 25-30 minutos."]}
+]

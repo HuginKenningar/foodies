@@ -1,0 +1,51 @@
+[
+  {"id": "garbanzos-espinacas", "name": "Garbanzos con espinacas", "slots": ["lunch"], "minutes": 20,
+   "ingredients": {"garbanzos": 180, "espinacas": 100, "tomate-triturado": 80, "ajo": 6, "comino": 0.5, "pimenton": 1, "aceite": 8, "sal": 1},
+   "steps": [
+     "Dora el ajo laminado con aceite y aparta la sartén del fuego.",
+     "Añade el pimentón y el comino, remueve y echa enseguida el tomate. Cocina 6 minutos.",
+     "Incorpora las espinacas y deja que bajen.",
+     "Añade los garbanzos con un poco de agua y cocina 5 minutos."]},
+  {"id": "lentejas-rapidas", "name": "Lentejas rápidas con verduras", "slots": ["lunch"], "minutes": 25,
+   "ingredients": {"lentejas-cocidas": 200, "zanahoria": 60, "cebolla": 50, "pimiento-verde": 40, "tomate-triturado": 60, "caldo-verduras": 150, "pimenton": 1, "laurel": 0.2, "aceite": 8, "sal": 1},
+   "steps": [
+     "Pica la cebolla, el pimiento y la zanahoria y sofríe 8 minutos.",
+     "Añade el pimentón, el tomate y el laurel. Cocina 4 minutos.",
+     "Agrega las lentejas escurridas y el caldo. Cuece 10 minutos a fuego suave."]},
+  {"id": "alubias-gambas", "name": "Alubias blancas con gambas", "slots": ["lunch"], "minutes": 20,
+   "ingredients": {"alubias-blancas": 190, "gambas": 90, "ajo": 5, "tomate-triturado": 50, "caldo-pescado": 80, "perejil": 3, "pimenton": 1, "aceite": 8, "sal": 1},
+   "steps": [
+     "Dora el ajo picado con aceite. Añade el tomate y el pimentón y cocina 5 minutos.",
+     "Agrega el caldo y las alubias escurridas. Cuece 6 minutos.",
+     "Echa las gambas y cocina 3 minutos más. Termina con perejil."]},
+  {"id": "chili-alubias", "name": "Chili de alubias rojas", "slots": ["lunch"], "minutes": 25,
+   "ingredients": {"alubias-rojas": 180, "maiz": 50, "tomate-triturado": 120, "cebolla": 50, "pimiento-rojo": 50, "arroz-largo": 50, "comino": 0.5, "cayena": 0.1, "aceite": 8, "sal": 1},
+   "steps": [
+     "Pon a cocer el arroz en agua con sal.",
+     "Sofríe la cebolla y el pimiento picados 7 minutos.",
+     "Añade comino, un poco de cayena y el tomate. Cocina 6 minutos.",
+     "Agrega las alubias escurridas y el maíz, cuece 5 minutos y sirve con el arroz."]},
+  {"id": "lentejas-chorizo", "name": "Lentejas con chorizo", "slots": ["lunch"], "minutes": 55,
+   "ingredients": {"lentejas": 80, "chorizo": 35, "patata": 80, "zanahoria": 50, "cebolla": 50, "pimiento-verde": 30, "tomate-triturado": 40, "pimenton": 1, "laurel": 0.2, "aceite": 8, "sal": 1},
+   "steps": [
+     "Pica la cebolla, el pimiento y la zanahoria y sofríe 8 minutos.",
+     "Añade el tomate y el pimentón y cocina 4 minutos.",
+     "Agrega las lentejas, el chorizo en rodajas, el laurel y agua hasta cubrir tres dedos por encima.",
+     "Cuece 25 minutos a fuego suave, añade la patata y cuece 20 minutos más.",
+     "Rectifica de sal y deja reposar 5 minutos."]},
+  {"id": "potaje-bacalao", "name": "Potaje de garbanzos, espinacas y bacalao", "slots": ["lunch"], "minutes": 45,
+   "ingredients": {"garbanzos": 180, "espinacas": 80, "bacalao": 80, "cebolla": 50, "tomate-triturado": 50, "ajo": 5, "huevo": 27.5, "caldo-pescado": 200, "pimenton": 1, "aceite": 8, "sal": 1},
+   "steps": [
+     "Cuece los huevos 10 minutos y resérvalos.",
+     "Sofríe la cebolla y el ajo 10 minutos. Añade el tomate y el pimentón.",
+     "Agrega los garbanzos y el caldo y cuece 15 minutos.",
+     "Añade las espinacas y el bacalao en trozos. Cocina 8 minutos.",
+     "Sirve con el huevo duro picado."]},
+  {"id": "curry-garbanzos", "name": "Curry de garbanzos y coliflor", "slots": ["lunch"], "minutes": 35,
+   "ingredients": {"garbanzos": 150, "coliflor": 130, "tomate-triturado": 100, "yogur": 60, "cebolla": 60, "jengibre": 4, "ajo": 4, "arroz-basmati": 60, "curry": 2, "comino": 0.5, "aceite": 8, "sal": 1},
+   "steps": [
+     "Sofríe la cebolla, el ajo y el jengibre picados 8 minutos. Añade el curry y el comino.",
+     "Agrega la coliflor en ramilletes, el tomate y medio vaso de agua. Tapa y cuece 15 minutos.",
+     "Añade los garbanzos y cocina 5 minutos.",
+     "Fuera del fuego, mezcla con el yogur. Sirve con arroz."]}
+]

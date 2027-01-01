@@ -1,5 +1,6 @@
 package foodies.app.onboarding
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -12,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import foodies.app.R
 import foodies.app.common.Note
 import foodies.app.common.ScreenColumn
@@ -36,7 +38,7 @@ private fun ModeChoice(onDiet: () -> Unit, onOnlyMeals: () -> Unit) {
         Text(
             text = stringResource(R.string.welcome),
             style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.semantics { heading() },
+            modifier = Modifier.padding(top = 24.dp).semantics { heading() },
         )
         Note(stringResource(R.string.welcome_detail))
         FoodiesCard {
