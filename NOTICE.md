@@ -8,3 +8,10 @@ Están en `.claude/skills/`, sin cambios, y no forman parte de la aplicación. C
 |---|---|---|---|
 | `testing-setup`, `jetpack-compose-performance`, `navigation-3`, `edge-to-edge`, `camerax`, `android-permissions-security`, `r8-analyzer` | [android/skills](https://github.com/android/skills) | `c3391a1fd07434c7d4e4b34838cbca26e5f569d0` | Apache 2.0 |
 | `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) | `558baad362af1352fb24c7998d758ba15ed8d581` | MIT |
+
+## Recursos de la aplicación
+
+| Recurso | Origen | Licencia |
+|---|---|---|
+| Letra Plus Jakarta Sans | [google/fonts](https://github.com/google/fonts/tree/main/ofl/plusjakartasans) | SIL Open Font License 1.1, copia en `designsystem/licenses/` |
+| Iconos Material Symbols Rounded | [google/material-design-icons](https://github.com/google/material-design-icons) | Apache 2.0 |
