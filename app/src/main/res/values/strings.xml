@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Foodies</string>
+    <string name="tab_today">Hoy</string>
+    <string name="tab_menus">Menús</string>
+    <string name="tab_home">Casa</string>
+    <string name="tab_progress">Progreso</string>
+    <string name="tab_profile">Perfil</string>
 </resources>
