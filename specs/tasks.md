@@ -354,17 +354,17 @@ Evolución del peso y ajuste del objetivo con datos reales.
 
 Semana, familia, sincronización por wifi y despensa.
 
-- [ ] `FOOD-T-52` Crear miembros, costumbre semanal y excepciones.
+- [x] `FOOD-T-52` Crear miembros, costumbre semanal y excepciones.
   - Cumple: AC-39.1, AC-40.1; plan §4
   - Resultado: `domain/household`, `data/database`
   - Comprobación: Unitarias e integración
   - Depende de: T-14
-- [ ] `FOOD-T-53` Crear la planificación con raciones, invitados y avisos de dieta.
+- [x] `FOOD-T-53` Crear la planificación con raciones, invitados y avisos de dieta.
   - Cumple: AC-40.1, AC-40.2, AC-40.3; plan §4
   - Resultado: `domain/household`, `data/database`
   - Comprobación: Unitarias, mutación e integración
   - Depende de: T-38, T-40, T-52
-- [ ] `FOOD-T-54` Crear la pantalla de la semana y la de familia.
+- [x] `FOOD-T-54` Crear la pantalla de la semana y la de familia.
   - Cumple: AC-39.1, AC-40.1, AC-40.2, AC-40.3; plan §6
   - Resultado: `presentation/home`, `app/home`
   - Comprobación: Unitarias e interfaz
@@ -389,22 +389,22 @@ Semana, familia, sincronización por wifi y despensa.
   - Resultado: `presentation/home`, `app/home`
   - Comprobación: Unitarias e interfaz, con permisos denegados
   - Depende de: T-54, T-57
-- [ ] `FOOD-T-59` Crear la despensa con lugares y caducidad.
+- [x] `FOOD-T-59` Crear la despensa con lugares y caducidad.
   - Cumple: AC-35.1; plan §4
   - Resultado: `domain/pantry`, `data/database`, `app/home`
   - Comprobación: Unitarias, integración e interfaz
   - Depende de: T-14, T-09
-- [ ] `FOOD-T-60` Calcular qué se puede cocinar, qué falta y cuánto cuesta.
+- [x] `FOOD-T-60` Calcular qué se puede cocinar, qué falta y cuánto cuesta.
   - Cumple: AC-36.1, AC-38.1; plan §4
   - Resultado: `domain/pantry`, `app/home`
   - Comprobación: Unitarias y mutación
   - Depende de: T-53, T-59
-- [ ] `FOOD-T-61` Crear cocinar y deshacer, con descuento de la despensa y paso al diario.
+- [x] `FOOD-T-61` Crear cocinar y deshacer, con descuento de la despensa y paso al diario.
   - Cumple: AC-37.1, AC-37.2, AC-37.3, AC-42.1, AC-42.2; plan §4
   - Resultado: `domain/pantry`, `data/database`, `app/home`
   - Comprobación: Integración: deshacer deja todo igual
   - Depende de: T-44, T-54, T-60
-- [ ] `FOOD-T-62` Aplicar «Solo comidas» en todas las pantallas.
+- [x] `FOOD-T-62` Aplicar «Solo comidas» en todas las pantallas.
   - Cumple: AC-01.2, AC-01.3, AC-01.4, AC-42.2; plan §6
   - Resultado: `presentation`, `app`
   - Comprobación: Recorre todas las pantallas y busca calorías, macros y peso

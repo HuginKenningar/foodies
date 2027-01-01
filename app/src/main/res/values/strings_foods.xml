@@ -22,5 +22,5 @@
     <string name="error_required">Falta este dato.</string>
     <string name="error_invalid">Escribe un número válido.</string>
     <string name="error_macros">Proteínas, hidratos, grasas y fibra no pueden sumar más de 100 g.</string>
-    <string name="food_used_in_menu">Este alimento está en un menú tuyo. Quítalo antes de ese menú.</string>
+    <string name="food_used_in_menu">Este alimento está en un menú tuyo o en la despensa. Quítalo antes de ahí.</string>
 </resources>

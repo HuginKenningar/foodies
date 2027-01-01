@@ -12,8 +12,10 @@ import foodies.domain.food.Price
 import foodies.domain.food.toText
 import foodies.domain.menu.MenuCost
 import foodies.domain.weight.Weight
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
 import java.util.Locale
 import kotlin.math.abs
 
@@ -36,6 +38,9 @@ fun weightText(weight: Weight): String = stringResource(R.string.kilos, weight.t
 @Composable
 fun shortDateText(date: LocalDate): String =
     date.format(DateTimeFormatter.ofPattern(stringResource(R.string.short_date_pattern), spanish))
+
+fun weekdayName(day: DayOfWeek): String =
+    day.getDisplayName(TextStyle.FULL, spanish).replaceFirstChar { it.uppercase(spanish) }
 
 @Composable
 fun kilosText(kilos: Double): String = stringResource(R.string.kilos, "%.1f".format(spanish, kilos))

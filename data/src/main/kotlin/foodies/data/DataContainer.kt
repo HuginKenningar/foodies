@@ -7,14 +7,18 @@ import foodies.data.database.RoomDiaryRepository
 import foodies.data.database.RoomExerciseRepository
 import foodies.data.database.RoomFoodRepository
 import foodies.data.database.RoomGoalRepository
+import foodies.data.database.RoomHouseholdRepository
 import foodies.data.database.RoomMenuRepository
+import foodies.data.database.RoomPantryRepository
 import foodies.data.database.RoomProfileRepository
 import foodies.data.database.RoomWeightRepository
 import foodies.domain.diary.DiaryRepository
 import foodies.domain.exercise.ExerciseRepository
 import foodies.domain.food.FoodRepository
 import foodies.domain.goal.GoalRepository
+import foodies.domain.household.HouseholdRepository
 import foodies.domain.menu.MenuRepository
+import foodies.domain.pantry.PantryRepository
 import foodies.domain.profile.ProfileRepository
 import foodies.domain.weight.WeightRepository
 
@@ -28,6 +32,8 @@ class DataContainer(private val context: Context) {
     val goals: GoalRepository = RoomGoalRepository(database.profileDao())
     val weights: WeightRepository = RoomWeightRepository(database.weightDao())
     val exercises: ExerciseRepository = RoomExerciseRepository(database.exerciseDao())
+    val household: HouseholdRepository = RoomHouseholdRepository(database.householdDao())
+    val pantry: PantryRepository = RoomPantryRepository(database.pantryDao(), foods)
 
     suspend fun loadCatalog() {
         val version = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime

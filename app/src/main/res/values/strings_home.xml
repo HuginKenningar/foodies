@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_week">Semana</string>
+    <string name="section_pantry">Despensa</string>
+    <string name="section_cook">Cocinar</string>
+    <string name="section_family">Familia</string>
+    <string name="next_days">Desde el %1$s</string>
+    <string name="previous_week">Semana anterior</string>
+    <string name="next_week">Semana siguiente</string>
+    <string name="meal_with_dish">%1$s: %2$s</string>
+    <string name="nobody_home">Nadie come en casa</string>
+    <string name="eaters">Comen: %1$s</string>
+    <string name="eats_here">Come en casa</string>
+    <string name="eats_away">No come en casa</string>
+    <string name="cooked_by">Cocinado. %1$s</string>
+    <plurals name="guests">
+        <item quantity="one">%1$d invitado</item>
+        <item quantity="many">%1$d invitados</item>
+        <item quantity="other">%1$d invitados</item>
+    </plurals>
+    <string name="fewer_guests">Un invitado menos</string>
+    <string name="more_guests">Un invitado más</string>
+    <string name="unsuited">No encaja con la dieta de %1$s.</string>
+    <string name="shortage">Falta para la semana</string>
+    <plurals name="missing_foods">
+        <item quantity="one">%1$d alimento · %2$s</item>
+        <item quantity="many">%1$d alimentos · %2$s</item>
+        <item quantity="other">%1$d alimentos · %2$s</item>
+    </plurals>
+    <string name="hide_list">Ocultar lista</string>
+    <string name="nothing_missing">No falta nada para los platos elegidos.</string>
+    <string name="choose_dish">Elegir plato</string>
+    <string name="change_dish">Cambiar plato</string>
+    <string name="remove_dish">Quitar plato</string>
+    <string name="cooked">Ya está cocinado</string>
+    <string name="cooked_detail">Al marcarlo se descuentan los ingredientes de la despensa.</string>
+    <string name="add_own_ration">Añadir mi ración al diario</string>
+    <string name="ration_recorded">Tu ración ya está en el diario.</string>
+    <string name="empty_pantry">Aquí verás lo que tienes en casa. Añade lo primero.</string>
+    <string name="add_to_pantry">Añadir a la despensa</string>
+    <string name="expiry">Caduca</string>
+    <string name="no_expiry">Sin fecha</string>
+    <string name="expired">Caducó: %1$s</string>
+    <string name="expires_today">Caduca hoy</string>
+    <plurals name="expires_in">
+        <item quantity="one">Caduca en %1$d día</item>
+        <item quantity="many">Caduca en %1$d días</item>
+        <item quantity="other">Caduca en %1$d días</item>
+    </plurals>
+    <string name="expires_on">Caduca el %1$s</string>
+    <string name="used_up">Se ha acabado</string>
+    <string name="ready_to_cook">Puedes cocinar</string>
+    <string name="almost_ready">Casi: te faltan uno o dos ingredientes</string>
+    <string name="nothing_ready">Con lo que hay en la despensa no sale ningún menú completo.</string>
+    <string name="missing_ingredients">Falta: %1$s</string>
+    <string name="empty_family">Añade a las personas que comen en casa para saber quién come cada día.</string>
+    <string name="add_member">Añadir persona</string>
+    <string name="edit_member">Editar persona</string>
+    <string name="delete_member">Quitar persona</string>
+    <string name="delete_member_consequence">Dejará de aparecer en la semana.</string>
+    <string name="member_name">Nombre</string>
+    <string name="eats_everything">Come de todo</string>
+    <string name="eats_fish">Pescado, sin carne</string>
+    <string name="usual_meals">Suele comer en casa</string>
+    <string name="usual_meals_count">Come en casa %1$d de 14 veces por semana</string>
+    <string name="day_and_meal">%1$s, %2$s</string>
+</resources>

@@ -7,22 +7,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import foodies.app.R
 import foodies.app.common.Note
+import foodies.app.common.ServingsStepper
 import foodies.app.common.amountText
 import foodies.app.common.costText
-import foodies.app.common.kcalText
+import foodies.app.common.kcalInDiet
 import foodies.app.common.label
 import foodies.app.common.macrosText
 import foodies.app.common.personLabel
 import foodies.designsystem.component.FoodiesCard
-import foodies.designsystem.component.FoodiesIconButton
-import foodies.designsystem.icon.FoodiesIcon
 import foodies.domain.menu.Menu
 
 @Composable
@@ -42,8 +39,10 @@ fun PortionCard(menu: Menu) {
 
 @Composable
 private fun Totals(menu: Menu) {
-    Text(kcalText(menu.nutrition.wholeKcal), style = MaterialTheme.typography.headlineMedium)
-    Note(macrosText(menu.nutrition))
+    kcalInDiet(menu.nutrition)?.let {
+        Text(it, style = MaterialTheme.typography.headlineMedium)
+        Note(macrosText(menu.nutrition))
+    }
     Note(stringResource(R.string.approximate_cost, costText(menu.cost)))
 }
 
@@ -51,11 +50,7 @@ private fun Totals(menu: Menu) {
 fun IngredientsCard(prepared: Menu, servings: Int, onChangeServings: (Int) -> Unit) {
     FoodiesCard {
         Text(stringResource(R.string.ingredients), style = MaterialTheme.typography.titleMedium)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            FoodiesIconButton(FoodiesIcon.REMOVE, stringResource(R.string.fewer_servings), { onChangeServings(-1) })
-            Text(pluralStringResource(R.plurals.servings, servings, servings))
-            FoodiesIconButton(FoodiesIcon.ADD, stringResource(R.string.more_servings), { onChangeServings(1) })
-        }
+        ServingsStepper(servings, onChangeServings)
         prepared.ingredients.forEach { (food, amount) ->
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
                 Text(food.name, Modifier.weight(1f))

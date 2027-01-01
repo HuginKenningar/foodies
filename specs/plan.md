@@ -77,9 +77,9 @@ Las carpetas van por función y no por tipo técnico: todo lo de un tema está j
 | `food_price` | Precio cambiado por la persona |
 | `menu`, `menu_ingredient` | Plato, pasos, tiempo, momento, origen y cantidades por ración |
 | `pantry_item` | Alimento, cantidad, lugar y caducidad |
-| `member`, `usual_attendance`, `attendance` | Familia, costumbre semanal y excepciones por día, con la versión de cada cambio |
+| `member`, `attendance` | Familia con su costumbre semanal, y excepciones por día, con la versión de cada cambio |
 | `family_group`, `sync_peer` | Identificador de la familia; y última sincronización con cada móvil |
-| `planned_dish`, `pantry_deduction` | Plato por día y comida; y lo descontado, para poder deshacerlo |
+| `planned_meal`, `pantry_deduction` | Plato por día y comida; y lo descontado, para poder deshacerlo |
 
 - Los pesos y cantidades se guardan en enteros (gramos, miligramos, céntimos) para evitar errores de redondeo. Solo se redondea al mostrar.
 - Las fechas son días locales, sin hora, para que un viaje no mueva el diario.

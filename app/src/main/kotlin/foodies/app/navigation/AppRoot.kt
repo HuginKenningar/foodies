@@ -2,13 +2,16 @@ package foodies.app.navigation
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import foodies.app.common.LocalShowsNutrition
 import foodies.app.onboarding.OnboardingScreen
 import foodies.data.DataContainer
 import foodies.designsystem.component.FoodiesBackground
 import foodies.designsystem.theme.FoodiesTheme
+import foodies.domain.profile.AppMode
 import foodies.domain.profile.ThemeChoice
 import foodies.presentation.session.SessionViewModel
 
@@ -22,7 +25,9 @@ fun AppRoot(container: DataContainer) {
             when {
                 session.isLoading -> Unit
                 profile == null -> OnboardingScreen(container, viewModel::useOnlyForMeals)
-                else -> FoodiesApp(container, profile.mode)
+                else -> CompositionLocalProvider(LocalShowsNutrition provides (profile.mode == AppMode.DIET)) {
+                    FoodiesApp(container, profile.mode)
+                }
             }
         }
     }

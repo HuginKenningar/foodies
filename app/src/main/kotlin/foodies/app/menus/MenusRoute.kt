@@ -23,7 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import foodies.app.R
 import foodies.app.common.Note
-import foodies.app.common.kcalText
+import foodies.app.common.kcalInDiet
 import foodies.app.common.personLabel
 import foodies.app.navigation.MenuDestination
 import foodies.app.navigation.MenuEditorDestination
@@ -104,6 +104,6 @@ private fun MenuRow(menu: Menu, onClick: () -> Unit) {
         title = menu.name,
         onClick = onClick,
         detail = menuDetail(menu),
-        value = kcalText(menu.nutrition.wholeKcal),
+        value = kcalInDiet(menu.nutrition),
     )
 }

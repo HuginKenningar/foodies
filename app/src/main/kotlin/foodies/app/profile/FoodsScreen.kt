@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import foodies.app.R
-import foodies.app.common.kcalText
+import foodies.app.common.kcalInDiet
 import foodies.app.common.priceText
 import foodies.designsystem.component.FoodiesButton
 import foodies.designsystem.component.FoodiesChip
@@ -62,6 +62,6 @@ private fun FoodRow(food: Food, onClick: () -> Unit) {
         title = food.name,
         onClick = onClick,
         detail = if (food.isCustom) stringResource(R.string.own_food_detail, price) else price,
-        value = kcalText(food.nutrition.wholeKcal),
+        value = kcalInDiet(food.nutrition),
     )
 }

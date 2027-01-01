@@ -16,6 +16,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import foodies.app.exercise.ExercisesRoute
 import foodies.app.goal.GoalRoute
+import foodies.app.home.HomeRoute
 import foodies.app.menus.MenuDetailRoute
 import foodies.app.menus.MenuEditorRoute
 import foodies.app.menus.MenusRoute
@@ -72,8 +73,8 @@ private fun TabContent(tab: Tab, container: DataContainer, navigator: Navigator)
     when (tab) {
         Tab.TODAY -> TodayRoute(container, navigator)
         Tab.MENUS -> MenusRoute(container, navigator)
+        Tab.HOME -> HomeRoute(container, navigator)
         Tab.PROGRESS -> ProgressRoute(container)
-        Tab.PROFILE -> ProfileRoute(container, navigator)
-        else -> TabTitle(tab)
+        else -> ProfileRoute(container, navigator)
     }
 }

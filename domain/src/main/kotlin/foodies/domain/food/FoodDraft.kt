@@ -9,6 +9,7 @@ private val macroRange = 0L..100_000L
 private val pieceRange = 1L..10_000_000L
 private val fullMass = Mass.ofGrams(100.0)
 private val macroFields = setOf(FoodField.PROTEIN, FoodField.CARBS, FoodField.FAT, FoodField.FIBER)
+private val nutritionFields = macroFields + FoodField.KCAL
 private val optionalFields = setOf(FoodField.FIBER, FoodField.PRICE, FoodField.PIECE)
 
 data class FoodDraft(
@@ -17,7 +18,10 @@ data class FoodDraft(
     val unit: MeasureUnit = MeasureUnit.GRAM,
     val place: StoragePlace = StoragePlace.PANTRY,
     val origin: FoodOrigin = FoodOrigin.PLANT,
+    val skipsNutrition: Boolean = false,
 ) {
+    private val required get() = FoodField.entries - optionalFields - (if (skipsNutrition) nutritionFields else emptySet())
+
     fun with(field: FoodField, text: String) = copy(values = values + (field to text))
 
     fun text(field: FoodField): String = values[field].orEmpty().trim()
@@ -47,7 +51,7 @@ data class FoodDraft(
     }
 
     private fun errorOf(field: FoodField): FieldError? = when {
-        text(field).isEmpty() -> FieldError.REQUIRED.takeIf { field !in optionalFields }
+        text(field).isEmpty() -> FieldError.REQUIRED.takeIf { field in required }
         isValid(field) -> null
         else -> FieldError.INVALID
     }

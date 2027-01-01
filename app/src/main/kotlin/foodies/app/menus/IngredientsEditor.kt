@@ -15,7 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import foodies.app.R
 import foodies.app.common.Note
-import foodies.app.common.kcalText
+import foodies.app.common.kcalInDiet
 import foodies.app.common.symbol
 import foodies.designsystem.component.ButtonStyle
 import foodies.designsystem.component.FoodiesButton
@@ -85,7 +85,7 @@ fun IngredientPicker(query: String, foods: List<Food>, viewModel: MenuEditorView
 private fun ColumnScope.FoodList(foods: List<Food>, onSelect: (Food) -> Unit) {
     LazyColumn(Modifier.weight(1f, fill = false).height(ListHeight)) {
         items(foods, key = { it.id.value }) { food ->
-            FoodiesListItem(food.name, { onSelect(food) }, value = kcalText(food.nutrition.wholeKcal))
+            FoodiesListItem(food.name, { onSelect(food) }, value = kcalInDiet(food.nutrition))
         }
     }
 }

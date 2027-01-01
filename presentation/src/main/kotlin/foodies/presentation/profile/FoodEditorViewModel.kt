@@ -35,12 +35,13 @@ class FoodEditorViewModel(
     private val repository: FoodRepository,
     private val foodId: FoodId?,
     initialName: String = "",
+    private val skipsNutrition: Boolean = false,
     private val newId: () -> String = { UUID.randomUUID().toString() },
 ) : ViewModel() {
     private val mutableState =
         MutableStateFlow(
             FoodEditorState(
-                draft = FoodDraft().with(FoodField.NAME, initialName),
+                draft = FoodDraft(skipsNutrition = skipsNutrition).with(FoodField.NAME, initialName),
                 isNew = foodId == null,
                 isLoading = foodId != null,
             ),
@@ -84,7 +85,7 @@ class FoodEditorViewModel(
 
     private suspend fun load(id: FoodId) {
         val food = repository.foods.first().first { it.id == id }
-        mutableState.update { it.copy(draft = food.toDraft(), isLoading = false) }
+        mutableState.update { it.copy(draft = food.toDraft().copy(skipsNutrition = skipsNutrition), isLoading = false) }
     }
 
     private fun updateDraft(change: (FoodDraft) -> FoodDraft) =

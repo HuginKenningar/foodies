@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import foodies.app.R
 import foodies.app.common.ChipGroup
+import foodies.app.common.LocalShowsNutrition
 import foodies.app.common.Note
 import foodies.app.common.kcalText
 import foodies.app.common.label
@@ -25,7 +26,7 @@ private val kcalLabels = mapOf(300 to R.string.kcal_300, 450 to R.string.kcal_45
 @Composable
 fun MenuFiltersSheet(state: MenusState, viewModel: MenusViewModel, onClose: () -> Unit) {
     val filter = state.filter
-    FoodiesSheet(stringResource(R.string.filters), stringResource(R.string.close), onClose) {
+    FoodiesSheet(stringResource(R.string.filters), stringResource(R.string.close), onClose, scrolls = true) {
         FilterGroup(MealSlot.entries - MealSlot.OTHER, filter.slot, MealSlot::label, R.string.filter_slot) {
             viewModel.change { copy(slot = it) }
         }
@@ -35,16 +36,7 @@ fun MenuFiltersSheet(state: MenusState, viewModel: MenusViewModel, onClose: () -
         FilterGroup(minuteLabels.keys.toList(), filter.maxMinutes, minuteLabels::getValue, R.string.filter_minutes) {
             viewModel.change { copy(maxMinutes = it) }
         }
-        FilterGroup(kcalLabels.keys.toList(), filter.maxKcal, kcalLabels::getValue, R.string.filter_kcal) {
-            viewModel.change { copy(maxKcal = it) }
-        }
-        state.remainingKcal?.let { remaining ->
-            FoodiesChip(
-                text = stringResource(R.string.fits_today, kcalText(remaining.coerceAtLeast(0))),
-                selected = state.onlyFitting,
-                onClick = { viewModel.showOnlyFitting(!state.onlyFitting) },
-            )
-        }
+        if (LocalShowsNutrition.current) KcalFilters(state, viewModel)
         Note(stringResource(R.string.allergy_notice))
         FoodiesButton(stringResource(R.string.show_menus, state.menus.size), onClose, Modifier.fillMaxWidth())
         FoodiesButton(
@@ -53,6 +45,20 @@ fun MenuFiltersSheet(state: MenusState, viewModel: MenusViewModel, onClose: () -
             modifier = Modifier.fillMaxWidth(),
             style = ButtonStyle.SECONDARY,
             enabled = state.activeFilters > 0,
+        )
+    }
+}
+
+@Composable
+private fun KcalFilters(state: MenusState, viewModel: MenusViewModel) {
+    FilterGroup(kcalLabels.keys.toList(), state.filter.maxKcal, kcalLabels::getValue, R.string.filter_kcal) {
+        viewModel.change { copy(maxKcal = it) }
+    }
+    state.remainingKcal?.let { remaining ->
+        FoodiesChip(
+            text = stringResource(R.string.fits_today, kcalText(remaining.coerceAtLeast(0))),
+            selected = state.onlyFitting,
+            onClick = { viewModel.showOnlyFitting(!state.onlyFitting) },
         )
     }
 }

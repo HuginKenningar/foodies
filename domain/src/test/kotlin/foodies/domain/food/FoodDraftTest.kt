@@ -18,6 +18,13 @@ class FoodDraftTest {
     private fun errorsWith(field: FoodField, text: String) = complete.with(field, text).errors()
 
     @Test
+    fun `AC-01-3 does not ask for nutrition when it is hidden`() {
+        val draft = FoodDraft(skipsNutrition = true)
+        assertEquals(mapOf(FoodField.NAME to FieldError.REQUIRED), draft.errors())
+        assertEquals(Nutrition.ZERO, draft.with(FoodField.NAME, "Salt").toFood(FoodId("salt"))?.nutrition)
+    }
+
+    @Test
     fun `AC-28-1 points at every missing field`() {
         val required = setOf(FoodField.NAME, FoodField.KCAL, FoodField.PROTEIN, FoodField.CARBS, FoodField.FAT)
         assertEquals(required.associateWith { FieldError.REQUIRED }, FoodDraft().errors())

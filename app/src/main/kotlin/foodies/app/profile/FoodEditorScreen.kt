@@ -16,6 +16,7 @@ import foodies.app.R
 import foodies.app.common.ChipGroup
 import foodies.app.common.DeleteButton
 import foodies.app.common.ErrorNote
+import foodies.app.common.LocalShowsNutrition
 import foodies.app.common.label
 import foodies.designsystem.component.FoodiesButton
 import foodies.designsystem.component.ScreenHeader
@@ -50,7 +51,7 @@ fun FoodEditorScreen(state: FoodEditorState, viewModel: FoodEditorViewModel, onB
 private fun FoodForm(state: FoodEditorState, viewModel: FoodEditorViewModel) {
     FoodFields(listOf(FoodField.NAME), state, viewModel::change)
     ChipGroup(MeasureUnit.entries, state.draft.unit, MeasureUnit::label, viewModel::chooseUnit)
-    FoodFields(nutritionFields, state, viewModel::change)
+    if (LocalShowsNutrition.current) FoodFields(nutritionFields, state, viewModel::change)
     FoodFields(listOf(FoodField.PRICE, FoodField.PIECE), state, viewModel::change)
     FoodClassification(state, viewModel)
     FoodiesButton(stringResource(R.string.save), viewModel::save, Modifier.fillMaxWidth())

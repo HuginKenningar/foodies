@@ -1,0 +1,95 @@
+package foodies.presentation.home
+
+import foodies.domain.food.Amount
+import foodies.domain.food.StoragePlace
+import foodies.domain.pantry.PantryItem
+import foodies.presentation.FakeFoodRepository
+import foodies.presentation.FakeHouseholdRepository
+import foodies.presentation.FakeMenuRepository
+import foodies.presentation.FakePantryRepository
+import foodies.presentation.ViewModelTest
+import foodies.presentation.ana
+import foodies.presentation.food
+import foodies.presentation.leo
+import foodies.presentation.menu
+import foodies.presentation.sampleToday
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class PantryViewModelTest : ViewModelTest() {
+    private val rice = food("rice", "Arroz")
+    private val egg = food("egg", "Huevo")
+    private val pantry = FakePantryRepository()
+    private val viewModel = PantryViewModel(pantry, FakeFoodRepository(rice, egg), sampleToday)
+    private val state get() = viewModel.state.value
+
+    @Test
+    fun `AC-35-1 adds foods and shows first what expires`() = observing(viewModel.state) {
+        assertTrue(state.foods.isEmpty())
+        viewModel.search("arr")
+        assertEquals(listOf(rice), state.foods)
+        viewModel.add(rice)
+        assertNull(state.query)
+        viewModel.save()
+        assertEquals(true, state.editor?.isNew)
+        viewModel.change { copy(amount = "500") }
+        viewModel.save()
+        assertNull(state.editor)
+        viewModel.add(egg)
+        viewModel.change { copy(amount = "120", place = StoragePlace.FRIDGE, expiresOn = sampleToday.plusDays(3)) }
+        viewModel.save()
+        val eggs = PantryItem(2, egg, Amount.ofGrams(120.0), StoragePlace.FRIDGE, sampleToday.plusDays(3))
+        assertEquals(listOf(eggs, PantryItem(1, rice, Amount.ofGrams(500.0))), state.items)
+    }
+
+    @Test
+    fun `edits and deletes an item`() = observing(viewModel.state) {
+        val item = PantryItem(1, rice, Amount.ofGrams(500.0), StoragePlace.FREEZER, sampleToday)
+        pantry.save(item)
+        viewModel.edit(item)
+        val editor = assertNotNull(state.editor)
+        assertEquals(PantryItemEditor(rice, 1, "500", StoragePlace.FREEZER, sampleToday), editor)
+        assertFalse(editor.isNew)
+        viewModel.edit(item.copy(amount = Amount(0)))
+        assertEquals("", state.editor?.amount)
+        viewModel.close()
+        viewModel.change { copy(amount = "1") }
+        viewModel.save()
+        viewModel.delete()
+        assertEquals(listOf(item), state.items)
+        viewModel.edit(item)
+        viewModel.delete()
+        assertTrue(state.items.isEmpty())
+        assertNull(state.editor)
+    }
+
+    @Test
+    fun `AC-36-1 separates the menus that can be cooked`() {
+        val household = FakeHouseholdRepository()
+        val items = FakePantryRepository(household, PantryItem(1, rice, Amount.ofGrams(200.0)))
+        val risotto = menu("risotto", rice, grams = 100.0)
+        val cookable = CookableViewModel(items, FakeMenuRepository(risotto, menu("omelette", egg)), household)
+        observing(cookable.state) {
+            assertEquals(1, cookable.state.value.servings)
+            assertEquals(listOf("risotto"), cookable.state.value.ready.map { it.menu.name })
+            assertEquals(listOf("omelette"), cookable.state.value.almost.map { it.menu.name })
+            listOf(ana, leo).forEach { member -> household.change { it.save(member) } }
+            assertEquals(2, cookable.state.value.servings)
+            cookable.changeServings(1)
+            assertEquals(3, cookable.state.value.servings)
+            assertTrue(cookable.state.value.ready.isEmpty())
+            cookable.changeServings(-9)
+            assertEquals(1, cookable.state.value.servings)
+        }
+    }
+
+    @Test
+    fun `uses the current day`() {
+        val current = PantryViewModel(pantry, FakeFoodRepository())
+        observing(current.state) { assertTrue(current.state.value.items.isEmpty()) }
+    }
+}
