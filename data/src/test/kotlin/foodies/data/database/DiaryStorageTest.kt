@@ -27,7 +27,7 @@ class DiaryStorageTest {
     private val monday = LocalDate.of(2026, 3, 2)
 
     private suspend fun catalogFood(id: String): Food {
-        CatalogLoader(storage.context.assets, storage.database.foodDao()).loadIfNeeded(version = 1)
+        CatalogLoader(storage.context.assets, storage.database).loadIfNeeded(version = 1)
         return foods.foods.first().single { it.id == FoodId(id) }
     }
 

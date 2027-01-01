@@ -1,21 +1,27 @@
 package foodies.data.catalog
 
 import android.content.res.AssetManager
-import foodies.data.database.FoodDao
+import foodies.data.database.FoodiesDatabase
 import foodies.data.database.toEntity
+import foodies.domain.exercise.Exercise
+import foodies.domain.food.CatalogFood
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-class CatalogLoader(private val assets: AssetManager, private val foodDao: FoodDao) {
+class CatalogLoader(private val assets: AssetManager, private val database: FoodiesDatabase) {
     suspend fun loadIfNeeded(version: Long) = withContext(Dispatchers.IO) {
-        if (foodDao.catalogVersion() != version) {
-            foodDao.replaceCatalog(assets.readCatalogFoods().map { it.food.toEntity() }, version)
+        if (database.foodDao().catalogVersion() != version) {
+            database.exerciseDao().upsert(assets.readCatalogExercises().map(Exercise::toEntity))
+            database.foodDao().replaceCatalog(assets.readCatalogFoods().map { it.food.toEntity() }, version)
         }
     }
 }
 
-internal fun AssetManager.readCatalogFoods() = list(FOODS_FOLDER).orEmpty().flatMap { file ->
-    parseCatalogFoods(open("$FOODS_FOLDER/$file").bufferedReader().use { it.readText() })
-}
+internal fun AssetManager.readCatalogFoods(): List<CatalogFood> = readAll("foods", ::parseCatalogFoods)
 
-private const val FOODS_FOLDER = "foods"
+internal fun AssetManager.readCatalogExercises(): List<Exercise> = readAll("exercises", ::parseCatalogExercises)
+
+private fun <T> AssetManager.readAll(folder: String, parse: (String) -> List<T>): List<T> =
+    list(folder).orEmpty().flatMap { file ->
+        parse(open("$folder/$file").bufferedReader().use { it.readText() })
+    }

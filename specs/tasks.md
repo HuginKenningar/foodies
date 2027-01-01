@@ -171,67 +171,80 @@ Se puede apuntar lo que se come y ver el total del día.
 
 Perfil, plan con fecha, peso y ejercicio.
 
-- [ ] `FOOD-T-23` Crear el perfil y la elección de modo.
+- [x] `FOOD-T-23` Crear el perfil y la elección de modo.
+  - Hecha: 2027-01-01
   - Cumple: AC-01.4, AC-02.1; plan §4
   - Resultado: `domain/profile`, `data/database`
   - Comprobación: Unitarias e integración
   - Depende de: T-14
-- [ ] `FOOD-T-24` Calcular el gasto en reposo y el gasto diario.
+- [x] `FOOD-T-24` Calcular el gasto en reposo y el gasto diario.
+  - Hecha: 2027-01-01
   - Cumple: AC-04.1, AC-04.2; plan §5
   - Resultado: `domain/goal`
   - Comprobación: Unitarias y mutación
   - Depende de: T-23
-- [ ] `FOOD-T-25` Crear el registro de peso, el peso actual y sus avisos.
+- [x] `FOOD-T-25` Crear el registro de peso, el peso actual y sus avisos.
+  - Hecha: 2027-01-01
   - Cumple: AC-03.1, AC-03.2, AC-21.1, AC-21.2, AC-21.3, AC-13.2; plan §4
   - Resultado: `domain/diary`, `data/database`
   - Comprobación: Unitarias e integración
   - Depende de: T-23
-- [ ] `FOOD-T-26` Calcular el plan con fecha y su curva.
+- [x] `FOOD-T-26` Calcular el plan con fecha y su curva.
+  - Hecha: 2027-01-01
   - Cumple: AC-06.1, AC-06.2; plan §5
   - Resultado: `domain/goal`
   - Comprobación: Unitarias con los ejemplos de la spec, propiedades y mutación
   - Depende de: T-24
-- [ ] `FOOD-T-27` Aplicar los límites de seguridad y calcular las alternativas.
+- [x] `FOOD-T-27` Aplicar los límites de seguridad y calcular las alternativas.
+  - Hecha: 2027-01-01
   - Cumple: AC-07.1, AC-07.2, AC-07.3, AC-08.1; plan §5
   - Resultado: `domain/goal`
   - Comprobación: Unitarias en cada límite y mutación
   - Depende de: T-26
-- [ ] `FOOD-T-28` Calcular y validar el reparto de macros.
+- [x] `FOOD-T-28` Calcular y validar el reparto de macros.
+  - Hecha: 2027-01-01
   - Cumple: AC-10.1, AC-10.2, AC-10.3; plan §5
   - Resultado: `domain/goal`
   - Comprobación: Unitarias y mutación
   - Depende de: T-24
-- [ ] `FOOD-T-29` Guardar objetivos con fecha de inicio.
+- [x] `FOOD-T-29` Guardar objetivos con fecha de inicio.
+  - Hecha: 2027-01-01
   - Cumple: AC-05.1, AC-05.2, AC-05.3, AC-13.1; plan §4
   - Resultado: `domain/goal`, `data/database`
   - Comprobación: Integración: un día pasado usa su objetivo
   - Depende de: T-27, T-28
-- [ ] `FOOD-T-30` Crear el primer uso y la pantalla de perfil.
+- [x] `FOOD-T-30` Crear el primer uso y la pantalla de perfil.
+  - Hecha: 2027-01-01
   - Cumple: AC-01.1, AC-01.2, AC-02.1, AC-02.2, AC-02.3, AC-48.1; plan §6
   - Resultado: `presentation/onboarding`, `presentation/profile`, `app`
   - Comprobación: Unitarias e interfaz
   - Depende de: T-09, T-25
-- [ ] `FOOD-T-31` Crear el asistente de objetivo con avisos y alternativas.
+- [x] `FOOD-T-31` Crear el asistente de objetivo con avisos y alternativas.
+  - Hecha: 2027-01-01
   - Cumple: AC-05.1, AC-05.2, AC-05.3, AC-06.2, AC-07.2, AC-07.3, AC-08.1, AC-09.1, AC-10.3; plan §6
   - Resultado: `presentation/profile`, `app/profile`
   - Comprobación: Unitarias e interfaz
   - Depende de: T-29, T-30
-- [ ] `FOOD-T-32` Crear el registro rápido de peso en «Hoy».
+- [x] `FOOD-T-32` Crear el registro rápido de peso en «Hoy».
+  - Hecha: 2027-01-01
   - Cumple: AC-21.1, AC-21.2, AC-21.3, AC-47.2; plan §6
   - Resultado: `presentation/today`, `app/today`
   - Comprobación: Interfaz: cuenta los toques de AC-47.2
   - Depende de: T-18, T-25
-- [ ] `FOOD-T-33` Calcular las calorías del ejercicio y la parte devuelta.
+- [x] `FOOD-T-33` Calcular las calorías del ejercicio y la parte devuelta.
+  - Hecha: 2027-01-01
   - Cumple: AC-24.1, AC-24.3, AC-26.1; plan §5
   - Resultado: `domain/exercise`
   - Comprobación: Unitarias y mutación
   - Depende de: T-25
-- [ ] `FOOD-T-34` Reunir al menos 40 ejercicios, tras comprobar las condiciones de uso de la fuente.
+- [x] `FOOD-T-34` Reunir al menos 40 ejercicios, tras comprobar las condiciones de uso de la fuente.
+  - Hecha: 2027-01-01
   - Cumple: AC-25.1; plan §14
   - Resultado: `catalog/exercises`
   - Comprobación: Validador en verde y fuente en `NOTICE.md`
   - Depende de: T-12
-- [ ] `FOOD-T-35` Crear el registro de ejercicio y el catálogo propio.
+- [x] `FOOD-T-35` Crear el registro de ejercicio y el catálogo propio.
+  - Hecha: 2027-01-01
   - Cumple: AC-24.1, AC-24.2, AC-24.3, AC-25.1, AC-25.2, AC-26.1; plan §6
   - Resultado: `data/database`, `presentation/today`, `app/today`
   - Comprobación: Integración e interfaz

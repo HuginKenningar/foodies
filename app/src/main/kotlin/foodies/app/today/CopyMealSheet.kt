@@ -29,7 +29,7 @@ fun CopyMealSheet(meal: Meal, state: TodayState, viewModel: TodayViewModel) {
     if (isPicking) {
         FoodiesDatePicker(
             initial = state.date,
-            latest = state.today,
+            range = firstDay..state.today,
             confirmLabel = stringResource(R.string.copy),
             cancelLabel = stringResource(R.string.cancel),
             onPick = viewModel::copyTo,

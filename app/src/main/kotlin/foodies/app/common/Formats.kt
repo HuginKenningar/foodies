@@ -10,19 +10,35 @@ import foodies.domain.food.MeasureUnit
 import foodies.domain.food.Nutrition
 import foodies.domain.food.Price
 import foodies.domain.food.toText
+import foodies.domain.weight.Weight
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.math.abs
 
 private const val CENTS = 100
 private val spanish = Locale.forLanguageTag("es-ES")
 
-fun groupThousands(value: Int): String = value.toString().reversed().chunked(3).joinToString(".").reversed()
+fun groupThousands(value: Int): String {
+    val digits = abs(value).toString().reversed().chunked(3).joinToString(".").reversed()
+    return if (value < 0) "−$digits" else digits
+}
 
 @Composable
 private fun longDateText(date: LocalDate): String =
     date.format(DateTimeFormatter.ofPattern(stringResource(R.string.long_date_pattern), spanish))
         .replaceFirstChar { it.uppercase(spanish) }
+
+@Composable
+fun weightText(weight: Weight): String = stringResource(R.string.kilos, weight.toText())
+
+@Composable
+fun shortDateText(date: LocalDate): String =
+    date.format(DateTimeFormatter.ofPattern(stringResource(R.string.short_date_pattern), spanish))
+
+fun signedKilos(kilos: Double): String = "%+.2f".format(spanish, kilos).replace('-', '−')
+
+fun signed(value: Int): String = if (value > 0) "+${groupThousands(value)}" else groupThousands(value)
 
 @Composable
 fun kcalText(kcal: Int): String = stringResource(R.string.kcal, groupThousands(kcal))

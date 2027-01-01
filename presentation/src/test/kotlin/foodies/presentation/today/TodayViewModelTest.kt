@@ -2,10 +2,25 @@ package foodies.presentation.today
 
 import foodies.domain.diary.MealSlot
 import foodies.domain.diary.toEntry
+import foodies.domain.exercise.Exercise
+import foodies.domain.exercise.ExerciseId
+import foodies.domain.exercise.ExerciseReturn
+import foodies.domain.exercise.toEntry
 import foodies.domain.food.Amount
+import foodies.domain.goal.Goal
+import foodies.domain.goal.GoalChoice
+import foodies.domain.goal.Macros
+import foodies.domain.weight.Weight
 import foodies.presentation.FakeDiaryRepository
+import foodies.presentation.FakeExerciseRepository
+import foodies.presentation.FakeGoalRepository
+import foodies.presentation.FakeProfileRepository
+import foodies.presentation.FakeWeightRepository
 import foodies.presentation.ViewModelTest
 import foodies.presentation.food
+import foodies.presentation.sampleBody
+import foodies.presentation.sampleProfile
+import foodies.presentation.sampleWeight
 import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -16,7 +31,11 @@ import kotlin.test.assertTrue
 class TodayViewModelTest : ViewModelTest() {
     private var today = LocalDate.of(2026, 3, 2)
     private val diary = FakeDiaryRepository()
-    private val viewModel = TodayViewModel(diary) { today }
+    private val exercises = FakeExerciseRepository()
+    private val profiles = FakeProfileRepository()
+    private val goals = FakeGoalRepository()
+    private val viewModel =
+        TodayViewModel(diary, exercises, FakeWeightRepository(), profiles, goals) { today }
     private val state get() = viewModel.state.value
     private val breakfast get() = state.meals.first().entries
 
@@ -65,6 +84,35 @@ class TodayViewModelTest : ViewModelTest() {
         viewModel.refreshToday()
         assertEquals(today.minusDays(2), state.date)
         assertEquals(today, state.today)
+    }
+
+    @Test
+    fun `AC-13-1 AC-26-1 compares each day with its goal and its exercise`() = observing(viewModel.state) {
+        val run = Exercise(ExerciseId("run"), "Correr", met = 8.0)
+        goals.save(Goal(today, GoalChoice.Maintenance, 1_800, Macros(100, 200, 50)))
+        goals.save(Goal(today.minusDays(5), GoalChoice.Maintenance, 2_000, Macros(100, 200, 50)))
+        exercises.saveEntry(run.toEntry(today, Weight(70_000), minutes = 30))
+        eat()
+        assertEquals(1_800 + 245 - 300, state.summary.remainingKcal)
+        assertEquals(listOf("Correr"), state.exercises.map { it.name })
+        profiles.save(sampleProfile.copy(exerciseReturn = ExerciseReturn.NONE))
+        assertEquals(1_500, state.summary.remainingKcal)
+        assertEquals(sampleWeight, state.weight)
+        viewModel.previousDay()
+        assertEquals(2_000, state.summary.remainingKcal)
+        assertNull(state.weight)
+    }
+
+    @Test
+    fun `AC-08-1 has no goal without body data or for a minor`() = observing(viewModel.state) {
+        goals.save(Goal(today, GoalChoice.Maintenance, 1_800, Macros(100, 200, 50)))
+        profiles.save(sampleProfile.copy(body = null))
+        assertNull(state.summary.goal)
+        profiles.save(sampleProfile.copy(body = sampleBody.copy(birthDate = today.minusYears(16))))
+        assertNull(state.summary.goal)
+        profiles.profile.value = null
+        assertNull(state.summary.goal)
+        assertEquals(0, state.summary.returnedKcal)
     }
 
     @Test

@@ -29,18 +29,22 @@ import foodies.designsystem.theme.ButtonShape
 import foodies.designsystem.theme.FoodiesTheme
 import foodies.domain.diary.DiaryEntry
 import foodies.domain.diary.MealSlot
+import foodies.domain.exercise.ExerciseEntry
 import foodies.presentation.today.TodayState
 import foodies.presentation.today.TodayViewModel
 
 private val ListPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 96.dp)
 
+class TodayActions(
+    val onAddFood: (MealSlot?) -> Unit,
+    val onCreateGoal: () -> Unit,
+    val onWeight: () -> Unit,
+    val onAddExercise: () -> Unit,
+    val onEditExercise: (ExerciseEntry) -> Unit,
+)
+
 @Composable
-fun TodayScreen(
-    state: TodayState,
-    viewModel: TodayViewModel,
-    onAdd: (MealSlot?) -> Unit,
-    onCreateGoal: () -> Unit,
-) {
+fun TodayScreen(state: TodayState, viewModel: TodayViewModel, actions: TodayActions) {
     val snackbar = remember { SnackbarHostState() }
     DeletedEntryNotice(state.deleted, snackbar, viewModel)
     Scaffold(
@@ -48,7 +52,7 @@ fun TodayScreen(
         contentColor = FoodiesTheme.colors.text,
         contentWindowInsets = WindowInsets(0),
         snackbarHost = { SnackbarHost(snackbar) },
-        floatingActionButton = { AddButton { onAdd(null) } },
+        floatingActionButton = { AddButton { actions.onAddFood(null) } },
     ) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
@@ -56,10 +60,12 @@ fun TodayScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "day") { DayHeader(state, viewModel) }
-            item(key = "summary") { SummaryCard(state.summary, onCreateGoal) }
+            item(key = "summary") { SummaryCard(state.summary, actions.onCreateGoal) }
             items(state.meals, key = { it.slot }) { meal ->
-                MealCard(meal, onAdd, viewModel::edit, viewModel::startCopying)
+                MealCard(meal, actions.onAddFood, viewModel::edit, viewModel::startCopying)
             }
+            item(key = "exercise") { ExerciseCard(state, actions) }
+            item(key = "weight") { WeightCard(state, actions.onWeight) }
         }
     }
 }

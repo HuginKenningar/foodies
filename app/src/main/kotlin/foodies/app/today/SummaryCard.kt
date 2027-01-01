@@ -15,6 +15,7 @@ import foodies.app.R
 import foodies.app.common.gramsText
 import foodies.app.common.groupThousands
 import foodies.app.common.kcalText
+import foodies.app.common.personLabel
 import foodies.designsystem.component.ButtonStyle
 import foodies.designsystem.component.FoodiesButton
 import foodies.designsystem.component.FoodiesCard
@@ -22,7 +23,7 @@ import foodies.designsystem.component.MacroBar
 import foodies.designsystem.component.ProgressRing
 import foodies.designsystem.theme.FoodiesTheme
 import foodies.domain.diary.DaySummary
-import foodies.domain.food.Nutrition
+import foodies.domain.diary.MacroProgress
 import kotlin.math.abs
 
 private val RingSize = 216.dp
@@ -31,9 +32,9 @@ private val RingSize = 216.dp
 fun SummaryCard(summary: DaySummary, onCreateGoal: () -> Unit) {
     FoodiesCard {
         CaloriesRing(summary, Modifier.align(Alignment.CenterHorizontally).width(RingSize))
-        summary.targetKcal?.let { TargetLine(summary.consumed.wholeKcal, it, summary.returnedKcal) }
-        MacroRow(summary.consumed)
-        if (summary.targetKcal == null) {
+        summary.goal?.let { TargetLine(summary.consumed.wholeKcal, it.kcal, summary.returnedKcal) }
+        MacroRow(summary.macros)
+        if (summary.goal == null) {
             Text(
                 text = stringResource(R.string.goal_invitation),
                 style = MaterialTheme.typography.bodyMedium,
@@ -81,16 +82,23 @@ private fun TargetLine(consumedKcal: Int, targetKcal: Int, returnedKcal: Int) {
 }
 
 @Composable
-private fun MacroRow(consumed: Nutrition) {
-    val colors = FoodiesTheme.colors
-    val macros = listOf(
-        Triple(R.string.protein, consumed.protein, colors.primary),
-        Triple(R.string.carbs, consumed.carbs, colors.accent),
-        Triple(R.string.fat, consumed.fat, colors.warning),
-    )
+private fun MacroRow(macros: List<MacroProgress>) {
+    val colors = with(FoodiesTheme.colors) { listOf(primary, accent, warning) }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        macros.forEach { (name, mass, color) ->
-            MacroBar(stringResource(name), gramsText(mass), progress = 0f, color, Modifier.weight(1f))
+        macros.zip(colors).forEach { (item, color) ->
+            MacroBar(
+                label = stringResource(item.macro.personLabel),
+                value = macroValue(item),
+                progress = item.progress,
+                color = color,
+                modifier = Modifier.weight(1f),
+            )
         }
     }
+}
+
+@Composable
+private fun macroValue(item: MacroProgress): String {
+    val consumed = gramsText(item.consumed)
+    return item.targetGrams?.let { stringResource(R.string.macro_of_target, consumed, groupThousands(it)) } ?: consumed
 }

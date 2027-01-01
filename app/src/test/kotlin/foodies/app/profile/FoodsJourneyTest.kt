@@ -3,6 +3,8 @@ package foodies.app.profile
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import foodies.app.AppRobot
 import foodies.app.MainActivity
+import foodies.app.sampleProfile
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import org.junit.Rule
 import org.junit.runner.RunWith
@@ -16,6 +18,9 @@ class FoodsJourneyTest {
     val compose = createAndroidComposeRule<MainActivity>()
 
     private val app = AppRobot(compose)
+
+    @BeforeTest
+    fun start() = app.startWith(sampleProfile)
 
     private fun openFoods() {
         app.tap("Perfil")

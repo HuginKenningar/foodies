@@ -16,7 +16,7 @@ import java.time.ZoneOffset
 @Composable
 fun FoodiesDatePicker(
     initial: LocalDate,
-    latest: LocalDate,
+    range: ClosedRange<LocalDate>,
     confirmLabel: String,
     cancelLabel: String,
     onPick: (LocalDate) -> Unit,
@@ -24,8 +24,8 @@ fun FoodiesDatePicker(
 ) {
     val state = rememberDatePickerState(
         initialSelectedDate = initial,
-        yearRange = FIRST_YEAR..latest.year,
-        selectableDates = DatesUntil(latest),
+        yearRange = range.start.year..range.endInclusive.year,
+        selectableDates = DatesIn(range),
     )
     DatePickerDialog(
         onDismissRequest = onDismiss,
@@ -38,13 +38,13 @@ fun FoodiesDatePicker(
     }
 }
 
-private const val FIRST_YEAR = 2020
+private fun LocalDate.toUtcMillis() = atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
 
 @OptIn(ExperimentalMaterial3Api::class)
-private class DatesUntil(private val latest: LocalDate) : SelectableDates {
-    private val latestMillis = latest.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+private class DatesIn(private val range: ClosedRange<LocalDate>) : SelectableDates {
+    private val millis = range.start.toUtcMillis()..range.endInclusive.toUtcMillis()
 
-    override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis <= latestMillis
+    override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis in millis
 
-    override fun isSelectableYear(year: Int) = year <= latest.year
+    override fun isSelectableYear(year: Int) = year in range.start.year..range.endInclusive.year
 }

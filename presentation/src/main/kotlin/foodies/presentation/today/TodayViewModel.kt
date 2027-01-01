@@ -8,8 +8,18 @@ import foodies.domain.diary.DiaryRepository
 import foodies.domain.diary.Meal
 import foodies.domain.diary.canRecordOn
 import foodies.domain.diary.toMeals
+import foodies.domain.exercise.ExerciseEntry
+import foodies.domain.exercise.ExerciseRepository
 import foodies.domain.food.Nutrition
 import foodies.domain.food.total
+import foodies.domain.goal.Goal
+import foodies.domain.goal.GoalRepository
+import foodies.domain.goal.on
+import foodies.domain.profile.Profile
+import foodies.domain.profile.ProfileRepository
+import foodies.domain.weight.WeightEntry
+import foodies.domain.weight.WeightHistory
+import foodies.domain.weight.WeightRepository
 import foodies.presentation.common.toState
 import foodies.presentation.diary.AmountEditor
 import foodies.presentation.diary.toEditor
@@ -29,6 +39,8 @@ data class TodayState(
     val today: LocalDate,
     val summary: DaySummary = DaySummary(Nutrition.ZERO),
     val meals: List<Meal> = emptyList<DiaryEntry>().toMeals(),
+    val exercises: List<ExerciseEntry> = emptyList(),
+    val weight: WeightEntry? = null,
     val deleted: DiaryEntry? = null,
     val editing: EditingEntry? = null,
     val copying: Meal? = null,
@@ -41,17 +53,38 @@ data class TodayState(
 @OptIn(ExperimentalCoroutinesApi::class)
 class TodayViewModel(
     private val diary: DiaryRepository,
+    private val exercises: ExerciseRepository,
+    weights: WeightRepository,
+    profiles: ProfileRepository,
+    goals: GoalRepository,
     private val today: () -> LocalDate = LocalDate::now,
 ) : ViewModel() {
     private val view = MutableStateFlow(TodayState(date = today(), today = today()))
-    private val entries = view.map { it.date }.distinctUntilChanged().flatMapLatest(diary::entriesOn)
+    private val day = view.map { it.date }.distinctUntilChanged().flatMapLatest(::recordsOn)
+    private val person = combine(profiles.profile, goals.goals, weights.history, ::Person)
 
-    val state: StateFlow<TodayState> = combine(view, entries) { view, entries ->
-        view.copy(
-            summary = DaySummary(entries.map(DiaryEntry::nutrition).total()),
-            meals = entries.toMeals(),
-        )
-    }.toState(viewModelScope, view.value)
+    val state: StateFlow<TodayState> = combine(view, day, person, ::stateOf).toState(viewModelScope, view.value)
+
+    private class Day(val entries: List<DiaryEntry>, val exercises: List<ExerciseEntry>)
+
+    private class Person(val profile: Profile?, val goals: List<Goal>, val weights: WeightHistory) {
+        fun goalOn(date: LocalDate) = goals.on(date).takeIf { profile?.body?.canHaveGoal(date) == true }
+
+        fun returnedKcal(kcal: Int) = if (profile == null) 0 else profile.exerciseReturn.of(kcal)
+    }
+
+    private fun recordsOn(date: LocalDate) = combine(diary.entriesOn(date), exercises.entriesOn(date), ::Day)
+
+    private fun stateOf(view: TodayState, day: Day, person: Person) = view.copy(
+        summary = DaySummary(
+            consumed = day.entries.map(DiaryEntry::nutrition).total(),
+            goal = person.goalOn(view.date),
+            returnedKcal = person.returnedKcal(day.exercises.sumOf { it.kcal }),
+        ),
+        meals = day.entries.toMeals(),
+        exercises = day.exercises,
+        weight = person.weights.latestUntil(view.date),
+    )
 
     fun refreshToday() = view.update { current ->
         val now = today()

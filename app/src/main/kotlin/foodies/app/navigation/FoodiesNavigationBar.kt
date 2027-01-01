@@ -11,10 +11,10 @@ import androidx.compose.ui.res.stringResource
 import foodies.designsystem.theme.FoodiesTheme
 
 @Composable
-fun FoodiesNavigationBar(current: Tab, onSelect: (Tab) -> Unit) {
+fun FoodiesNavigationBar(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
     val colors = FoodiesTheme.colors
     NavigationBar(containerColor = colors.card) {
-        Tab.entries.forEach { tab ->
+        tabs.forEach { tab ->
             NavigationBarItem(
                 selected = tab == current,
                 onClick = { onSelect(tab) },

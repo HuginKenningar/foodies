@@ -1,17 +1,33 @@
 package foodies.domain.diary
 
+import foodies.domain.food.Mass
 import foodies.domain.food.Nutrition
 import foodies.domain.food.total
+import foodies.domain.goal.Goal
 
-data class DaySummary(val consumed: Nutrition, val targetKcal: Int? = null, val returnedKcal: Int = 0) {
-    val remainingKcal: Int? get() = targetKcal?.let { it + returnedKcal - consumed.wholeKcal }
+enum class Macro { PROTEIN, CARBS, FAT }
 
-    val progress: Float
+data class MacroProgress(val macro: Macro, val consumed: Mass, val targetGrams: Int?) {
+    val progress: Float get() = fractionOf(consumed.wholeGrams, targetGrams ?: return 0f)
+}
+
+data class DaySummary(val consumed: Nutrition, val goal: Goal? = null, val returnedKcal: Int = 0) {
+    val remainingKcal: Int? get() = goal?.let { it.kcal + returnedKcal - consumed.wholeKcal }
+
+    val progress: Float get() = fractionOf(consumed.wholeKcal, returnedKcal + (goal ?: return 0f).kcal)
+
+    val macros: List<MacroProgress>
         get() {
-            val available = (targetKcal ?: return 0f) + returnedKcal
-            return if (available <= 0) 1f else consumed.wholeKcal.toFloat() / available
+            val targets = goal?.macros
+            return listOf(
+                MacroProgress(Macro.PROTEIN, consumed.protein, targets?.proteinGrams),
+                MacroProgress(Macro.CARBS, consumed.carbs, targets?.carbsGrams),
+                MacroProgress(Macro.FAT, consumed.fat, targets?.fatGrams),
+            )
         }
 }
+
+private fun fractionOf(part: Int, whole: Int): Float = if (whole <= 0) 1f else part.toFloat() / whole
 
 data class Meal(val slot: MealSlot, val entries: List<DiaryEntry>) {
     val nutrition: Nutrition get() = entries.map(DiaryEntry::nutrition).total()

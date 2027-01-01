@@ -35,4 +35,11 @@ class NavigatorTest {
         navigator.select(Tab.TODAY)
         assertEquals(listOf<NavKey>(Tab.TODAY), stack)
     }
+
+    @Test
+    fun `AC-01-3 changing the first tab keeps the open one`() {
+        val backStack = mutableListOf<NavKey>(Tab.TODAY, Tab.PROFILE)
+        assertEquals(Tab.PROFILE, Navigator(backStack, Tab.MENUS).currentTab)
+        assertEquals(listOf<NavKey>(Tab.MENUS, Tab.PROFILE), backStack)
+    }
 }

@@ -26,6 +26,9 @@ import foodies.designsystem.icon.FoodiesIcon
 import foodies.designsystem.theme.FoodiesTheme
 import foodies.presentation.today.TodayState
 import foodies.presentation.today.TodayViewModel
+import java.time.LocalDate
+
+internal val firstDay: LocalDate = LocalDate.of(2020, 1, 1)
 
 @Composable
 fun DayHeader(state: TodayState, viewModel: TodayViewModel) {
@@ -54,7 +57,7 @@ fun DayHeader(state: TodayState, viewModel: TodayViewModel) {
     if (isPicking) {
         FoodiesDatePicker(
             initial = state.date,
-            latest = state.today,
+            range = firstDay..state.today,
             confirmLabel = stringResource(R.string.choose),
             cancelLabel = stringResource(R.string.cancel),
             onPick = { date ->

@@ -130,10 +130,12 @@ class ComponentTest {
     @Test
     fun `AC-13-2 date picker does not offer future days`() {
         val latest = LocalDate.of(2026, 3, 10)
+        val earliest = LocalDate.of(2026, 3, 5)
         show {
-            FoodiesDatePicker(latest, latest, "OK", "Cancel", { events += it.toString() }, { events += "cancelled" })
+            FoodiesDatePicker(latest, earliest..latest, "OK", "Cancel", { events += it.toString() }, { events += "cancelled" })
         }
         compose.onNode(hasText("March 11", substring = true)).assertIsNotEnabled()
+        compose.onNode(hasText("March 4", substring = true)).assertIsNotEnabled()
         compose.onNode(hasText("March 9", substring = true)).performClick()
         compose.onNodeWithText("OK").performClick()
         compose.onNodeWithText("Cancel").performClick()

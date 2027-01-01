@@ -27,7 +27,7 @@ class FoodStorageTest {
 
     private val dao = storage.database.foodDao()
     private val repository = RoomFoodRepository(dao)
-    private val loader = CatalogLoader(storage.context.assets, dao)
+    private val loader = CatalogLoader(storage.context.assets, storage.database)
     private val chicken = FoodId("pollo-pechuga")
     private val custom = Food(
         FoodId("mine"), "Pan casero", FoodCategory.BREAD, MeasureUnit.GRAM, StoragePlace.PANTRY, FoodOrigin.PLANT,

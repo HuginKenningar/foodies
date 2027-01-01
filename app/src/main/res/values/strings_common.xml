@@ -53,4 +53,7 @@
     <string name="category_sweet">Dulces</string>
     <string name="category_spice">Especias</string>
     <string name="category_prepared">Preparados</string>
+    <string name="kilos">%1$s kg</string>
+    <string name="macro_of_target">%1$s de %2$s</string>
+    <string name="short_date_pattern">d \'de\' MMMM \'de\' yyyy</string>
 </resources>

@@ -3,6 +3,8 @@ package foodies.app.diary
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import foodies.app.AppRobot
 import foodies.app.MainActivity
+import foodies.app.sampleProfile
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertTrue
 import org.junit.Rule
@@ -17,6 +19,9 @@ class DiaryJourneyTest {
     val compose = createAndroidComposeRule<MainActivity>()
 
     private val app = AppRobot(compose)
+
+    @BeforeTest
+    fun start() = app.startWith(sampleProfile)
 
     @Test
     fun `AC-14-1 AC-12-3 adds edits and deletes a food`() {
@@ -114,6 +119,6 @@ class DiaryJourneyTest {
     fun `AC-12-4 invites to create a goal`() {
         app.sees("Crea un objetivo", substring = true)
         app.tap("Crear objetivo")
-        app.sees("Alimentos y precios")
+        app.sees("Para calcular tu objetivo, apunta antes tu peso en «Hoy».")
     }
 }

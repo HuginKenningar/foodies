@@ -13,8 +13,24 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.rules.ActivityScenarioRule
+import foodies.domain.goal.Goal
+import foodies.domain.profile.Activity
+import foodies.domain.profile.AppMode
+import foodies.domain.profile.Body
+import foodies.domain.profile.Profile
+import foodies.domain.profile.Sex
+import foodies.domain.weight.Weight
+import foodies.domain.weight.WeightEntry
+import java.time.LocalDate
+import kotlinx.coroutines.runBlocking
 
 private const val TIMEOUT_MILLIS = 15_000L
+
+val sampleProfile = Profile(
+    AppMode.DIET,
+    Body(Sex.FEMALE, LocalDate.now().minusYears(40), heightCm = 165, Activity.LIGHT),
+)
+val sampleWeight = WeightEntry(LocalDate.now(), Weight(70_000))
 
 @OptIn(ExperimentalTestApi::class)
 class AppRobot(private val compose: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>) {
@@ -48,6 +64,13 @@ class AppRobot(private val compose: AndroidComposeTestRule<ActivityScenarioRule<
 
     fun doesNotSee(text: String, substring: Boolean = false) =
         compose.waitUntilDoesNotExist(hasText(text, substring), TIMEOUT_MILLIS)
+
+    fun startWith(profile: Profile, weight: WeightEntry? = null, goal: Goal? = null) = runBlocking {
+        val container = (compose.activity.application as FoodiesApplication).container
+        weight?.let { container.weights.save(it) }
+        goal?.let { container.goals.save(it) }
+        container.profile.save(profile)
+    }
 
     fun countTaps(block: () -> Unit): Int {
         taps = 0
