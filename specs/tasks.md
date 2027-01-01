@@ -19,7 +19,6 @@
 | Cuándo | Qué |
 |---|---|
 | Antes de T-01 | Permitir `dl.google.com` en el entorno de desarrollo |
-| Antes de T-02 | Dar el visto bueno a las skills de `skills.md` |
 | Antes de T-13 | Permitir `fdc.nal.usda.gov`, de donde salen los datos nutricionales |
 | T-63, T-68 y T-72 | Probar en móviles reales: dos para la sincronización |
 | Antes de T-71 | Crear y guardar la clave de firma; decidir la cuenta de desarrollador de Google |
@@ -35,10 +34,11 @@ Un proyecto que compila, con sus reglas automáticas y el aspecto de la aplicaci
   - Resultado: `settings.gradle.kts`, `gradle/libs.versions.toml`, módulos vacíos
   - Comprobación: `./gradlew build` en verde; las versiones del plan funcionan juntas
   - Depende de: —
-- [ ] `FOOD-T-02` Añadir las skills aprobadas al repositorio, con su versión, licencia y lo que no se aplica.
+- [x] `FOOD-T-02` Añadir las skills aprobadas al repositorio, con su versión, licencia y lo que no se aplica.
   - Cumple: plan §10
   - Resultado: `.claude/skills/`, `NOTICE.md`
   - Comprobación: Cada skill se ha leído; no queda ninguna sin licencia anotada
+  - Hecha: 2027-01-01
   - Depende de: —
 - [ ] `FOOD-T-03` Crear la comprobación de reglas: comentarios, 200 líneas, textos en español fuera de recursos y dependencias entre módulos.
   - Cumple: plan §10
