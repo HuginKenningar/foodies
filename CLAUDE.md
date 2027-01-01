@@ -8,6 +8,8 @@ Aplicación Android de dietas y comidas en familia. Kotlin, Jetpack Compose y Ro
 2. `specs/plan.md`: cómo se construye.
 3. `specs/tasks.md`: qué se hace ahora.
 
+Las skills de `.claude/skills/` ayudan, pero la spec y el plan mandan sobre ellas (`specs/skills.md`).
+
 Spec anclada: si código y spec no coinciden, se para y se aclara cuál está mal. Un comportamiento nuevo cambia primero la spec, con aprobación de Hugin, y después el código. Ninguna tarea sin requisito y ningún cambio de código sin tarea. Un error se anota como tarea antes de corregirlo.
 
 ## Código
