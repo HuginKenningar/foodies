@@ -5,6 +5,7 @@ import foodies.data.catalog.CatalogLoader
 import foodies.data.database.FoodiesDatabase
 import foodies.data.database.RoomDiaryRepository
 import foodies.data.database.RoomExerciseRepository
+import foodies.data.database.RoomFamilyLinkRepository
 import foodies.data.database.RoomFoodRepository
 import foodies.data.database.RoomGoalRepository
 import foodies.data.database.RoomHouseholdRepository
@@ -12,10 +13,15 @@ import foodies.data.database.RoomMenuRepository
 import foodies.data.database.RoomPantryRepository
 import foodies.data.database.RoomProfileRepository
 import foodies.data.database.RoomWeightRepository
+import foodies.data.sync.CodeVault
+import foodies.data.sync.NsdPeerFinder
+import foodies.data.sync.WifiFamilySync
 import foodies.domain.diary.DiaryRepository
 import foodies.domain.exercise.ExerciseRepository
 import foodies.domain.food.FoodRepository
 import foodies.domain.goal.GoalRepository
+import foodies.domain.household.FamilyLinkRepository
+import foodies.domain.household.FamilySync
 import foodies.domain.household.HouseholdRepository
 import foodies.domain.menu.MenuRepository
 import foodies.domain.pantry.PantryRepository
@@ -34,6 +40,8 @@ class DataContainer(private val context: Context) {
     val exercises: ExerciseRepository = RoomExerciseRepository(database.exerciseDao())
     val household: HouseholdRepository = RoomHouseholdRepository(database.householdDao())
     val pantry: PantryRepository = RoomPantryRepository(database.pantryDao(), foods)
+    val family: FamilyLinkRepository = RoomFamilyLinkRepository(database.familyLinkDao(), household, CodeVault())
+    val sync: FamilySync = WifiFamilySync(family, household, NsdPeerFinder(context))
 
     suspend fun loadCatalog() {
         val version = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime

@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 5,
-    "identityHash": "071c0757445feb6c285d39fa120cb0b3",
+    "identityHash": "ea38622edc4c9d21fb928441a581ccea",
     "entities": [
       {
         "tableName": "food",
@@ -796,7 +796,7 @@
       },
       {
         "tableName": "family_group",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `device` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `device` TEXT NOT NULL, `sealedCode` TEXT, `memberId` TEXT, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -809,12 +809,51 @@
             "columnName": "device",
             "affinity": "TEXT",
             "notNull": true
+          },
+          {
+            "fieldPath": "sealedCode",
+            "columnName": "sealedCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "memberId",
+            "columnName": "memberId",
+            "affinity": "TEXT"
           }
         ],
         "primaryKey": {
           "autoGenerate": false,
           "columnNames": [
             "id"
+          ]
+        }
+      },
+      {
+        "tableName": "sync_peer",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`device` TEXT NOT NULL, `memberId` TEXT, `lastSyncSecond` INTEGER NOT NULL, PRIMARY KEY(`device`))",
+        "fields": [
+          {
+            "fieldPath": "device",
+            "columnName": "device",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "memberId",
+            "columnName": "memberId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lastSyncSecond",
+            "columnName": "lastSyncSecond",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "device"
           ]
         }
       },
@@ -928,7 +967,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '071c0757445feb6c285d39fa120cb0b3')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ea38622edc4c9d21fb928441a581ccea')"
     ]
   }
 }

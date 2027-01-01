@@ -50,7 +50,15 @@ data class PlannedMealEntity(
 )
 
 @Entity(tableName = "family_group")
-data class FamilyGroupEntity(@PrimaryKey val id: Int, val device: String)
+data class FamilyGroupEntity(
+    @PrimaryKey val id: Int,
+    val device: String,
+    val sealedCode: String? = null,
+    val memberId: String? = null,
+)
+
+@Entity(tableName = "sync_peer")
+data class SyncPeerEntity(@PrimaryKey val device: String, val memberId: String?, val lastSyncSecond: Long)
 
 internal fun Version.toColumns() = VersionColumns(counter, device.value)
 
