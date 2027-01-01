@@ -1,7 +1,7 @@
 # Foodies: especificación
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.2
+- **Versión:** v0.3
 - **Fecha:** 2027-01-01
 - **Prefijo:** `FOOD`
 
@@ -27,7 +27,7 @@ La aplicación es gratuita, de código abierto y cualquiera puede instalarla. To
 **Fuera de esta versión**
 
 - Cuentas de usuario, servidor propio y sincronización fuera del wifi de casa.
-- Lector de códigos de barras y búsqueda de alimentos en internet.
+- Búsqueda de alimentos por nombre en internet. Sí se consulta el código de barras de un producto (`FOOD-R-53`).
 - Lista de la compra completa. Sí se muestra qué falta y cuánto cuesta (`FOOD-R-38`).
 - Precios actualizados desde un supermercado. Los precios son de referencia y se pueden editar.
 - Conexión con pulseras, relojes o Health Connect.
@@ -234,6 +234,16 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 **FOOD-R-35.** El sistema DEBERÁ permitir anotar qué alimentos hay, en qué cantidad, dónde (nevera, congelador o despensa) y su caducidad opcional.
 - **AC-35.1** CUANDO un alimento caduque en 3 días o menos, el sistema DEBERÁ mostrarlo primero y avisar con texto.
 
+**FOOD-R-53.** El sistema DEBERÁ permitir añadir productos a la despensa leyendo su código de barras con la cámara.
+- **AC-53.1** CUANDO se lea un código que el móvil no conoce, el sistema DEBERÁ buscarlo en Open Food Facts y proponer a qué alimento de la aplicación corresponde y la cantidad del envase, para confirmar antes de guardar.
+- **AC-53.2** CUANDO se lea un código ya guardado, el sistema DEBERÁ proponer el mismo alimento y cantidad sin usar internet.
+- **AC-53.3** SI no hay conexión o el producto no aparece, ENTONCES el sistema DEBERÁ explicarlo, permitir elegir el alimento a mano y recordarlo para ese código.
+- **AC-53.4** CUANDO el producto no corresponda a ningún alimento de la aplicación, el sistema DEBERÁ permitir crearlo con los datos de su etiqueta ya rellenos.
+- **AC-53.5** El sistema DEBERÁ enviar a Open Food Facts solo el código de barras, y solo al leerlo, y decirlo en la pantalla.
+- **AC-53.6** SI no se da permiso de cámara, ENTONCES el sistema DEBERÁ permitir escribir el número del código.
+- **AC-53.7** SI el número leído o escrito no es un código válido, ENTONCES el sistema NO DEBERÁ buscarlo.
+- **AC-53.8** El sistema DEBERÁ citar Open Food Facts, con enlace y licencia, junto a sus datos.
+
 **FOOD-R-36.** El sistema DEBERÁ mostrar qué menús se pueden cocinar con lo que hay y cuáles casi, con lo que les falta.
 - **AC-36.1** CUANDO falten como máximo dos ingredientes, el sistema DEBERÁ mostrar el menú como «Casi» y nombrarlos.
 
@@ -279,7 +289,7 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 ### 5.11 Datos, privacidad y copias
 
 **FOOD-R-43.** El sistema DEBERÁ funcionar por completo sin conexión y guardar los datos solo en el móvil.
-- **AC-43.1** El sistema NO DEBERÁ conectarse a ninguna dirección fuera de la red local. La única función que usa la red es `FOOD-R-41`.
+- **AC-43.1** El sistema NO DEBERÁ conectarse a ninguna dirección fuera de la red local. La única excepción es la consulta de un código de barras a Open Food Facts (`FOOD-R-53`).
 - **AC-43.2** El sistema NO DEBERÁ incluir anuncios, analítica ni identificadores de seguimiento.
 
 **FOOD-R-44.** El sistema DEBERÁ permitir exportar todos los datos a un archivo y restaurarlos.
@@ -368,3 +378,4 @@ Cada recorrido tendrá al menos una prueba de integración de principio a fin.
 |---|---|---|
 | v0.1 | 2027-01-01 | Primera propuesta |
 | v0.2 | 2027-01-01 | La asistencia se comparte por el wifi de casa (`FOOD-Q-01`): cambian R-41 y AC-43.1, se añade R-52 |
+| v0.3 | 2027-01-01 | Lector de códigos de barras para la despensa con consulta a Open Food Facts, elegido por Hugin: se añade R-53 y cambia AC-43.1 |

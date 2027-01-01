@@ -24,11 +24,14 @@ import foodies.domain.menu.MenuId
 import foodies.domain.menu.MenuIngredient
 import foodies.domain.pantry.NEW_ITEM_ID
 import foodies.domain.pantry.PantryItem
+import foodies.domain.product.Barcode
+import foodies.domain.product.KnownProduct
 import java.time.DayOfWeek
 import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import org.junit.Rule
@@ -56,6 +59,19 @@ class HomeStorageTest {
         listOf(MenuIngredient(rice, Amount.ofGrams(90.0))), emptyList(), isCustom = true,
     )
     private val meal = MealAtHome(lunch, emptyList(), guests = 4, menu = dish)
+
+    @Test
+    fun `AC-53-2 AC-53-3 remembers the food of each barcode`() = databaseTest {
+        val products = RoomProductRepository(storage.database.productDao(), foods)
+        val barcode = checkNotNull(Barcode.parse("3017620422003"))
+        foods.saveCustom(rice)
+        assertNull(products.find(barcode))
+        products.remember(barcode, KnownProduct(rice, Amount.ofGrams(1000.0)))
+        products.remember(barcode, KnownProduct(rice, Amount.ofGrams(500.0)))
+        assertEquals(KnownProduct(rice, Amount.ofGrams(500.0)), products.find(barcode))
+        foods.deleteCustom(rice.id)
+        assertNull(products.find(barcode))
+    }
 
     private suspend fun items() = pantry.items.first()
 

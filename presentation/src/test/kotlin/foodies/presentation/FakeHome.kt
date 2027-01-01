@@ -1,6 +1,10 @@
 package foodies.presentation
 
 import foodies.domain.household.DeviceId
+import foodies.domain.household.FamilyCode
+import foodies.domain.household.FamilyLink
+import foodies.domain.household.FamilyLinkRepository
+import foodies.domain.household.FamilySync
 import foodies.domain.household.Household
 import foodies.domain.household.HouseholdRepository
 import foodies.domain.household.MealAtHome
@@ -8,9 +12,18 @@ import foodies.domain.household.MealMoment
 import foodies.domain.household.Member
 import foodies.domain.household.MemberId
 import foodies.domain.household.PlannedMeal
+import foodies.domain.household.SyncPeer
+import foodies.domain.household.SyncStatus
 import foodies.domain.pantry.PantryItem
 import foodies.domain.pantry.PantryRepository
 import foodies.domain.pantry.takenBy
+import foodies.domain.product.Barcode
+import foodies.domain.product.KnownProduct
+import foodies.domain.product.ProductCatalog
+import foodies.domain.product.ProductLookup
+import foodies.domain.product.ProductRepository
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 
@@ -49,5 +62,49 @@ class FakePantryRepository(
     override suspend fun undoCooking(moment: MealMoment) {
         cooked.removeLast()
         household.save(household.plans.value.first { it.moment == moment }.copy(isCooked = false))
+    }
+}
+
+class FakeFamilyLinkRepository : FamilyLinkRepository {
+    override val link = MutableStateFlow<FamilyLink?>(null)
+    override val peers = MutableStateFlow(emptyList<SyncPeer>())
+
+    override suspend fun useCode(code: FamilyCode) {
+        link.value = FamilyLink(code)
+    }
+
+    override suspend fun leave() {
+        link.value = null
+    }
+
+    override suspend fun identify(member: MemberId) = link.update { it?.copy(member = member) }
+
+    override suspend fun record(peer: SyncPeer) = peers.update { it + peer }
+}
+
+class FakeFamilySync : FamilySync {
+    override val status = MutableStateFlow(SyncStatus.STOPPED)
+
+    override suspend fun run() = Unit
+}
+
+class FakeProductRepository : ProductRepository {
+    val known = mutableMapOf<Barcode, KnownProduct>()
+
+    override suspend fun find(barcode: Barcode) = known[barcode]
+
+    override suspend fun remember(barcode: Barcode, product: KnownProduct) {
+        known[barcode] = product
+    }
+}
+
+class FakeProductCatalog(var answer: ProductLookup = ProductLookup.Missing) : ProductCatalog {
+    val asked = mutableListOf<Barcode>()
+    var gate: Deferred<Unit> = CompletableDeferred(Unit)
+
+    override suspend fun find(barcode: Barcode): ProductLookup {
+        asked += barcode
+        gate.await()
+        return answer
     }
 }

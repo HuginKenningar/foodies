@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -23,24 +24,37 @@ import foodies.designsystem.component.FoodiesButton
 import foodies.designsystem.component.FoodiesCard
 import foodies.designsystem.component.FoodiesListItem
 import foodies.domain.pantry.PantryItem
+import foodies.domain.product.ProductCatalog
 import foodies.presentation.home.PantryViewModel
+import foodies.presentation.home.ScanStep
+import foodies.presentation.home.ScanViewModel
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 @Composable
-fun PantryRoute(container: DataContainer) {
-    val viewModel = viewModel { PantryViewModel(container.pantry, container.foods) }
+fun PantryRoute(container: DataContainer, catalog: ProductCatalog = container.productCatalog) {
+    val viewModel = viewModel { PantryViewModel(container.pantry, container.foods, container.products) }
+    val scan = viewModel { ScanViewModel(container.products, catalog, container.foods) }
+    val step by scan.step.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     LazyColumn(Modifier.fillMaxSize(), contentPadding = SectionPadding, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        item(key = "add") {
-            FoodiesButton(stringResource(R.string.add_to_pantry), { viewModel.search("") }, Modifier.fillMaxWidth())
+        item(key = "scan") {
+            FoodiesButton(stringResource(R.string.scan_product), scan::start, Modifier.fillMaxWidth())
         }
+        item(key = "add") { SecondaryButton(R.string.add_to_pantry) { viewModel.search("") } }
         if (state.items.isEmpty()) item(key = "empty") { Note(stringResource(R.string.empty_pantry)) }
         items(state.items, key = { it.id }) { item ->
             FoodiesCard { PantryRow(item, state.today) { viewModel.edit(item) } }
         }
     }
-    PantrySheets(state, viewModel)
+    PantrySheets(state, viewModel, scan::correct)
+    step?.let { ScanSheets(it, scan, container.foods) }
+    LaunchedEffect(step) {
+        (step as? ScanStep.Ready)?.let {
+            viewModel.open(it.editor)
+            scan.close()
+        }
+    }
 }
 
 @Composable

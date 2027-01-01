@@ -48,7 +48,7 @@ fun FoodEditorScreen(state: FoodEditorState, viewModel: FoodEditorViewModel, onB
 }
 
 @Composable
-private fun FoodForm(state: FoodEditorState, viewModel: FoodEditorViewModel) {
+internal fun FoodForm(state: FoodEditorState, viewModel: FoodEditorViewModel) {
     FoodFields(listOf(FoodField.NAME), state, viewModel::change)
     ChipGroup(MeasureUnit.entries, state.draft.unit, MeasureUnit::label, viewModel::chooseUnit)
     if (LocalShowsNutrition.current) FoodFields(nutritionFields, state, viewModel::change)

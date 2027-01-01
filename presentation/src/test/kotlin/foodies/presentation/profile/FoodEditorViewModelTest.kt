@@ -2,6 +2,7 @@ package foodies.presentation.profile
 
 import foodies.domain.food.FieldError
 import foodies.domain.food.FoodCategory
+import foodies.domain.food.FoodDraft
 import foodies.domain.food.FoodField
 import foodies.domain.food.FoodId
 import foodies.domain.food.FoodOrigin
@@ -18,7 +19,7 @@ import kotlin.test.assertTrue
 class FoodEditorViewModelTest : ViewModelTest() {
     private val own = food("own", "Pan de casa", source = null)
     private val repository = FakeFoodRepository(own)
-    private val creator = FoodEditorViewModel(repository, foodId = null, initialName = "Quinoto") { "new" }
+    private val creator = FoodEditorViewModel(repository, foodId = null, initial = FoodDraft().with(FoodField.NAME, "Quinoto")) { "new" }
     private val editor by lazy { FoodEditorViewModel(repository, own.id) }
 
     @Test
@@ -76,7 +77,7 @@ class FoodEditorViewModelTest : ViewModelTest() {
     @Test
     fun `new foods get different ids`() {
         val ids = List(2) {
-            FoodEditorViewModel(repository, foodId = null, initialName = "$it").apply {
+            FoodEditorViewModel(repository, foodId = null, initial = FoodDraft().with(FoodField.NAME, "$it")).apply {
                 listOf(FoodField.KCAL, FoodField.PROTEIN, FoodField.CARBS, FoodField.FAT).forEach { change(it, "1") }
                 save()
             }

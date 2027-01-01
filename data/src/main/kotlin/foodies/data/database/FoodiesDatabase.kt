@@ -15,12 +15,12 @@ import kotlinx.coroutines.Dispatchers
         ExerciseEntity::class, ExerciseEntryEntity::class,
         MenuEntity::class, MenuIngredientEntity::class, CompleteDayEntity::class,
         MemberEntity::class, AttendanceEntity::class, PlannedMealEntity::class, FamilyGroupEntity::class,
-        SyncPeerEntity::class, PantryItemEntity::class, PantryDeductionEntity::class,
+        SyncPeerEntity::class, PantryItemEntity::class, PantryDeductionEntity::class, ScannedProductEntity::class,
     ],
-    version = 5,
+    version = 6,
     autoMigrations = [
         AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4),
-        AutoMigration(from = 4, to = 5),
+        AutoMigration(from = 4, to = 5), AutoMigration(from = 5, to = 6),
     ],
 )
 abstract class FoodiesDatabase : RoomDatabase() {
@@ -41,6 +41,8 @@ abstract class FoodiesDatabase : RoomDatabase() {
     abstract fun familyLinkDao(): FamilyLinkDao
 
     abstract fun pantryDao(): PantryDao
+
+    abstract fun productDao(): ProductDao
 
     companion object {
         fun open(context: Context, name: String): FoodiesDatabase =

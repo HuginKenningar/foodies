@@ -11,8 +11,10 @@ import foodies.data.database.RoomGoalRepository
 import foodies.data.database.RoomHouseholdRepository
 import foodies.data.database.RoomMenuRepository
 import foodies.data.database.RoomPantryRepository
+import foodies.data.database.RoomProductRepository
 import foodies.data.database.RoomProfileRepository
 import foodies.data.database.RoomWeightRepository
+import foodies.data.products.OpenFoodFacts
 import foodies.data.sync.CodeVault
 import foodies.data.sync.NsdPeerFinder
 import foodies.data.sync.WifiFamilySync
@@ -25,6 +27,8 @@ import foodies.domain.household.FamilySync
 import foodies.domain.household.HouseholdRepository
 import foodies.domain.menu.MenuRepository
 import foodies.domain.pantry.PantryRepository
+import foodies.domain.product.ProductCatalog
+import foodies.domain.product.ProductRepository
 import foodies.domain.profile.ProfileRepository
 import foodies.domain.weight.WeightRepository
 
@@ -40,6 +44,8 @@ class DataContainer(private val context: Context) {
     val exercises: ExerciseRepository = RoomExerciseRepository(database.exerciseDao())
     val household: HouseholdRepository = RoomHouseholdRepository(database.householdDao())
     val pantry: PantryRepository = RoomPantryRepository(database.pantryDao(), foods)
+    val products: ProductRepository = RoomProductRepository(database.productDao(), foods)
+    val productCatalog: ProductCatalog = OpenFoodFacts()
     val family: FamilyLinkRepository = RoomFamilyLinkRepository(database.familyLinkDao(), household, CodeVault())
     val sync: FamilySync = WifiFamilySync(family, household, NsdPeerFinder(context))
 

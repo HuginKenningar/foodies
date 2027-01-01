@@ -20,6 +20,7 @@ import foodies.designsystem.component.FoodiesCard
 import foodies.designsystem.component.FoodiesListItem
 import foodies.domain.menu.Diet
 import foodies.presentation.home.FamilyViewModel
+import foodies.presentation.home.SharingViewModel
 
 internal val memberDietLabels = mapOf(
     Diet.MEAT to R.string.eats_everything,
@@ -31,7 +32,9 @@ internal val memberDietLabels = mapOf(
 @Composable
 fun FamilyRoute(container: DataContainer) {
     val viewModel = viewModel { FamilyViewModel(container.household) }
+    val sharing = viewModel { SharingViewModel(container.family, container.household, container.sync) }
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val sharingState by sharing.state.collectAsStateWithLifecycle()
     LazyColumn(Modifier.fillMaxSize(), contentPadding = SectionPadding, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item(key = "add") {
             FoodiesButton(stringResource(R.string.add_member), viewModel::add, Modifier.fillMaxWidth())
@@ -47,6 +50,7 @@ fun FamilyRoute(container: DataContainer) {
                 )
             }
         }
+        item(key = "sharing") { SharingCard(sharingState, sharing) }
     }
     state.editor?.let { MemberSheet(it, viewModel) }
 }

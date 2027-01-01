@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_product">Escanear un producto</string>
+    <string name="scan_privacy">Apunta al código de barras. Si es nuevo, se envía solo ese número a Open Food Facts para saber qué es.</string>
+    <string name="use_camera">Usar la cámara</string>
+    <string name="camera_denied_product">Sin permiso de cámara no puedo leer el código. Puedes escribir el número.</string>
+    <string name="barcode">Número del código de barras</string>
+    <string name="wrong_barcode">Ese número no es un código válido. Revisa las cifras.</string>
+    <string name="search_product">Buscar producto</string>
+    <string name="searching_product">Buscando el producto…</string>
+    <string name="product_found">He leído «%1$s». ¿Qué alimento es?</string>
+    <string name="product_missing">Este producto no aparece en Open Food Facts. Elige qué alimento es y lo recordaré.</string>
+    <string name="product_unavailable">No he podido consultar Open Food Facts. Elige qué alimento es y lo recordaré.</string>
+    <string name="create_from_product">No está: crear alimento</string>
+    <string name="product_source">Datos de %1$s, con licencia ODbL. Los escriben voluntarios y pueden tener errores.</string>
+    <string name="open_food_facts" translatable="false">Open Food Facts</string>
+    <string name="open_food_facts_url" translatable="false">https://world.openfoodfacts.org</string>
+    <string name="not_this_food">No es este alimento</string>
+</resources>

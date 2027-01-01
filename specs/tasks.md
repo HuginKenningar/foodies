@@ -369,22 +369,22 @@ Semana, familia, sincronización por wifi y despensa.
   - Resultado: `presentation/home`, `app/home`
   - Comprobación: Unitarias e interfaz
   - Depende de: T-09, T-53
-- [ ] `FOOD-T-55` Crear la mezcla de cambios entre móviles.
+- [x] `FOOD-T-55` Crear la mezcla de cambios entre móviles.
   - Cumple: AC-41.2, AC-41.3, AC-41.4, AC-41.5; plan §8
   - Resultado: `domain/household`
   - Comprobación: Propiedades: cualquier orden de mensajes acaba igual; mutación
   - Depende de: T-52
-- [ ] `FOOD-T-56` Crear la clave familiar, el cifrado y el formato de mensajes.
+- [x] `FOOD-T-56` Crear la clave familiar, el cifrado y el formato de mensajes.
   - Cumple: AC-52.2, AC-52.3, AC-52.4, AC-52.5, AC-41.5; plan §8
   - Resultado: `domain/household`, `data/sync`
   - Comprobación: Unitarias con mensajes alterados, repetidos y con otra clave
   - Depende de: T-55
-- [ ] `FOOD-T-57` Crear el descubrimiento y la conexión en la red local.
+- [x] `FOOD-T-57` Crear el descubrimiento y la conexión en la red local.
   - Cumple: AC-41.1, AC-41.2, AC-41.4, AC-43.1; plan §8
   - Resultado: `data/sync`
   - Comprobación: Integración con dos y tres instancias; rechaza direcciones no locales
   - Depende de: T-56
-- [ ] `FOOD-T-58` Crear la unión por QR o código, los permisos y el estado de sincronización.
+- [x] `FOOD-T-58` Crear la unión por QR o código, los permisos y el estado de sincronización.
   - Cumple: AC-41.6, AC-41.7, AC-52.1, AC-52.4, AC-52.6; plan §8
   - Resultado: `presentation/home`, `app/home`
   - Comprobación: Unitarias e interfaz, con permisos denegados
@@ -409,6 +409,16 @@ Semana, familia, sincronización por wifi y despensa.
   - Resultado: `presentation`, `app`
   - Comprobación: Recorre todas las pantallas y busca calorías, macros y peso
   - Depende de: T-30, T-42, T-61
+- [x] `FOOD-T-73` Crear la consulta de productos por código de barras y su memoria en el móvil.
+  - Cumple: AC-53.1, AC-53.2, AC-53.3, AC-53.5, AC-53.7, AC-43.1; plan §8 bis
+  - Resultado: `domain/product`, `data/products`, `data/database`
+  - Comprobación: Unitarias, mutación e integración; solo se conecta a Open Food Facts
+  - Depende de: T-59
+- [x] `FOOD-T-74` Crear el escáner de la despensa.
+  - Cumple: AC-53.1, AC-53.3, AC-53.4, AC-53.5, AC-53.6, AC-53.8; plan §8 bis
+  - Resultado: `presentation/home`, `app/home`, `app/scan`
+  - Comprobación: Unitarias e interfaz, con y sin permiso de cámara
+  - Depende de: T-58, T-73
 - [ ] `FOOD-T-63` Probar de principio a fin S-06, S-07 y S-08.
   - Cumple: AC-41.1, AC-52.1; plan §9
   - Resultado: `app/src/androidTest`
@@ -485,3 +495,4 @@ Primera versión instalable desde el repositorio.
 | Versión | Fecha | Cambio |
 |---|---|---|
 | v0.1 | 2027-01-01 | Primera lista: 72 tareas |
+| v0.2 | 2027-01-01 | Lector de códigos de barras (spec v0.3): T-73 y T-74 |

@@ -3,6 +3,7 @@ package foodies.presentation.profile
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import foodies.domain.food.FieldError
+import foodies.domain.food.Food
 import foodies.domain.food.FoodCategory
 import foodies.domain.food.FoodDraft
 import foodies.domain.food.FoodField
@@ -25,6 +26,7 @@ data class FoodEditorState(
     val isNew: Boolean,
     val showsErrors: Boolean = false,
     val isDone: Boolean = false,
+    val saved: Food? = null,
     val isUsedInMenu: Boolean = false,
     val isLoading: Boolean = false,
 ) {
@@ -34,14 +36,14 @@ data class FoodEditorState(
 class FoodEditorViewModel(
     private val repository: FoodRepository,
     private val foodId: FoodId?,
-    initialName: String = "",
+    initial: FoodDraft = FoodDraft(),
     private val skipsNutrition: Boolean = false,
     private val newId: () -> String = { UUID.randomUUID().toString() },
 ) : ViewModel() {
     private val mutableState =
         MutableStateFlow(
             FoodEditorState(
-                draft = FoodDraft(skipsNutrition = skipsNutrition).with(FoodField.NAME, initialName),
+                draft = initial.copy(skipsNutrition = skipsNutrition),
                 isNew = foodId == null,
                 isLoading = foodId != null,
             ),
@@ -71,7 +73,7 @@ class FoodEditorViewModel(
         }
         viewModelScope.launch {
             repository.saveCustom(food)
-            mutableState.update { it.copy(isDone = true) }
+            mutableState.update { it.copy(isDone = true, saved = food) }
         }
     }
 

@@ -7,12 +7,12 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.AndroidComposeTestRule
+import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
-import androidx.test.ext.junit.rules.ActivityScenarioRule
+import androidx.test.core.app.ApplicationProvider
 import foodies.domain.goal.Goal
 import foodies.domain.profile.Activity
 import foodies.domain.profile.AppMode
@@ -33,7 +33,7 @@ val sampleProfile = Profile(
 val sampleWeight = WeightEntry(LocalDate.now(), Weight(70_000))
 
 @OptIn(ExperimentalTestApi::class)
-class AppRobot(private val compose: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>) {
+class AppRobot(private val compose: ComposeTestRule) {
     var taps = 0
         private set
 
@@ -66,7 +66,7 @@ class AppRobot(private val compose: AndroidComposeTestRule<ActivityScenarioRule<
         compose.waitUntilDoesNotExist(hasText(text, substring), TIMEOUT_MILLIS)
 
     fun startWith(profile: Profile, weight: WeightEntry? = null, goal: Goal? = null) = runBlocking {
-        val container = (compose.activity.application as FoodiesApplication).container
+        val container = ApplicationProvider.getApplicationContext<FoodiesApplication>().container
         weight?.let { container.weights.save(it) }
         goal?.let { container.goals.save(it) }
         container.profile.save(profile)

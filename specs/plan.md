@@ -155,9 +155,20 @@ Los móviles se buscan y se hablan directamente por el wifi, sin pasar por inter
 
 La mezcla de cambios y el formato de los mensajes viven en `domain/household`, con cobertura y mutación completas. `data/sync` solo mueve bytes.
 
-**Permisos.** Android obliga a declarar el permiso de internet para cualquier conexión, también la del wifi de casa. Desde Android 17 se pide además el de red local, que se solicita al unirse a una familia. La cámara se pide solo al leer el QR. Quien no use esta función no verá ninguna pregunta.
+**Permisos.** Android obliga a declarar el permiso de internet para cualquier conexión, también la del wifi de casa. Desde Android 17 se pide además el de red local, que se solicita al unirse a una familia. La cámara se pide solo al leer el QR o un código de barras. Quien no use esta función no verá ninguna pregunta.
 
 **Descartado.** Enlace por WhatsApp (hay que acordarse de enviarlo), que solo lo marque quien cocina (sigue disponible a mano) y un servidor (coste y datos fuera del móvil).
+
+## 8 bis. Códigos de barras
+
+La cámara lee el código en el propio móvil con CameraX y ZXing, sin guardar ni enviar imágenes. Se comprueba el dígito de control antes de buscar.
+
+1. Si el código ya está en `scanned_product`, se propone el alimento y la cantidad guardados, sin red.
+2. Si no, `data/products` pide el producto a la API pública de Open Food Facts por HTTPS. Solo viajan el código y el nombre de la aplicación. La dirección IP la ve el servidor, como en cualquier conexión.
+3. Se proponen hasta tres alimentos del catálogo cuyo nombre aparece en el del producto. Así los menús siguen reconociendo lo que hay. También se puede buscar otro o crear uno nuevo con los datos de la etiqueta.
+4. Al guardar en la despensa se recuerda el código con su alimento y su cantidad.
+
+Los datos de Open Food Facts no se incluyen en el repositorio. Se usan con licencia ODbL y se citan en la pantalla.
 
 ## 9. Pruebas
 
@@ -183,7 +194,7 @@ Ciclo de trabajo: prueba que falla, código mínimo, limpieza. Cada prueba de un
 - **Reglas automáticas.** Una comprobación propia falla si hay comentarios, archivos de código de más de 200 líneas, textos en español fuera de los recursos o dependencias prohibidas entre módulos.
 - **En cada pull request.** Reglas, compilación, pruebas unitarias, cobertura, integración y mutación de lo cambiado. Los recorridos en emulador y la mutación completa corren antes de publicar. GitHub Actions es gratuito en repositorios públicos.
 - **Rapidez.** R8, Baseline Profile, listas con claves estables, consultas fuera del hilo principal y arranque sin esperar al catálogo completo.
-- **Privacidad.** Una prueba falla si algún módulo distinto de `data/sync` usa la red, o si `data/sync` acepta una dirección que no sea local. Otra revisa que el manifiesto solo tenga los permisos previstos. La copia automática en la nube de Android queda desactivada; el paso de un móvil a otro, permitido.
+- **Privacidad.** Una prueba falla si se usa la red fuera de `data/sync` y `data/products`, si `data/sync` acepta una dirección que no sea local o si `data/products` llama a algo que no sea Open Food Facts. Otra revisa que el manifiesto solo tenga los permisos previstos. La copia automática en la nube de Android queda desactivada; el paso de un móvil a otro, permitido.
 - **Publicación.** Una etiqueta `vX.Y.Z` compila, firma y publica el APK con sus novedades y su SHA-256. La clave de firma la crea y guarda Hugin en los secretos del repositorio. Si se pierde, los usuarios no pueden actualizar.
 - **Skills.** Tras aprobar este plan se usará `find-skills` para buscar las de Compose, Room, pruebas y accesibilidad. Se leerá cada una antes de instalarla.
 

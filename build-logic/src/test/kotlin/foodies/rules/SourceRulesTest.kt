@@ -58,9 +58,10 @@ class SourceRulesTest {
     }
 
     @Test
-    fun `rejects network use outside sync`() {
+    fun `rejects network use outside sync and products`() {
         val source = "import java.net.Socket\n"
         assertEquals(emptyList(), rulesBroken("data/src/main/kotlin/foodies/data/sync/A.kt", source))
+        assertEquals(emptyList(), rulesBroken("data/src/main/kotlin/foodies/data/products/A.kt", source))
         assertEquals(
             listOf(Rule.FORBIDDEN_IMPORT),
             rulesBroken("data/src/main/kotlin/foodies/data/backup/A.kt", source),

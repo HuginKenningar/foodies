@@ -13,7 +13,9 @@ import foodies.domain.food.toText
 import foodies.domain.menu.MenuCost
 import foodies.domain.weight.Weight
 import java.time.DayOfWeek
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
@@ -44,6 +46,10 @@ fun weekdayName(day: DayOfWeek): String =
 
 @Composable
 fun kilosText(kilos: Double): String = stringResource(R.string.kilos, "%.1f".format(spanish, kilos))
+
+@Composable
+fun momentText(moment: Instant): String =
+    moment.atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern(stringResource(R.string.date_time_pattern), spanish))
 
 fun signedKilos(kilos: Double): String = "%+.2f".format(spanish, kilos).replace('-', '−')
 

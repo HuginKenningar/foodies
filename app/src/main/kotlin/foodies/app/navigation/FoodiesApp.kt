@@ -4,9 +4,13 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -32,6 +36,8 @@ import foodies.domain.profile.AppMode
 @Composable
 fun FoodiesApp(container: DataContainer, mode: AppMode) {
     val tabs = Tab.forMode(mode)
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(container) { lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { container.sync.run() } }
     val backStack = rememberNavBackStack(tabs.first())
     val navigator = remember(backStack, mode) { Navigator(backStack, tabs.first()) }
     Scaffold(

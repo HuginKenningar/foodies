@@ -11,6 +11,7 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+    sourceSets.getByName("test").kotlin.directories.add(rootDir.resolve("data/src/sharedTest/kotlin").path)
 }
 
 dependencies {
@@ -24,4 +25,8 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.navigation3)
     implementation(libs.navigation3.runtime)
     implementation(libs.navigation3.ui)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
+    implementation(libs.zxing)
 }

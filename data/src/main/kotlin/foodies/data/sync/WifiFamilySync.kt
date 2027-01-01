@@ -11,6 +11,7 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,10 +34,17 @@ class WifiFamilySync(
     override suspend fun run() = try {
         family.link.map { it?.code }.distinctUntilChanged().collectLatest { code ->
             currentStatus.value = SyncStatus.STOPPED
-            if (code != null) withContext(Dispatchers.IO) { syncWith(code) }
+            if (code != null) withContext(Dispatchers.IO) { keepSyncing(code) }
         }
     } finally {
         currentStatus.value = SyncStatus.STOPPED
+    }
+
+    private suspend fun keepSyncing(code: FamilyCode) {
+        while (true) {
+            syncWith(code)
+            delay(retryEvery)
+        }
     }
 
     private suspend fun syncWith(code: FamilyCode) {

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_family">Compartir con otros móviles</string>
+    <string name="share_family_detail">Cada persona marca en su móvil si come en casa y todos lo veis. Los móviles se hablan por el wifi de casa, cifrado y sin internet.</string>
+    <string name="create_family">Crear familia</string>
+    <string name="join_family">Unirme a una familia</string>
+    <string name="family_code">Código de la familia</string>
+    <string name="family_code_detail">Para unir otro móvil, lee este código desde su pantalla «Familia» o escríbelo allí. Solo para gente de casa.</string>
+    <string name="qr_description">Código QR de la familia</string>
+    <string name="show_code">Unir otro móvil</string>
+    <string name="wrong_code">Ese código no es correcto. Revisa si falta alguna letra.</string>
+    <string name="join">Unirme</string>
+    <string name="read_qr">Leer el código QR</string>
+    <string name="camera_denied">Sin permiso de cámara no puedo leer el QR. Puedes escribir o pegar el código.</string>
+    <string name="who_are_you">¿Quién usa este móvil?</string>
+    <string name="who_are_you_detail">Si no sales en la lista, usa «Añadir persona».</string>
+    <string name="this_phone">Este móvil es de %1$s</string>
+    <string name="change_family_code">Cambiar el código</string>
+    <string name="change_family_code_detail">Los móviles con el código anterior dejarán de recibir cambios hasta que escribas en ellos el nuevo.</string>
+    <string name="leave_family">Dejar de compartir</string>
+    <string name="leave_family_detail">Este móvil dejará de enviar y recibir cambios. Lo que ya tienes se conserva.</string>
+    <string name="confirm">Confirmar</string>
+    <string name="sync_stopped">Sin conexión con otros móviles.</string>
+    <string name="sync_searching">Buscando otros móviles en el wifi. Tienen que tener la aplicación abierta.</string>
+    <string name="sync_connected">Conectado con la familia.</string>
+    <string name="sync_unreachable">No puedo conectar. Algunos wifis, como los de invitados, lo impiden. Mientras, marca a mano quién come en casa.</string>
+    <string name="network_denied">Falta el permiso de red local. Mientras, marca a mano quién come en casa.</string>
+    <string name="allow_network">Dar permiso</string>
+    <string name="last_sync">%1$s: %2$s</string>
+    <string name="unknown_phone">Otro móvil</string>
+    <string name="date_time_pattern">d \'de\' MMMM, H:mm</string>
+</resources>

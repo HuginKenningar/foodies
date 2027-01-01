@@ -12,6 +12,9 @@ import foodies.domain.pantry.NEW_ITEM_ID
 import foodies.domain.pantry.PantryItem
 import foodies.domain.pantry.PantryRepository
 import foodies.domain.pantry.inOrder
+import foodies.domain.product.Barcode
+import foodies.domain.product.KnownProduct
+import foodies.domain.product.ProductRepository
 import foodies.presentation.common.toState
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,6 +30,7 @@ data class PantryItemEditor(
     val amount: String = "",
     val place: StoragePlace = food.place,
     val expiresOn: LocalDate? = null,
+    val barcode: Barcode? = null,
 ) {
     val isNew: Boolean get() = id == NEW_ITEM_ID
 
@@ -44,6 +48,7 @@ data class PantryState(
 class PantryViewModel(
     private val pantry: PantryRepository,
     foods: FoodRepository,
+    private val products: ProductRepository,
     private val today: LocalDate = LocalDate.now(),
 ) : ViewModel() {
     private val input = MutableStateFlow(PantryState(today))
@@ -55,7 +60,9 @@ class PantryViewModel(
 
     fun search(query: String) = input.update { it.copy(query = query) }
 
-    fun add(food: Food) = input.update { it.copy(query = null, editor = PantryItemEditor(food)) }
+    fun add(food: Food) = open(PantryItemEditor(food))
+
+    fun open(editor: PantryItemEditor) = input.update { it.copy(query = null, editor = editor) }
 
     fun edit(item: PantryItem) = input.update {
         val amount = if (item.isUsedUp) "" else item.amount.toText()
@@ -68,8 +75,12 @@ class PantryViewModel(
     fun close() = input.update { it.copy(query = null, editor = null) }
 
     fun save() {
-        val item = input.value.editor?.toItem() ?: return
-        viewModelScope.launch { pantry.save(item) }
+        val editor = input.value.editor ?: return
+        val item = editor.toItem() ?: return
+        viewModelScope.launch {
+            pantry.save(item)
+            if (editor.barcode != null) products.remember(editor.barcode, KnownProduct(item.food, item.amount))
+        }
         close()
     }
 

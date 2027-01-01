@@ -3,10 +3,13 @@ package foodies.presentation.home
 import foodies.domain.food.Amount
 import foodies.domain.food.StoragePlace
 import foodies.domain.pantry.PantryItem
+import foodies.domain.product.Barcode
+import foodies.domain.product.KnownProduct
 import foodies.presentation.FakeFoodRepository
 import foodies.presentation.FakeHouseholdRepository
 import foodies.presentation.FakeMenuRepository
 import foodies.presentation.FakePantryRepository
+import foodies.presentation.FakeProductRepository
 import foodies.presentation.ViewModelTest
 import foodies.presentation.ana
 import foodies.presentation.food
@@ -24,7 +27,8 @@ class PantryViewModelTest : ViewModelTest() {
     private val rice = food("rice", "Arroz")
     private val egg = food("egg", "Huevo")
     private val pantry = FakePantryRepository()
-    private val viewModel = PantryViewModel(pantry, FakeFoodRepository(rice, egg), sampleToday)
+    private val products = FakeProductRepository()
+    private val viewModel = PantryViewModel(pantry, FakeFoodRepository(rice, egg), products, sampleToday)
     private val state get() = viewModel.state.value
 
     @Test
@@ -44,6 +48,18 @@ class PantryViewModelTest : ViewModelTest() {
         viewModel.save()
         val eggs = PantryItem(2, egg, Amount.ofGrams(120.0), StoragePlace.FRIDGE, sampleToday.plusDays(3))
         assertEquals(listOf(eggs, PantryItem(1, rice, Amount.ofGrams(500.0))), state.items)
+    }
+
+    @Test
+    fun `AC-53-2 remembers the scanned product when it is saved`() = observing(viewModel.state) {
+        val barcode = checkNotNull(Barcode.parse("3017620422003"))
+        viewModel.open(PantryItemEditor(rice, barcode = barcode))
+        viewModel.save()
+        assertTrue(products.known.isEmpty())
+        viewModel.change { copy(amount = "500") }
+        viewModel.save()
+        assertEquals(mapOf(barcode to KnownProduct(rice, Amount.ofGrams(500.0))), products.known)
+        assertEquals(listOf(PantryItem(1, rice, Amount.ofGrams(500.0))), state.items)
     }
 
     @Test
@@ -89,7 +105,7 @@ class PantryViewModelTest : ViewModelTest() {
 
     @Test
     fun `uses the current day`() {
-        val current = PantryViewModel(pantry, FakeFoodRepository())
+        val current = PantryViewModel(pantry, FakeFoodRepository(), products)
         observing(current.state) { assertTrue(current.state.value.items.isEmpty()) }
     }
 }

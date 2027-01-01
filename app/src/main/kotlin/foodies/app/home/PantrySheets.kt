@@ -22,6 +22,7 @@ import foodies.designsystem.component.FoodiesListItem
 import foodies.designsystem.component.FoodiesSheet
 import foodies.designsystem.component.FoodiesTextField
 import foodies.domain.food.StoragePlace
+import foodies.domain.product.Barcode
 import foodies.presentation.home.PantryItemEditor
 import foodies.presentation.home.PantryState
 import foodies.presentation.home.PantryViewModel
@@ -31,7 +32,7 @@ private const val LONGEST_EXPIRY_YEARS = 10L
 private val ListHeight = 420.dp
 
 @Composable
-fun PantrySheets(state: PantryState, viewModel: PantryViewModel) {
+fun PantrySheets(state: PantryState, viewModel: PantryViewModel, onCorrect: (Barcode) -> Unit) {
     val close = stringResource(R.string.close)
     state.query?.let { query ->
         FoodiesSheet(stringResource(R.string.add_to_pantry), close, viewModel::close) {
@@ -41,6 +42,12 @@ fun PantrySheets(state: PantryState, viewModel: PantryViewModel) {
     state.editor?.let { editor ->
         FoodiesSheet(editor.food.name, close, viewModel::close, scrolls = true) {
             ItemForm(editor, state.today, viewModel)
+            editor.barcode?.let { barcode ->
+                SecondaryButton(R.string.not_this_food) {
+                    viewModel.close()
+                    onCorrect(barcode)
+                }
+            }
         }
     }
 }
