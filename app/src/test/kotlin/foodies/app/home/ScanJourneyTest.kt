@@ -15,6 +15,7 @@ import foodies.domain.product.ProductCatalog
 import foodies.domain.product.ProductLabel
 import foodies.domain.product.ProductLookup
 import kotlin.test.Test
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Rule
@@ -32,8 +33,12 @@ class ScanJourneyTest {
     private val app = AppRobot(compose)
     private val application = ApplicationProvider.getApplicationContext<FoodiesApplication>()
     private var answer: ProductLookup = ProductLookup.Missing
+    private val gate = CompletableDeferred<Unit>()
     private val catalog = object : ProductCatalog {
-        override suspend fun find(barcode: Barcode) = answer
+        override suspend fun find(barcode: Barcode): ProductLookup {
+            gate.await()
+            return answer
+        }
     }
 
     @Before
@@ -43,7 +48,12 @@ class ScanJourneyTest {
         answer = ProductLookup.Found(ProductLabel(name, pack = Amount.ofGrams(grams), nutrients = nutrients))
     }
 
-    private fun openPantry() =
+    private fun openPantry() {
+        gate.complete(Unit)
+        showPantry()
+    }
+
+    private fun showPantry() =
         compose.setContent { FoodiesTheme { PantryRoute(application.container, catalog) } }
 
     private fun denyCamera() = compose.runOnUiThread {
@@ -93,6 +103,15 @@ class ScanJourneyTest {
         app.write("Cantidad", "500")
         app.tap("Guardar")
         app.sees("500", substring = true)
+    }
+
+    @Test
+    fun `AC-53-1 tells that it is searching`() {
+        showPantry()
+        scan("96385074")
+        app.sees("Buscando el producto…")
+        gate.complete(Unit)
+        app.sees("Este producto no aparece", substring = true)
     }
 
     @Test

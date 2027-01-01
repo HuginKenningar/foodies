@@ -1,6 +1,7 @@
 package foodies.app.home
 
 import android.Manifest
+import android.os.Build
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
 import foodies.app.AppRobot
@@ -77,6 +78,16 @@ class SharingJourneyTest {
         app.write("Código de la familia", FamilyCode.random().text)
         app.tap("Unirme")
         app.sees("¿Quién usa este móvil?")
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.BAKLAVA])
+    fun `AC-41-6 older phones share without asking for the network`() {
+        openFamily()
+        app.tap("Crear familia")
+        app.sees("Buscando otros móviles", substring = true)
+        app.doesNotSee("Falta el permiso", substring = true)
+        app.doesNotSee("Dar permiso")
     }
 
     @Test

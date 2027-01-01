@@ -12,9 +12,9 @@ import foodies.designsystem.component.FoodiesSheet
 fun ConfirmSheet(
     title: String,
     consequence: String,
+    action: String,
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
-    action: String = stringResource(R.string.confirm),
 ) {
     FoodiesSheet(title, stringResource(R.string.close), onDismiss, scrolls = true) {
         Note(consequence)

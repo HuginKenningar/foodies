@@ -78,7 +78,7 @@ private fun ColumnScope.Choosing(step: ScanStep.Choosing, viewModel: ScanViewMod
 private fun titleOf(lookup: ProductLookup): String = when (lookup) {
     is ProductLookup.Found -> stringResource(R.string.product_found, lookup.label.name)
     ProductLookup.Missing -> stringResource(R.string.product_missing)
-    ProductLookup.Unavailable -> stringResource(R.string.product_unavailable)
+    else -> stringResource(R.string.product_unavailable)
 }
 
 @Composable

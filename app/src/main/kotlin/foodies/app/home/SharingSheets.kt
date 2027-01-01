@@ -27,6 +27,7 @@ internal fun SharingSheet(step: SharingStep, code: String, viewModel: SharingVie
         ConfirmSheet(
             title = stringResource(R.string.change_family_code),
             consequence = stringResource(R.string.change_family_code_detail),
+            action = stringResource(R.string.confirm),
             onDismiss = onClose,
             onConfirm = viewModel::create,
         )
@@ -35,6 +36,7 @@ internal fun SharingSheet(step: SharingStep, code: String, viewModel: SharingVie
         ConfirmSheet(
             title = stringResource(R.string.leave_family),
             consequence = stringResource(R.string.leave_family_detail),
+            action = stringResource(R.string.confirm),
             onDismiss = onClose,
             onConfirm = viewModel::leave,
         )
