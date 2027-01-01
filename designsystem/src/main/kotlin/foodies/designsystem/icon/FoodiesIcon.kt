@@ -16,5 +16,7 @@ enum class FoodiesIcon(@param:DrawableRes val drawable: Int) {
     NEXT(R.drawable.ic_chevron_right),
     DELETE(R.drawable.ic_delete),
     EDIT(R.drawable.ic_edit),
+    BACK(R.drawable.ic_arrow_back),
+    COPY(R.drawable.ic_content_copy),
     CHECK(R.drawable.ic_check),
 }

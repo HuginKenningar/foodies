@@ -44,6 +44,21 @@ class FoodDraftTest {
     }
 
     @Test
+    fun `turns a food back into the same draft`() {
+        val draft = complete.with(FoodField.PRICE, "2,35").with(FoodField.PIECE, "60,5").copy(
+            category = FoodCategory.MEAT,
+            unit = MeasureUnit.MILLILITER,
+            place = StoragePlace.FRIDGE,
+            origin = FoodOrigin.MEAT,
+        )
+        val food = assertNotNull(draft.toFood(FoodId("x")))
+        assertEquals(food, food.toDraft().toFood(FoodId("x")))
+        assertEquals("250,5", food.toDraft().text(FoodField.KCAL))
+        val bare = assertNotNull(complete.toFood(FoodId("x")))
+        assertEquals(bare, bare.toDraft().toFood(FoodId("x")))
+    }
+
+    @Test
     fun `AC-28-3 accepts a food without price, fiber or piece`() {
         val food = assertNotNull(complete.toFood(FoodId("x")))
         assertNull(food.price)

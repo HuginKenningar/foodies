@@ -11,6 +11,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { FoodiesTheme { FoodiesApp() } }
+        val container = (application as FoodiesApplication).container
+        setContent { FoodiesTheme { FoodiesApp(container) } }
     }
 }

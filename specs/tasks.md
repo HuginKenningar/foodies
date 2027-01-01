@@ -94,62 +94,74 @@ Se puede apuntar lo que se come y ver el total del día.
   - Resultado: `domain/food`
   - Comprobación: Unitarias y mutación
   - Depende de: T-04
-- [ ] `FOOD-T-11` Crear el alimento y sus reglas de validación.
+- [x] `FOOD-T-11` Crear el alimento y sus reglas de validación.
+  - Hecha: 2027-01-01
   - Cumple: AC-28.1, AC-28.2, AC-28.3; plan §4
   - Resultado: `domain/food`
   - Comprobación: Unitarias y mutación
   - Depende de: T-10
-- [ ] `FOOD-T-12` Crear el formato del catálogo y su validador.
+- [x] `FOOD-T-12` Crear el formato del catálogo y su validador.
+  - Hecha: 2027-01-01
   - Cumple: AC-27.1, AC-27.2, AC-30.2; plan §4
   - Resultado: `catalog/`
   - Comprobación: Un archivo con cada error hace fallar la comprobación
   - Depende de: T-11
-- [ ] `FOOD-T-13` Reunir al menos 300 alimentos con nutrición de USDA, precio de referencia y fuente.
+- [x] `FOOD-T-13` Reunir al menos 300 alimentos con nutrición de USDA, precio de referencia y fuente.
+  - Hecha: 2027-01-01
   - Cumple: AC-27.1, AC-27.2; plan §4, FOOD-D-06, FOOD-D-07
   - Resultado: `catalog/foods`
   - Comprobación: Validador en verde; revisión a mano de una muestra de 30 con su fuente
   - Depende de: T-12
-- [ ] `FOOD-T-14` Crear la base de datos de alimentos y la carga del catálogo por versión.
+- [x] `FOOD-T-14` Crear la base de datos de alimentos y la carga del catálogo por versión.
+  - Hecha: 2027-01-01
   - Cumple: AC-27.1, AC-46.1; plan §4
   - Resultado: `data/database`, `data/catalog`
   - Comprobación: Integración: cargar dos veces no duplica ni pisa lo propio
   - Depende de: T-01, T-12
-- [ ] `FOOD-T-15` Crear la búsqueda sin acentos con los recientes primero.
+- [x] `FOOD-T-15` Crear la búsqueda sin acentos con los recientes primero.
+  - Hecha: 2027-01-01
   - Cumple: AC-15.1, AC-15.2, AC-50.3; plan §4
   - Resultado: `domain/food`, `data/database`
   - Comprobación: Integración con 2.000 elementos
   - Depende de: T-14
-- [ ] `FOOD-T-16` Crear las entradas del diario con copia de sus valores.
+- [x] `FOOD-T-16` Crear las entradas del diario con copia de sus valores.
+  - Hecha: 2027-01-01
   - Cumple: AC-14.1, AC-14.4, AC-18.1, AC-13.2; plan §4
   - Resultado: `domain/diary`, `data/database`
   - Comprobación: Integración: cambiar el alimento no cambia la entrada
   - Depende de: T-14
-- [ ] `FOOD-T-17` Crear la suma del día y las calorías restantes.
+- [x] `FOOD-T-17` Crear la suma del día y las calorías restantes.
+  - Hecha: 2027-01-01
   - Cumple: AC-12.1, AC-12.2, AC-12.4; plan §5
   - Resultado: `domain/diary`
   - Comprobación: Unitarias y mutación
   - Depende de: T-16
-- [ ] `FOOD-T-18` Crear la pantalla «Hoy» con totales, comidas y cambio de día.
+- [x] `FOOD-T-18` Crear la pantalla «Hoy» con totales, comidas y cambio de día.
+  - Hecha: 2027-01-01
   - Cumple: AC-12.1, AC-12.2, AC-12.3, AC-12.4, AC-13.2; plan §6
   - Resultado: `presentation/today`, `app/today`
   - Comprobación: Unitarias e interfaz
   - Depende de: T-09, T-17
-- [ ] `FOOD-T-19` Crear el panel «Añadir» con búsqueda, recientes y cantidad en gramos o piezas.
+- [x] `FOOD-T-19` Crear el panel «Añadir» con búsqueda, recientes y cantidad en gramos o piezas.
+  - Hecha: 2027-01-01
   - Cumple: AC-14.1, AC-14.3, AC-14.4, AC-15.2, AC-15.3, AC-47.1; plan §6
   - Resultado: `presentation/diary`, `app/diary`
   - Comprobación: Interfaz: cuenta los toques de AC-47.1
   - Depende de: T-15, T-18
-- [ ] `FOOD-T-20` Crear la edición, el borrado y el deshacer de entradas.
+- [x] `FOOD-T-20` Crear la edición, el borrado y el deshacer de entradas.
+  - Hecha: 2027-01-01
   - Cumple: AC-12.3, AC-20.1; plan §6
   - Resultado: `presentation/diary`, `app/diary`
   - Comprobación: Unitarias e interfaz
   - Depende de: T-19
-- [ ] `FOOD-T-21` Crear la copia de comidas entre días.
+- [x] `FOOD-T-21` Crear la copia de comidas entre días.
+  - Hecha: 2027-01-01
   - Cumple: AC-17.1; plan §6
   - Resultado: `domain/diary`, `app/diary`
   - Comprobación: Integración; cuenta los toques
   - Depende de: T-19
-- [ ] `FOOD-T-22` Crear las pantallas de alimentos propios y de precio.
+- [x] `FOOD-T-22` Crear las pantallas de alimentos propios y de precio.
+  - Hecha: 2027-01-01
   - Cumple: AC-15.3, AC-28.1, AC-28.2, AC-28.3, AC-29.1; plan §6
   - Resultado: `presentation/profile`, `app/profile`
   - Comprobación: Integración e interfaz

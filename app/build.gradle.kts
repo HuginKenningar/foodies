@@ -14,12 +14,14 @@ android {
 }
 
 dependencies {
+    implementation(project(":domain"))
     implementation(project(":presentation"))
     implementation(project(":data"))
     implementation(project(":designsystem"))
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.lifecycle.viewmodel.navigation3)
     implementation(libs.navigation3.runtime)
     implementation(libs.navigation3.ui)
 }

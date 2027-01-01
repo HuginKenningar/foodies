@@ -6,12 +6,10 @@ enum class FieldError { REQUIRED, INVALID, MACROS_OVER_100 }
 
 private val kcalRange = 0L..1_000_000L
 private val macroRange = 0L..100_000L
-private val priceRange = 1L..10_000_000L
 private val pieceRange = 1L..10_000_000L
 private val fullMass = Mass.ofGrams(100.0)
 private val macroFields = setOf(FoodField.PROTEIN, FoodField.CARBS, FoodField.FAT, FoodField.FIBER)
 private val optionalFields = setOf(FoodField.FIBER, FoodField.PRICE, FoodField.PIECE)
-private const val THOUSANDTHS_PER_CENT = 10L
 
 data class FoodDraft(
     val values: Map<FoodField, String> = emptyMap(),
@@ -42,7 +40,7 @@ data class FoodDraft(
             place = place,
             origin = origin,
             nutrition = nutrition(),
-            price = number(FoodField.PRICE)?.let { Price(divideRounded(it, THOUSANDTHS_PER_CENT).toInt()) },
+            price = parsePrice(text(FoodField.PRICE)),
             piece = number(FoodField.PIECE)?.let { Piece(Amount(it)) },
             source = null,
         )
@@ -50,15 +48,20 @@ data class FoodDraft(
 
     private fun errorOf(field: FoodField): FieldError? = when {
         text(field).isEmpty() -> FieldError.REQUIRED.takeIf { field !in optionalFields }
-        field == FoodField.NAME || number(field) != null -> null
+        isValid(field) -> null
         else -> FieldError.INVALID
+    }
+
+    private fun isValid(field: FoodField) = when (field) {
+        FoodField.NAME -> true
+        FoodField.PRICE -> parsePrice(text(field)) != null
+        else -> number(field) != null
     }
 
     private fun number(field: FoodField): Long? = parseThousandths(text(field), rangeOf(field))
 
     private fun rangeOf(field: FoodField) = when (field) {
         FoodField.KCAL -> kcalRange
-        FoodField.PRICE -> priceRange
         FoodField.PIECE -> pieceRange
         else -> macroRange
     }
@@ -74,3 +77,20 @@ data class FoodDraft(
         )
     }
 }
+
+fun Food.toDraft() = FoodDraft(
+    values = mapOf(
+        FoodField.NAME to name,
+        FoodField.KCAL to decimalText(nutrition.milliKcal, decimals = 3),
+        FoodField.PROTEIN to nutrition.protein.toText(),
+        FoodField.CARBS to nutrition.carbs.toText(),
+        FoodField.FAT to nutrition.fat.toText(),
+        FoodField.FIBER to nutrition.fiber.toText(),
+        FoodField.PRICE to price?.toText().orEmpty(),
+        FoodField.PIECE to piece?.weight?.toText().orEmpty(),
+    ),
+    category = category,
+    unit = unit,
+    place = place,
+    origin = origin,
+)

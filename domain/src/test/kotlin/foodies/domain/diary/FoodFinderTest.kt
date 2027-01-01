@@ -30,6 +30,12 @@ class FoodFinderTest {
     }
 
     @Test
+    fun `gives the nutrition of the last amount or of 100 g`() {
+        assertEquals(apple.nutrition, FoodMatch(apple, null).nutrition)
+        assertEquals(apple.nutrition.forAmount(Amount.ofGrams(50.0)), FoodMatch(apple, Amount.ofGrams(50.0)).nutrition)
+    }
+
+    @Test
     fun `AC-50-3 finds among 2000 foods in less than 100 ms`() {
         val many = FoodFinder(List(2_000) { sampleFood("$it", "Alimento número $it") }, emptyList())
         many.find("numero")

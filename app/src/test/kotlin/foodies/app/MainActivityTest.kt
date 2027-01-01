@@ -3,9 +3,9 @@ package foodies.app
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
 import kotlin.test.Test
@@ -18,7 +18,7 @@ class MainActivityTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
 
-    private fun tab(name: String) = compose.onNode(hasText(name) and hasClickAction())
+    private fun tab(name: String) = compose.onNode(hasText(name) and isSelectable())
 
     private fun title(name: String) = compose.onNode(hasText(name) and isHeading())
 

@@ -2,11 +2,15 @@ package foodies.domain.diary
 
 import foodies.domain.food.Amount
 import foodies.domain.food.Food
+import foodies.domain.food.Nutrition
 import foodies.domain.food.SearchIndex
 
 const val RECENT_LIMIT = 20
 
-data class FoodMatch(val food: Food, val lastAmount: Amount?)
+data class FoodMatch(val food: Food, val lastAmount: Amount?) {
+    val nutrition: Nutrition
+        get() = if (lastAmount == null) food.nutrition else food.nutrition.forAmount(lastAmount)
+}
 
 class FoodFinder(foods: List<Food>, recent: List<RecentFood>) {
     private val index = SearchIndex(foods) { it.name }

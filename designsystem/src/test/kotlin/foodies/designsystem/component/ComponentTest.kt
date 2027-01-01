@@ -14,6 +14,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTouchHeightIsEqualTo
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -24,6 +25,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import foodies.designsystem.icon.FoodiesIcon
 import foodies.designsystem.theme.FoodiesTheme
+import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import org.junit.Rule
@@ -115,5 +117,26 @@ class ComponentTest {
         compose.onNodeWithText("content").assertIsDisplayed()
         compose.onNodeWithContentDescription("Close").performClick()
         assertEquals(listOf("closed"), events)
+    }
+
+    @Test
+    fun `header names the screen and goes back`() {
+        show { ScreenHeader("Title", "Back", { events += "back" }) }
+        compose.onNodeWithText("Title").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Back").performClick()
+        assertEquals(listOf("back"), events)
+    }
+
+    @Test
+    fun `AC-13-2 date picker does not offer future days`() {
+        val latest = LocalDate.of(2026, 3, 10)
+        show {
+            FoodiesDatePicker(latest, latest, "OK", "Cancel", { events += it.toString() }, { events += "cancelled" })
+        }
+        compose.onNode(hasText("March 11", substring = true)).assertIsNotEnabled()
+        compose.onNode(hasText("March 9", substring = true)).performClick()
+        compose.onNodeWithText("OK").performClick()
+        compose.onNodeWithText("Cancel").performClick()
+        assertEquals(listOf("2026-03-09", "cancelled"), events)
     }
 }
