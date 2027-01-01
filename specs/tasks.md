@@ -29,7 +29,8 @@
 
 Un proyecto que compila, con sus reglas automáticas y el aspecto de la aplicación.
 
-- [ ] `FOOD-T-01` Crear el proyecto Gradle con los cinco módulos, las versiones fijadas y una prueba mínima en cada uno.
+- [x] `FOOD-T-01` Crear el proyecto Gradle con los cinco módulos, las versiones fijadas y una prueba mínima en cada uno.
+  - Hecha: 2027-01-01
   - Cumple: plan §2, §3
   - Resultado: `settings.gradle.kts`, `gradle/libs.versions.toml`, módulos vacíos
   - Comprobación: `./gradlew build` en verde; las versiones del plan funcionan juntas
@@ -40,17 +41,21 @@ Un proyecto que compila, con sus reglas automáticas y el aspecto de la aplicaci
   - Comprobación: Cada skill se ha leído; no queda ninguna sin licencia anotada
   - Hecha: 2027-01-01
   - Depende de: —
-- [ ] `FOOD-T-03` Crear la comprobación de reglas: comentarios, 200 líneas, textos en español fuera de recursos y dependencias entre módulos.
+- [x] `FOOD-T-03` Crear la comprobación de reglas: comentarios, 200 líneas, textos en español fuera de recursos y dependencias entre módulos.
+  - Hecha: 2027-01-01
   - Cumple: plan §10
   - Resultado: `build-logic/`
   - Comprobación: Un ejemplo que incumple cada regla la hace fallar
   - Depende de: T-01
-- [ ] `FOOD-T-04` Configurar cobertura y mutación, y probar Pitest con una función de Kotlin.
+- [x] `FOOD-T-04` Configurar cobertura y mutación, y probar Pitest con una función de Kotlin.
+  - Hecha: 2027-01-01
   - Cumple: plan §9, §12
   - Resultado: Tareas `coverageCheck` y `pitest`
   - Comprobación: Falla si se borra una prueba; se anota si el 90 % es viable con Kotlin 2.5
+  - Resultado de la prueba: es viable. Los mutantes que quedan vivos son accesos internos que genera Kotlin para los tipos envoltorio
   - Depende de: T-01
-- [ ] `FOOD-T-05` Crear el control que compara los criterios de la spec con los nombres de las pruebas.
+- [x] `FOOD-T-05` Crear el control que compara los criterios de la spec con los nombres de las pruebas.
+  - Hecha: 2027-01-01
   - Cumple: plan §9
   - Resultado: `build-logic/`
   - Comprobación: Avisa de un criterio sin prueba y de una prueba con un ID inexistente; exige la lista completa desde la entrega 7
@@ -60,17 +65,20 @@ Un proyecto que compila, con sus reglas automáticas y el aspecto de la aplicaci
   - Resultado: `.github/workflows/`
   - Comprobación: Una pull request con una prueba rota queda en rojo
   - Depende de: T-03, T-04, T-05
-- [ ] `FOOD-T-07` Crear el tema: colores claro y oscuro, letra, esquinas e iconos.
+- [x] `FOOD-T-07` Crear el tema: colores claro y oscuro, letra, esquinas e iconos.
+  - Hecha: 2027-01-01
   - Cumple: AC-48.1, AC-49.1; plan §7
   - Resultado: `designsystem/theme`, `designsystem/icon`
   - Comprobación: Prueba de contraste de todas las parejas de color
   - Depende de: T-01
-- [ ] `FOOD-T-08` Crear los componentes básicos: tarjeta, botón, campo, chip, lista, barra de progreso, anillo y panel inferior.
+- [x] `FOOD-T-08` Crear los componentes básicos: tarjeta, botón, campo, chip, lista, barra de progreso, anillo y panel inferior.
+  - Hecha: 2027-01-01
   - Cumple: AC-49.1, AC-49.2, AC-49.3; plan §7
   - Resultado: `designsystem/component`
   - Comprobación: Pruebas de interfaz con letra al 200 % y etiquetas; capturas para Hugin
   - Depende de: T-07
-- [ ] `FOOD-T-09` Crear el arranque, `AppContainer`, la navegación y las cinco pestañas vacías.
+- [x] `FOOD-T-09` Crear el arranque, `AppContainer`, la navegación y las cinco pestañas vacías.
+  - Hecha: 2027-01-01
   - Cumple: AC-48.2; plan §3, §6
   - Resultado: `app/navigation`
   - Comprobación: Prueba de navegación y vuelta atrás; capturas para Hugin
@@ -80,7 +88,8 @@ Un proyecto que compila, con sus reglas automáticas y el aspecto de la aplicaci
 
 Se puede apuntar lo que se come y ver el total del día.
 
-- [ ] `FOOD-T-10` Crear cantidades, nutrición y su suma, con enteros y redondeo solo al mostrar.
+- [x] `FOOD-T-10` Crear cantidades, nutrición y su suma, con enteros y redondeo solo al mostrar.
+  - Hecha: 2027-01-01
   - Cumple: AC-14.1, AC-14.3, AC-14.4; plan §4
   - Resultado: `domain/food`
   - Comprobación: Unitarias y mutación
