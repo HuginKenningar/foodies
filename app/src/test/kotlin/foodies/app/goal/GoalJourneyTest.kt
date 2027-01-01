@@ -29,8 +29,9 @@ class GoalJourneyTest {
     private fun goal(choice: GoalChoice) = Goal(today.minusDays(1), choice, 1_987, Macros(100, 200, 50))
 
     @Test
-    fun `FOOD-S-01 AC-01-1 starts a diet from scratch`() {
+    fun `FOOD-S-01 AC-01-1 AC-02-3 starts a diet from scratch`() {
         app.tap("Dieta y comidas")
+        app.sees("El ejercicio no se incluye aquí", substring = true)
         app.tap("Guardar")
         app.sees("Elige una opción.")
         app.sees("Escribe una altura entre 100 y 230 cm.")

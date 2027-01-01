@@ -11,10 +11,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun TabTitle(tab: Tab) {
+fun TabTitle(tab: Tab, modifier: Modifier = Modifier.padding(horizontal = 16.dp)) {
     Text(
         text = stringResource(tab.title),
         style = MaterialTheme.typography.headlineMedium,
-        modifier = Modifier.padding(16.dp).semantics { heading() },
+        modifier = modifier.padding(vertical = 16.dp).semantics { heading() },
     )
 }

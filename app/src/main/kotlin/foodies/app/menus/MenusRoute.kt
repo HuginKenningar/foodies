@@ -75,7 +75,7 @@ fun MenusRoute(container: DataContainer, navigator: Navigator) {
 @Composable
 private fun MenusHeader(onCreate: () -> Unit) {
     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-        TabTitle(Tab.MENUS)
+        TabTitle(Tab.MENUS, Modifier)
         FoodiesButton(stringResource(R.string.create_menu), onCreate)
     }
 }

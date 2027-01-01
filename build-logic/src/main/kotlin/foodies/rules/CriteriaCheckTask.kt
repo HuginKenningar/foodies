@@ -18,6 +18,10 @@ abstract class CriteriaCheckTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val spec: RegularFileProperty
 
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val manual: RegularFileProperty
+
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val tests: ConfigurableFileCollection
@@ -30,7 +34,8 @@ abstract class CriteriaCheckTask : DefaultTask() {
 
     @TaskAction
     fun check() {
-        val result = compareCriteria(spec.get().asFile.readText(), tests.files.map { it.readText() })
+        val sources = tests.files.map { it.readText() }
+        val result = compareCriteria(spec.get().asFile.readText(), sources, manual.get().asFile.readText())
         val missing = "Criteria without a test (${result.missing.size}): ${result.missing.joinToString()}"
         report.get().asFile.writeText(missing)
         if (result.unknown.isNotEmpty()) throw GradleException("Unknown criteria in tests: ${result.unknown}")

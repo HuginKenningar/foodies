@@ -14,6 +14,7 @@ tasks.register<RulesCheckTask>("rulesCheck") {
 tasks.register<CriteriaCheckTask>("criteriaCheck") {
     group = "verification"
     spec = layout.projectDirectory.file("specs/spec.md")
+    manual = layout.projectDirectory.file("specs/manual-test.md")
     tests.from(
         fileTree(layout.projectDirectory) {
             include("*/src/test/**/*.kt", "*/src/androidTest/**/*.kt").exclude("build-logic/**")

@@ -17,7 +17,7 @@ fun ProgressRoute(container: DataContainer) {
     }
     val state by viewModel.state.collectAsStateWithLifecycle()
     ScreenColumn {
-        TabTitle(Tab.PROGRESS)
+        TabTitle(Tab.PROGRESS, Modifier)
         WeightChartCard(state, viewModel::choosePeriod)
         AveragesCard(state)
         if (state.hasGoal) AdjustmentCard(state, viewModel::acceptAdjustment)

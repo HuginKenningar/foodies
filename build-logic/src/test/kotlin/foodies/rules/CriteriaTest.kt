@@ -19,6 +19,12 @@ class CriteriaTest {
     }
 
     @Test
+    fun `accepts criteria of the manual test`() {
+        val report = compareCriteria(spec, emptyList(), "| `AC-01.2` | AC-01.1 |")
+        assertEquals(listOf("AC-01.1"), report.missing)
+    }
+
+    @Test
     fun `ignores criteria outside test names`() {
         val report = compareCriteria("- **AC-01.1** x", listOf("val a = \"AC-01-1\""))
         assertEquals(listOf("AC-01.1"), report.missing)

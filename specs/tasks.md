@@ -429,22 +429,22 @@ Semana, familia, sincronización por wifi y despensa.
 
 Primera versión instalable desde el repositorio.
 
-- [ ] `FOOD-T-64` Crear la exportación y la restauración.
+- [x] `FOOD-T-64` Crear la exportación y la restauración.
   - Cumple: AC-44.1, AC-44.2, AC-44.3, AC-44.4, AC-44.5; plan §4, §10
   - Resultado: `domain/backup`, `data/backup`, `app/profile`
   - Comprobación: Integración: exportar y restaurar sin diferencias; archivos dañados
   - Depende de: T-51, T-63
-- [ ] `FOOD-T-65` Crear el borrado de todos los datos.
+- [x] `FOOD-T-65` Crear el borrado de todos los datos.
   - Cumple: AC-45.1; plan §6
   - Resultado: `domain/backup`, `app/profile`
   - Comprobación: Integración
   - Depende de: T-64
-- [ ] `FOOD-T-66` Probar migraciones y S-10.
+- [x] `FOOD-T-66` Probar migraciones y S-10.
   - Cumple: AC-46.1, AC-44.1, AC-45.1; plan §4, §9
   - Resultado: `data/src/test`, `app/src/androidTest`
   - Comprobación: Migración desde cada esquema guardado y recorrido S-10
   - Depende de: T-65
-- [ ] `FOOD-T-67` Comprobar permisos, red y ausencia de rastreo en el paquete final.
+- [x] `FOOD-T-67` Comprobar permisos, red y ausencia de rastreo en el paquete final.
   - Cumple: AC-43.1, AC-43.2; plan §10
   - Resultado: `build-logic/`
   - Comprobación: La comprobación falla con un permiso o una dependencia no previstos
@@ -459,7 +459,7 @@ Primera versión instalable desde el repositorio.
   - Resultado: Correcciones e informe
   - Comprobación: Pasada con TalkBack y letra al 200 %
   - Depende de: T-63
-- [ ] `FOOD-T-70` Escribir el README, la licencia y los avisos de terceros.
+- [x] `FOOD-T-70` Escribir el README, la licencia y los avisos de terceros.
   - Cumple: AC-51.2; plan §10
   - Resultado: `README.md`, `LICENSE`, `NOTICE.md`
   - Comprobación: Una persona ajena puede instalarla siguiendo el texto

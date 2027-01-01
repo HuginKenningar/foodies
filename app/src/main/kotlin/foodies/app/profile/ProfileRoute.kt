@@ -38,7 +38,7 @@ fun ProfileRoute(container: DataContainer, navigator: Navigator) {
     val viewModel = viewModel { ProfileViewModel(container.profile, container.weights, container.goals) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     ScreenColumn {
-        TabTitle(Tab.PROFILE)
+        TabTitle(Tab.PROFILE, Modifier)
         if (state.isDiet) GoalCard(state, navigator)
         CatalogCard(state.isDiet, navigator)
         SettingsCard(state, viewModel)
