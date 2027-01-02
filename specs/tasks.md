@@ -2,7 +2,7 @@
 
 - **Estado:** PREPARADA
 - **Fecha:** 2027-01-01
-- **Cumple:** `spec.md` v0.7 y `plan.md` v0.7
+- **Cumple:** `spec.md` v0.8 y `plan.md` v0.8
 
 ## 1. Reglas
 
@@ -486,6 +486,12 @@ Semana, familia, sincronización por wifi y despensa.
   - Resultado: `domain/household`, `data/database`, `presentation/home`, `app/home`
   - Comprobación: Unitarias, mutación, migración y S-12
   - Depende de: T-80
+- [x] `FOOD-B-04` El escáner no lee los códigos de barras con el móvil en vertical.
+  - Hecha: 2027-01-02
+  - Cumple: AC-53.11; plan §8 bis
+  - Resultado: `app/scan`
+  - Comprobación: Unitaria con un código en las cuatro posiciones; falta confirmarlo en un móvil real
+  - Depende de: B-02
 - [x] `FOOD-B-03` La cobertura de `FamilyCode` dependía de un código al azar y fallaba en GitHub a veces.
   - Hecha: 2027-01-02
   - Cumple: AC-52.6; plan §9
@@ -607,3 +613,4 @@ Primera versión instalable desde el repositorio.
 | v0.4 | 2027-01-02 | Productos de casa y lista de la compra (spec v0.5): T-78 y T-79. Semana de lunes a domingo (T-80) y margen bajo las pestañas (B-01) |
 | v0.5 | 2027-01-02 | Menús para superávit (T-81 y T-82), varios platos en la misma comida (T-83) y proteína en polvo (T-84), de la spec v0.6 |
 | v0.6 | 2027-01-02 | Lo visto en la prueba con dos móviles (spec v0.7): B-02, B-03 y T-85 a T-88 |
+| v0.7 | 2027-01-02 | El escáner no lee en vertical (spec v0.8): B-04 |

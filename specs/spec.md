@@ -1,7 +1,7 @@
 # Foodies: especificación
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.7
+- **Versión:** v0.8
 - **Fecha:** 2027-01-02
 - **Prefijo:** `FOOD`
 
@@ -271,6 +271,7 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 - **AC-53.7** SI el número leído o escrito no es un código válido, ENTONCES el sistema NO DEBERÁ buscarlo.
 - **AC-53.9** CUANDO la etiqueta del producto leído tenga calorías y macros, el sistema DEBERÁ guardarlas con él en la despensa y mostrarlas en lugar de las del alimento genérico, diciendo de dónde salen. El producto sigue contando como ese alimento en los menús y en la compra.
 - **AC-53.10** El sistema DEBERÁ enfocar el código de forma continua, ampliar la imagen para leerlo desde una distancia que la cámara pueda enfocar, y explicar cómo colocarlo.
+- **AC-53.11** El sistema DEBERÁ leer el código con el móvil en vertical o en horizontal, y con el producto derecho, tumbado o del revés.
 - **AC-53.8** El sistema DEBERÁ citar Open Food Facts, con enlace y licencia, junto a sus datos.
 
 **FOOD-R-36.** El sistema DEBERÁ mostrar qué menús se pueden cocinar con lo que hay y cuáles casi, con lo que les falta.
@@ -467,3 +468,4 @@ Cada recorrido tendrá al menos una prueba de integración de principio a fin.
 | v0.5 | 2027-01-02 | Lista de la compra y productos de droguería y perfumería, pedidos por Hugin: se añaden R-56, R-57 y S-11, y cambia el alcance. Tras su primera prueba en un móvil, AC-40.4 (semanas de lunes a domingo) y AC-49.4 (margen bajo las pestañas) |
 | v0.6 | 2027-01-02 | Menús para superávit y varios platos en la misma comida, pedidos por Hugin: se añaden R-58, R-59 y S-12, y cambian R-30 y R-33. Proteína en polvo en el catálogo: AC-27.3 |
 | v0.7 | 2027-01-02 | Tras la prueba de Hugin con dos móviles: nombre obligatorio al unirse (R-52), despensa, compra y platos compartidos (R-60, cambia AC-41.5), tamaño de ración (R-61), calorías en la despensa (AC-35.2, AC-53.9) y enfoque del escáner (AC-53.10) |
+| v0.8 | 2027-01-02 | El escáner lee el código en cualquier posición (AC-53.11), tras la prueba en un móvil real |

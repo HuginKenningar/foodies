@@ -16,7 +16,11 @@ class CodeAnalyzer(formats: List<BarcodeFormat>, private val onCode: (String) ->
         setHints(mapOf(DecodeHintType.POSSIBLE_FORMATS to formats, DecodeHintType.TRY_HARDER to true))
     }
 
-    override fun analyze(image: ImageProxy) = image.use { read(it.toLuminance())?.let(onCode) ?: Unit }
+    override fun analyze(image: ImageProxy) = image.use {
+        val frame = Frame(it)
+        val code = read(frame.toLuminance()) ?: read(frame.turned().toLuminance())
+        if (code != null) onCode(code)
+    }
 
     private fun read(source: LuminanceSource): String? = try {
         reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text
@@ -25,8 +29,18 @@ class CodeAnalyzer(formats: List<BarcodeFormat>, private val onCode: (String) ->
     }
 }
 
-private fun ImageProxy.toLuminance(): LuminanceSource {
-    val plane = planes.first()
-    val bytes = ByteArray(plane.buffer.remaining()).also(plane.buffer::get)
-    return PlanarYUVLuminanceSource(bytes, plane.rowStride, height, 0, 0, width, height, false)
+private class Frame(private val bytes: ByteArray, private val stride: Int, private val width: Int, private val height: Int) {
+    constructor(image: ImageProxy) : this(image.planes.first().toBytes(), image.planes.first().rowStride, image.width, image.height)
+
+    fun turned(): Frame {
+        val turned = ByteArray(width * height)
+        for (y in 0 until height) {
+            for (x in 0 until width) turned[x * height + height - 1 - y] = bytes[y * stride + x]
+        }
+        return Frame(turned, stride = height, width = height, height = width)
+    }
+
+    fun toLuminance(): LuminanceSource = PlanarYUVLuminanceSource(bytes, stride, height, 0, 0, width, height, false)
 }
+
+private fun ImageProxy.PlaneProxy.toBytes() = ByteArray(buffer.remaining()).also(buffer::get)

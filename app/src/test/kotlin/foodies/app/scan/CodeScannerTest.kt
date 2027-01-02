@@ -12,6 +12,7 @@ import com.google.zxing.MultiFormatReader
 import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.common.BitMatrix
 import com.google.zxing.common.HybridBinarizer
+import com.google.zxing.oned.EAN13Writer
 import java.lang.reflect.Proxy
 import java.nio.ByteBuffer
 import kotlin.test.Test
@@ -51,6 +52,17 @@ class CodeScannerTest {
         analyzer.analyze(imageOf(BitMatrix(100, 100)))
         assertEquals(listOf("ABCD-1234"), codes)
         assertEquals(2, closed)
+    }
+
+    @Test
+    fun `AC-53-11 reads a barcode in any position of the phone`() {
+        val analyzer = CodeAnalyzer(listOf(BarcodeFormat.EAN_13), codes::add)
+        val barcode = EAN13Writer().encode("8480000180025", BarcodeFormat.EAN_13, 400, 200)
+        repeat(4) {
+            analyzer.analyze(imageOf(barcode))
+            barcode.rotate90()
+        }
+        assertEquals(List(4) { "8480000180025" }, codes)
     }
 
     @Test

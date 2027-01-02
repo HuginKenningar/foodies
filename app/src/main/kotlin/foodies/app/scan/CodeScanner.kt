@@ -31,7 +31,7 @@ private val refocusEvery = 2.seconds
 private val centre = FocusMeteringAction.Builder(SurfaceOrientedMeteringPointFactory(1f, 1f).createPoint(0.5f, 0.5f)).build()
 private val sharpFrames = ResolutionSelector.Builder()
     .setResolutionStrategy(
-        ResolutionStrategy(Size(1280, 720), ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER),
+        ResolutionStrategy(Size(1920, 1080), ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER),
     )
     .build()
 

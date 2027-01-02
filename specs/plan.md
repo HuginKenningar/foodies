@@ -1,9 +1,9 @@
 # Foodies: plan técnico
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.7
+- **Versión:** v0.8
 - **Fecha:** 2027-01-02
-- **Cumple:** `spec.md` v0.7
+- **Cumple:** `spec.md` v0.8
 
 Este documento dice **cómo** se cumple la spec. No añade requisitos: si al construir aparece una necesidad nueva, primero se cambia la spec. La lista de tareas se escribe después de aprobar los dos documentos.
 
@@ -187,7 +187,7 @@ La mezcla de cambios y el formato de los mensajes viven en `domain/household`, c
 
 ## 8 bis. Códigos de barras
 
-La cámara lee el código en el propio móvil con CameraX y ZXing, sin guardar ni enviar imágenes. Se amplía al doble, porque muchas cámaras no enfocan a menos de 10 cm, se analiza a 1280 × 720 y se vuelve a enfocar el centro cada dos segundos. Se comprueba el dígito de control antes de buscar.
+La cámara lee el código en el propio móvil con CameraX y ZXing, sin guardar ni enviar imágenes. Se amplía al doble, porque muchas cámaras no enfocan a menos de 10 cm, se analiza a 1920 × 1080, tal como llega y girada 90°, porque con el móvil en vertical las barras llegan tumbadas, y se vuelve a enfocar el centro cada dos segundos. Se comprueba el dígito de control antes de buscar.
 
 1. Si el código ya está en `scanned_product`, se propone el alimento y la cantidad guardados, sin red.
 2. Si no, `data/products` pide el producto a la API pública de Open Food Facts por HTTPS. Solo viajan el código y el nombre de la aplicación. La dirección IP la ve el servidor, como en cualquier conexión.
@@ -293,3 +293,4 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | v0.5 | 2027-01-02 | Lista de la compra y productos de casa |
 | v0.6 | 2027-01-02 | Menús para superávit, reparto entre varios platos y proteína en polvo |
 | v0.7 | 2027-01-02 | Despensa, compra y platos compartidos, tamaño de ración, datos de la etiqueta y enfoque |
+| v0.8 | 2027-01-02 | El escáner prueba la imagen girada y con más resolución |

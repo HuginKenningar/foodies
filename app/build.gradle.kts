@@ -8,7 +8,7 @@ android {
     namespace = "foodies.app"
     defaultConfig {
         applicationId = "io.github.huginkenningar.foodies"
-        versionCode = 4
+        versionCode = 5
         versionName = "0.1.0"
     }
     sourceSets.getByName("test").kotlin.directories.add(rootDir.resolve("data/src/sharedTest/kotlin").path)
