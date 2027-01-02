@@ -1,0 +1,6 @@
+[
+  {"id": "aceite", "name": "Aceite de oliva", "category": "fat", "unit": "ml", "place": "pantry", "origin": "plant", "kcal": 808.86, "protein": 0.0, "carbs": 0.0, "fat": 91.5, "fiber": 0.0, "priceCents": 350, "source": "USDA FDC 171413", "fodmapLimits": {}},
+  {"id": "aceite-girasol", "name": "Aceite de girasol", "category": "fat", "unit": "ml", "place": "pantry", "origin": "plant", "kcal": 813.28, "protein": 0.0, "carbs": 0.0, "fat": 92.0, "fiber": 0.0, "priceCents": 172, "source": "USDA FDC 171025", "fodmapLimits": {}},
+  {"id": "aceite-coco", "name": "Aceite de coco", "category": "fat", "unit": "g", "place": "pantry", "origin": "plant", "kcal": 892.0, "protein": 0.0, "carbs": 0.0, "fat": 99.06, "fiber": 0.0, "priceCents": 1133, "source": "USDA FDC 171412"},
+  {"id": "margarina", "name": "Margarina", "category": "fat", "unit": "g", "place": "fridge", "origin": "plant", "kcal": 713.0, "protein": 0.22, "carbs": 0.75, "fat": 80.17, "fiber": 0.0, "priceCents": 300, "source": "USDA FDC 172347", "fodmapLimits": {}}
+]

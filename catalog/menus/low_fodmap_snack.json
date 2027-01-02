@@ -1,0 +1,40 @@
+[
+  {"id": "yogur-sin-lactosa-frambuesas", "name": "Yogur sin lactosa con frambuesas", "slots": ["snack"], "minutes": 3,
+   "ingredients": {"yogur-sin-lactosa": 150, "frambuesas": 60},
+   "steps": [
+     "Sirve el yogur en un cuenco.",
+     "Añade las frambuesas."]},
+  {"id": "bastones-zanahoria-queso-fresco", "name": "Bastones de zanahoria y pepino con crema de queso fresco", "slots": ["snack"], "minutes": 8,
+   "ingredients": {"zanahoria": 120, "pepino": 80, "queso-fresco-sin-lactosa": 25, "yogur-sin-lactosa": 60, "menta": 1, "sal": 0.5},
+   "steps": [
+     "Machaca el queso con el yogur, la menta y la sal.",
+     "Corta la zanahoria y el pepino en bastones y mójalos en la crema."]},
+  {"id": "pudin-chia-sin-lactosa", "name": "Pudin de chía sin lactosa con fresas", "slots": ["snack"], "minutes": 10,
+   "ingredients": {"chia": 12, "leche-sin-lactosa": 150, "fresas": 65, "canela": 0.3, "huevo-clara": 30},
+   "steps": [
+     "Calienta la leche con la canela y bate en ella la clara a fuego suave, hasta que espese.",
+     "Añade la chía, remueve y deja que se enfríe 2 horas en la nevera.",
+     "Sirve con las fresas."]},
+  {"id": "huevo-duro-zanahoria", "name": "Huevo duro con bastones de zanahoria", "slots": ["snack"], "minutes": 12,
+   "ingredients": {"huevo": 60, "zanahoria": 150, "comino": 0.3, "sal": 0.5},
+   "steps": [
+     "Cuece el huevo 10 minutos y pélalo.",
+     "Pártelo y aliña con el comino y la sal.",
+     "Acompaña con la zanahoria en bastones."]},
+  {"id": "tortitas-arroz-crema-cacahuete", "name": "Tortitas de arroz con crema de cacahuete", "slots": ["snack"], "minutes": 3,
+   "ingredients": {"tortitas-arroz": 18, "crema-cacahuete": 20, "fresas": 60},
+   "steps": [
+     "Unta las tortitas con la crema de cacahuete.",
+     "Cubre con las fresas en láminas."]},
+  {"id": "naranja-canela-almendras", "name": "Naranja con canela y almendras", "slots": ["snack"], "minutes": 5,
+   "ingredients": {"naranja": 130, "almendras": 10, "canela": 0.3},
+   "steps": [
+     "Pela la naranja y córtala en rodajas.",
+     "Añade la canela y las almendras picadas."]},
+  {"id": "patatas-horno-pimenton", "name": "Patatas al horno con pimentón y mayonesa", "slots": ["snack"], "minutes": 35,
+   "ingredients": {"patata": 200, "aceite": 6, "mayonesa": 12, "pimenton": 0.5, "sal": 0.5},
+   "steps": [
+     "Corta la patata en gajos y mézclala con el aceite, el pimentón y la sal.",
+     "Hornea a 200 °C durante 30 minutos.",
+     "Sirve con la mayonesa."]}
+]

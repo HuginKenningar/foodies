@@ -1,0 +1,46 @@
+[
+  {"id": "yogur-griego-granola-higos", "name": "Yogur griego con higos secos y almendras", "slots": ["snack"], "minutes": 4,
+   "ingredients": {"yogur-griego": 200, "higos-secos": 30, "almendras": 15},
+   "steps": [
+     "Trocea los higos y las almendras.",
+     "Mézclalos con el yogur."]},
+  {"id": "sandwich-pavo-queso", "name": "Sándwich integral de pavo y queso", "slots": ["snack"], "minutes": 6,
+   "ingredients": {"pan-integral": 80, "pechuga-pavo-fiambre": 50, "queso-lonchas": 25, "tomate": 60},
+   "steps": [
+     "Reparte el pavo, el queso y el tomate en rodajas entre las dos rebanadas.",
+     "Tuesta el sándwich en una sartén sin aceite 2 minutos por cada lado."]},
+  {"id": "tostada-cacahuete-platano-leche", "name": "Tostada integral de cacahuete y plátano con un vaso de leche", "slots": ["snack"], "minutes": 5,
+   "ingredients": {"pan-integral": 50, "crema-cacahuete": 20, "platano": 70, "leche": 200},
+   "steps": [
+     "Tuesta el pan y úntalo con la crema de cacahuete.",
+     "Cubre con el plátano en rodajas y acompaña con la leche."]},
+  {"id": "frutos-secos-queso-fruta", "name": "Queso semicurado con nueces y pera", "slots": ["snack"], "minutes": 4,
+   "ingredients": {"queso-semicurado": 40, "nueces": 20, "pera": 150, "pan-integral": 30},
+   "steps": [
+     "Corta el queso en dados y la pera en gajos.",
+     "Sirve con las nueces y el pan."]},
+  {"id": "garbanzos-crujientes-almendras", "name": "Garbanzos crujientes con almendras y pimentón", "slots": ["snack"], "minutes": 35,
+   "ingredients": {"garbanzos": 150, "almendras": 20, "pipas-calabaza": 10, "aceite": 3, "pimenton": 1, "sal": 0.5},
+   "steps": [
+     "Seca bien los garbanzos cocidos y mézclalos con el aceite, el pimentón y la sal.",
+     "Hornea a 200 °C durante 30 minutos, removiendo a la mitad.",
+     "Añade las almendras y las pipas en los últimos 5 minutos."]},
+  {"id": "tortitas-arroz-atun-mayonesa", "name": "Tortitas de arroz con atún y zanahoria", "slots": ["snack"], "minutes": 6,
+   "ingredients": {"tortitas-arroz": 50, "atun-natural": 60, "mayonesa": 9, "zanahoria": 120},
+   "steps": [
+     "Mezcla el atún escurrido con la mayonesa y la mitad de la zanahoria rallada.",
+     "Reparte la mezcla sobre las tortitas.",
+     "Acompaña con el resto de la zanahoria en bastones."]},
+  {"id": "yogur-sin-lactosa-chia-cacahuete", "name": "Yogur sin lactosa con chía, cacahuetes y frambuesas", "slots": ["snack"], "minutes": 5,
+   "ingredients": {"yogur-sin-lactosa": 250, "chia": 9, "cacahuetes": 14, "frambuesas": 50, "tortitas-arroz": 18},
+   "steps": [
+     "Mezcla el yogur con la chía y deja que repose 5 minutos.",
+     "Añade las frambuesas y los cacahuetes.",
+     "Acompaña con las tortitas de arroz."]},
+  {"id": "tacos-polenta-pollo", "name": "Tacos de polenta con pollo y zanahoria", "slots": ["snack"], "minutes": 25,
+   "ingredients": {"polenta": 50, "pollo-pechuga": 70, "zanahoria": 90, "aceite": 5, "oregano": 0.5, "agua": 200, "sal": 0.5},
+   "steps": [
+     "Cuece la polenta en el agua con la sal 8 minutos y extiéndela en una fuente para que se enfríe.",
+     "Corta la polenta en tacos y dórala con la mitad del aceite.",
+     "Haz el pollo en tiras con el resto del aceite y el orégano, y sirve con la zanahoria en bastones."]}
+]

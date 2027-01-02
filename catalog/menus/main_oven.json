@@ -1,0 +1,9 @@
+[
+  {"id": "pizza-champinones", "name": "Pizza rápida de champiñones", "slots": ["lunch", "dinner"], "minutes": 25,
+   "ingredients": {"masa-pizza": 140, "tomate-frito": 50, "mozzarella": 65, "champinones": 60, "aceitunas-negras": 15, "oregano": 0.5, "aceite": 8},
+   "steps": [
+     "Precalienta el horno a 220 °C.",
+     "Extiende la masa y cúbrela con el tomate frito.",
+     "Reparte los champiñones, la mozzarella bien escurrida y las aceitunas.",
+     "Hornea 12-14 minutos y termina con orégano."]}
+]

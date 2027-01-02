@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup">Copia de seguridad</string>
+    <string name="last_backup">Última copia: %1$s</string>
+    <string name="no_backup">No hay ninguna copia. Si pierdes el móvil, pierdes los datos.</string>
+    <string name="save_backup">Guardar una copia</string>
+    <string name="save_backup_detail">El archivo contiene datos de salud, como tu peso, y no está cifrado. Guárdalo donde solo lo veas tú.</string>
+    <string name="restore_backup">Restaurar una copia</string>
+    <string name="restore_backup_detail">Los datos de la copia sustituyen a todos los que tienes ahora en la aplicación.</string>
+    <string name="choose_file">Elegir archivo</string>
+    <string name="choose_place">Elegir dónde guardarla</string>
+    <string name="delete_all">Borrar todos mis datos</string>
+    <string name="all_your_data">todos tus datos</string>
+    <string name="delete_all_detail">Se borran perfil, diario, pesos, menús propios, despensa, lista de la compra y familia de este móvil. No se puede deshacer si no tienes una copia.</string>
+    <string name="backup_working">Un momento…</string>
+    <string name="backup_saved">Copia guardada.</string>
+    <string name="backup_not_saved">No he podido guardar la copia. Prueba en otro sitio.</string>
+    <string name="backup_restored">Datos restaurados.</string>
+    <string name="backup_damaged">Ese archivo no es una copia válida o está dañado. Tus datos no han cambiado.</string>
+    <string name="backup_newer">Esa copia es de una versión más nueva. Actualiza la aplicación y vuelve a intentarlo. Tus datos no han cambiado.</string>
+</resources>

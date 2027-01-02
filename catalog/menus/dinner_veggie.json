@@ -1,0 +1,55 @@
+[
+  {"id": "verduras-horno-feta", "name": "Verduras al horno con feta y garbanzos", "slots": ["dinner", "lunch"], "minutes": 35,
+   "ingredients": {"calabacin": 120, "pimiento-rojo": 80, "cebolla-roja": 50, "garbanzos": 110, "feta": 45, "aceite": 9, "oregano": 0.5},
+   "steps": [
+     "Corta la verdura en trozos medianos y mézclala con los garbanzos, el aceite y el orégano.",
+     "Hornea a 200 °C 20 minutos.",
+     "Añade la feta y hornea 8 minutos más."]},
+  {"id": "berenjena-miso-arroz", "name": "Berenjena glaseada con arroz y edamame", "slots": ["dinner", "lunch"], "minutes": 30,
+   "ingredients": {"berenjena": 250, "arroz-largo": 55, "edamame": 70, "salsa-soja": 15, "miel": 8, "sesamo": 4, "aceite": 9},
+   "steps": [
+     "Cuece el arroz y el edamame por separado.",
+     "Dora la berenjena en dados con el aceite 12 minutos.",
+     "Añade la soja y la miel, cocina 2 minutos y sirve con el sésamo."]},
+  {"id": "wok-tofu-anacardos", "name": "Salteado de tofu con anacardos", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"tofu": 150, "wok-verduras": 200, "anacardos": 15, "fideos-arroz": 45, "salsa-soja": 15, "jengibre": 4, "aceite": 6},
+   "steps": [
+     "Hidrata los fideos en agua caliente.",
+     "Dora el tofu en dados con el aceite 7 minutos y resérvalo.",
+     "Saltea la verdura y el jengibre 6 minutos.",
+     "Añade los fideos, el tofu, la soja y los anacardos, y mezcla."]},
+  {"id": "hamburguesa-vegetal", "name": "Hamburguesa vegetal con boniato", "slots": ["dinner", "lunch"], "minutes": 30,
+   "ingredients": {"burger-vegetal": 80, "pan-burger": 75, "tomate": 50, "lechuga": 20, "batata": 130, "aceite": 7, "mostaza": 5, "sal": 0.5},
+   "steps": [
+     "Corta el boniato en bastones, mézclalo con casi todo el aceite y la sal, y hornéalo a 210 °C 25 minutos.",
+     "Haz la hamburguesa a la plancha con el resto del aceite.",
+     "Monta el pan con la mostaza, la lechuga, el tomate y la hamburguesa."]},
+  {"id": "calabaza-rellena-quinoa", "name": "Calabaza asada con quinoa y queso", "slots": ["dinner", "lunch"], "minutes": 40,
+   "ingredients": {"calabaza": 300, "quinoa": 45, "queso-cabra": 40, "espinacas": 50, "nueces": 10, "aceite": 7, "sal": 0.8},
+   "steps": [
+     "Asa la calabaza en gajos con la mitad del aceite y la sal a 200 °C 30 minutos.",
+     "Cuece la quinoa 15 minutos.",
+     "Saltea las espinacas con el resto del aceite y mézclalas con la quinoa.",
+     "Sirve sobre la calabaza con el queso y las nueces."]},
+  {"id": "falafel-horno", "name": "Falafel al horno con ensalada", "slots": ["dinner", "lunch"], "minutes": 35,
+   "ingredients": {"garbanzos": 170, "cebolla": 30, "perejil": 8, "comino": 1, "harina": 12, "pan-pita": 45, "tomate": 80, "pepino": 60, "yogur": 50, "aceite": 9, "sal": 0.8},
+   "steps": [
+     "Tritura los garbanzos con la cebolla, el perejil, el comino, la harina y la sal, sin que quede fino.",
+     "Forma bolas aplastadas y píntalas con el aceite.",
+     "Hornea a 200 °C 25 minutos, dándoles la vuelta a la mitad.",
+     "Sirve con el pan, la ensalada y el yogur."]},
+  {"id": "gnocchi-tomate-mozzarella", "name": "Gnocchi al horno con tomate y mozzarella", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"gnocchi": 180, "tomate-triturado": 150, "mozzarella": 60, "albahaca": 3, "ajo": 3, "aceite": 6, "sal": 0.5},
+   "steps": [
+     "Sofríe el ajo con el aceite, añade el tomate y cuece 8 minutos.",
+     "Cuece los gnocchi hasta que floten y mézclalos con la salsa.",
+     "Cubre con la mozzarella y gratina 6 minutos.",
+     "Sirve con la albahaca."]},
+  {"id": "alcachofas-patata-huevo", "name": "Alcachofas salteadas con patata y huevo", "slots": ["dinner"], "minutes": 25,
+   "ingredients": {"alcachofas": 180, "patata": 150, "huevo": 55, "ajo": 4, "taquitos-jamon": 20, "aceite": 8, "sal": 0.5},
+   "steps": [
+     "Cuece la patata en dados 10 minutos.",
+     "Saltea las alcachofas en gajos con el ajo, el jamón y casi todo el aceite 10 minutos.",
+     "Añade la patata y dórala.",
+     "Sirve con el huevo a la plancha."]}
+]

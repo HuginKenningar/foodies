@@ -1,0 +1,15 @@
+[
+  {"id": "quesadillas", "name": "Quesadillas de champiñones y maíz", "slots": ["lunch", "dinner"], "minutes": 15,
+   "ingredients": {"tortillas-trigo": 72, "queso-rallado": 60, "champinones": 80, "maiz": 40, "tomate": 60, "aceite": 8, "oregano": 0.5, "sal": 1},
+   "steps": [
+     "Saltea los champiñones con orégano 6 minutos y mézclalos con el maíz.",
+     "Reparte queso y relleno en media tortilla y ciérrala.",
+     "Dórala en la sartén 2 minutos por cada lado, hasta que el queso funda.",
+     "Sirve con tomate picado y aliñado."]},
+  {"id": "pitas-hummus", "name": "Pitas con hummus y verduras", "slots": ["lunch", "dinner"], "minutes": 10,
+   "ingredients": {"pan-pita": 90, "hummus": 80, "pepino": 60, "tomate": 70, "zanahoria": 40, "lechuga": 30.0, "limon": 10, "aceite": 8},
+   "steps": [
+     "Corta el pepino y el tomate y ralla la zanahoria.",
+     "Calienta las pitas y ábrelas.",
+     "Úntalas con hummus y rellénalas con las verduras y unas gotas de limón."]}
+]

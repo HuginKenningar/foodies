@@ -1,0 +1,22 @@
+[
+  {"id": "crema-calabacin", "name": "Crema de calabacín", "slots": ["lunch", "dinner"], "minutes": 25,
+   "ingredients": {"calabacin": 250, "puerro": 60, "patata": 80, "queso-crema": 25, "caldo-verduras": 200, "aceite": 8, "pimienta": 0.2, "sal": 1},
+   "steps": [
+     "Sofríe el puerro en rodajas 4 minutos.",
+     "Añade el calabacín y la patata troceados y el caldo. Cuece 15 minutos.",
+     "Tritura con el queso de untar hasta que quede fina y salpimienta."]},
+  {"id": "gazpacho", "name": "Gazpacho con huevo duro", "slots": ["lunch", "dinner"], "minutes": 15,
+   "ingredients": {"tomate": 300, "pepino": 50, "pimiento-verde": 40, "ajo": 2, "barra-pan": 40, "huevo": 55, "vinagre": 5, "aceite": 12, "sal": 1},
+   "steps": [
+     "Cuece los huevos 10 minutos y enfríalos.",
+     "Tritura el tomate, el pepino, el pimiento, el ajo y la mitad del pan.",
+     "Añade aceite, vinagre y sal y vuelve a triturar. Cuélalo si lo prefieres fino.",
+     "Sirve muy frío con huevo picado y el resto del pan en dados."]},
+  {"id": "crema-calabaza", "name": "Crema de calabaza y zanahoria", "slots": ["lunch", "dinner"], "minutes": 35,
+   "ingredients": {"calabaza": 200, "zanahoria": 60, "puerro": 60, "patata": 60, "caldo-verduras": 220, "picatostes": 15, "jengibre": 3, "aceite": 8, "sal": 1},
+   "steps": [
+     "Sofríe el puerro 5 minutos.",
+     "Añade la calabaza, la zanahoria, la patata y el jengibre. Rehoga 3 minutos.",
+     "Cubre con el caldo y cuece 20 minutos.",
+     "Tritura, ajusta de sal y sirve con picatostes."]}
+]

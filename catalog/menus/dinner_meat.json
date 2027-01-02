@@ -1,0 +1,73 @@
+[
+  {"id": "pollo-plancha-brocoli", "name": "Pollo a la plancha con brócoli y patata", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"pollo-pechuga": 150, "brocoli": 180, "patata": 150, "ajo": 4, "limon": 10, "aceite": 9, "sal": 0.8},
+   "steps": [
+     "Cuece la patata en dados 8 minutos, añade el brócoli y cuece 5 minutos más.",
+     "Haz el pollo a la plancha con un poco de aceite.",
+     "Dora el ajo con el resto del aceite y viértelo sobre la verdura con el limón."]},
+  {"id": "pavo-calabacin-tomate", "name": "Salteado de pavo, calabacín y cherry", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"pavo": 150, "calabacin": 150, "cherry": 80, "cuscus": 40, "albahaca": 2, "aceite": 8, "sal": 0.8},
+   "steps": [
+     "Hidrata el cuscús con agua caliente 5 minutos.",
+     "Dora el pavo en tiras con el aceite 5 minutos.",
+     "Añade el calabacín y los tomates, saltea 7 minutos y sirve con la albahaca."]},
+  {"id": "lechuga-pollo-rollitos", "name": "Rollitos de lechuga con pollo picado", "slots": ["dinner"], "minutes": 20,
+   "ingredients": {"pollo-picado": 150, "lechuga-iceberg": 100, "zanahoria": 50, "champinones": 50, "arroz-largo": 40, "salsa-soja": 12, "jengibre": 4, "aceite": 6, "cacahuetes": 8},
+   "steps": [
+     "Cuece el arroz.",
+     "Dora el pollo con el aceite y el jengibre.",
+     "Añade la zanahoria y los champiñones picados y la soja, y saltea 6 minutos.",
+     "Sirve en hojas de lechuga con el arroz y los cacahuetes."]},
+  {"id": "brochetas-pollo-verduras", "name": "Brochetas de pollo y verduras", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"pollo-contramuslo": 150, "pimiento-rojo": 70, "cebolla-roja": 50, "calabacin": 80, "pan-pita": 60, "yogur": 50, "limon": 10, "pimenton": 1, "aceite": 6, "sal": 0.8},
+   "steps": [
+     "Mezcla el pollo en dados con el pimentón, el limón, el aceite y la sal.",
+     "Ensártalo con la verdura y haz las brochetas a la plancha 12 minutos, dándoles la vuelta.",
+     "Sirve con el pan de pita y el yogur."]},
+  {"id": "solomillo-manzana", "name": "Solomillo de cerdo con manzana", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"cerdo-solomillo": 150, "manzana": 120, "cebolla": 50, "patata": 150, "mostaza": 8, "aceite": 8, "tomillo": 0.5, "sal": 0.8},
+   "steps": [
+     "Cuece la patata en dados 12 minutos.",
+     "Dora el solomillo en medallones con la mitad del aceite, 3 minutos por lado, y resérvalo.",
+     "Cocina la cebolla y la manzana con el resto del aceite 8 minutos.",
+     "Añade la mostaza, el tomillo y la carne, y sirve con la patata."]},
+  {"id": "ternera-brocoli", "name": "Ternera salteada con brócoli", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"ternera-filete": 130, "brocoli": 180, "arroz-largo": 50, "ajo": 4, "jengibre": 4, "salsa-soja": 15, "aceite": 7, "sesamo": 3},
+   "steps": [
+     "Cuece el arroz.",
+     "Cuece el brócoli 3 minutos y escúrrelo.",
+     "Saltea la ternera en tiras con el aceite, el ajo y el jengibre 3 minutos.",
+     "Añade el brócoli y la soja, saltea 2 minutos y sirve con el sésamo."]},
+  {"id": "pimientos-rellenos-pavo", "name": "Pimientos rellenos de pavo y arroz", "slots": ["dinner", "lunch"], "minutes": 45,
+   "ingredients": {"pimiento-rojo": 250, "pavo": 110, "arroz-cocido": 100, "tomate-triturado": 80, "cebolla": 40, "queso-rallado": 20, "aceite": 7, "oregano": 0.5, "sal": 0.8},
+   "steps": [
+     "Parte los pimientos y hornéalos a 200 °C 15 minutos.",
+     "Sofríe la cebolla y el pavo picado con el aceite, y añade el tomate, el arroz y el orégano.",
+     "Rellena los pimientos, cubre con el queso y hornea 15 minutos más."]},
+  {"id": "endibias-jamon-bechamel", "name": "Endibias gratinadas con jamón", "slots": ["dinner"], "minutes": 35,
+   "ingredients": {"endibias": 240, "jamon-cocido": 70, "bechamel": 120, "queso-rallado": 20, "barra-pan": 40, "nuez-moscada": 0.1},
+   "steps": [
+     "Cuece las endibias 10 minutos y escúrrelas muy bien.",
+     "Envuélvelas en el jamón y colócalas en una bandeja.",
+     "Cubre con la bechamel, la nuez moscada y el queso.",
+     "Hornea a 210 °C 15 minutos y sirve con el pan."]},
+  {"id": "pizza-pita-pollo", "name": "Pizza de pan de pita con pollo", "slots": ["dinner"], "minutes": 15,
+   "ingredients": {"pan-pita": 90, "tomate-frito": 40, "pollo-pechuga": 70, "mozzarella": 50, "champinones": 40, "oregano": 0.5, "aceite": 3},
+   "steps": [
+     "Haz el pollo en tiras a la plancha con el aceite.",
+     "Cubre el pan con el tomate, el pollo, los champiñones en láminas y el queso.",
+     "Hornea a 220 °C 8 minutos y termina con el orégano."]},
+  {"id": "pollo-horno-boniato", "name": "Pollo al horno con boniato y coles", "slots": ["dinner", "lunch"], "minutes": 40,
+   "ingredients": {"pollo-contramuslo": 160, "batata": 170, "coles-bruselas": 120, "aceite": 9, "pimenton": 1, "ajo-polvo": 0.5, "sal": 0.8},
+   "steps": [
+     "Corta el boniato en dados y las coles por la mitad.",
+     "Mezcla todo con el pollo, el aceite, las especias y la sal en una bandeja.",
+     "Hornea a 200 °C unos 30 minutos, hasta que el pollo esté hecho por dentro."]},
+  {"id": "conejo-ajillo", "name": "Conejo al ajillo con patatas", "slots": ["lunch", "dinner"], "minutes": 45,
+   "ingredients": {"conejo": 170, "patata": 200, "ajo": 12, "vino-blanco": 50, "aceite": 11, "tomillo": 0.5, "perejil": 3, "sal": 0.8},
+   "steps": [
+     "La cantidad de conejo es sin hueso: compra más o menos el doble.",
+     "Dora el conejo con el aceite 12 minutos y añade el ajo.",
+     "Incorpora el vino y el tomillo, tapa y cocina 20 minutos.",
+     "Cuece las patatas aparte, mézclalas y sirve con el perejil."]}
+]

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome">Te damos la bienvenida</string>
+    <string name="welcome_detail">¿Para qué quieres usar Foodies? Puedes cambiarlo cuando quieras en tu perfil.</string>
+    <string name="mode">Uso de la aplicación</string>
+    <string name="mode_diet">Dieta y comidas</string>
+    <string name="mode_diet_detail">Diario de calorías, peso, ejercicio y objetivo, además de los menús de la familia.</string>
+    <string name="mode_meals">Solo comidas</string>
+    <string name="mode_meals_detail">Menús, despensa y quién come en casa. Sin contar calorías ni pedir datos corporales.</string>
+    <string name="privacy_note">Tus datos se quedan en este móvil.</string>
+    <string name="body_data">Tus datos</string>
+    <string name="body_data_detail">Sexo, nacimiento, altura y actividad</string>
+    <string name="sex">Sexo</string>
+    <string name="sex_female">Mujer</string>
+    <string name="sex_male">Hombre</string>
+    <string name="pregnant_or_nursing">Embarazo o lactancia</string>
+    <string name="birth_date">Fecha de nacimiento</string>
+    <string name="height">Altura</string>
+    <string name="unit_centimeter">cm</string>
+    <string name="height_error">Escribe una altura entre 100 y 230 cm.</string>
+    <string name="weight">Peso</string>
+    <string name="unit_kilo">kg</string>
+    <string name="weight_error">Escribe un peso entre 20 y 400 kg.</string>
+    <string name="activity">Actividad diaria</string>
+    <string name="activity_sedentary">Sedentaria</string>
+    <string name="activity_light">Ligera</string>
+    <string name="activity_active">Activa</string>
+    <string name="activity_very_active">Muy activa</string>
+    <string name="activity_note">Cuenta lo que te mueves en un día normal. El ejercicio no se incluye aquí porque se apunta aparte.</string>
+    <string name="error_choose">Elige una opción.</string>
+    <string name="theme">Tema</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_system">El del móvil</string>
+    <string name="exercise_return">Calorías que devuelve el ejercicio</string>
+    <string name="return_all" formatted="false">100 %</string>
+    <string name="return_half" formatted="false">50 %</string>
+    <string name="return_none">Nada</string>
+    <string name="current_weight">Peso actual: %1$s</string>
+    <string name="daily_expenditure">Gasto diario estimado: %1$s</string>
+    <string name="new_goal">Nuevo objetivo</string>
+    <string name="new_goal_detail">Con tus datos nuevos, tu objetivo sería de %1$s al día.</string>
+    <string name="use_new_goal">Usar el nuevo objetivo</string>
+    <string name="keep_goal">Mantener el actual</string>
+</resources>

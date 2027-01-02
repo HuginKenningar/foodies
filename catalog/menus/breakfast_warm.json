@@ -1,0 +1,62 @@
+[
+  {"id": "huevos-revueltos-tostada", "name": "Huevos revueltos con tostada", "slots": ["breakfast", "dinner"], "minutes": 10,
+   "ingredients": {"huevo": 110, "pan-integral": 50, "mantequilla": 6, "cherry": 60, "sal": 0.8},
+   "steps": [
+     "Tuesta el pan.",
+     "Bate los huevos con la sal y cuájalos a fuego suave con la mantequilla, sin dejar de remover.",
+     "Sirve con la tostada y los tomates cherry."]},
+  {"id": "huevos-revueltos-champinones", "name": "Revuelto de champiñones y espinacas", "slots": ["breakfast", "dinner"], "minutes": 12,
+   "ingredients": {"huevo": 110, "champinones": 80, "espinacas": 40, "pan-integral": 45, "aceite": 6, "sal": 0.8},
+   "steps": [
+     "Saltea los champiñones en láminas con el aceite 5 minutos.",
+     "Añade las espinacas y deja que se ablanden.",
+     "Incorpora los huevos batidos con la sal, remueve hasta que cuajen y sirve con el pan."]},
+  {"id": "tortilla-claras-pavo", "name": "Tortilla de claras con pavo", "slots": ["breakfast", "dinner"], "minutes": 10,
+   "ingredients": {"huevo-clara": 130, "huevo": 55, "pechuga-pavo-fiambre": 40, "pan-integral": 50, "aceite": 4, "sal": 0.5},
+   "steps": [
+     "Bate las claras con el huevo y la sal.",
+     "Cuaja la tortilla en el aceite y rellénala con el pavo.",
+     "Sirve con el pan tostado."]},
+  {"id": "tortitas-avena-platano", "name": "Tortitas de avena y plátano", "slots": ["breakfast", "snack"], "minutes": 15,
+   "ingredients": {"avena": 45, "platano": 100, "huevo": 55, "canela": 0.3, "aceite": 3, "yogur": 60},
+   "steps": [
+     "Tritura la avena, el plátano, el huevo y la canela.",
+     "Cuaja tortitas pequeñas en una sartén con el aceite, 2 minutos por lado.",
+     "Sirve con el yogur."]},
+  {"id": "tortitas-clasicas", "name": "Tortitas clásicas con fruta", "slots": ["breakfast", "snack"], "minutes": 20,
+   "ingredients": {"harina": 45, "leche-semi": 80, "huevo": 30, "azucar": 5, "mantequilla": 6, "frutos-rojos": 80, "miel": 10},
+   "steps": [
+     "Bate la harina, la leche, el huevo y el azúcar hasta que no haya grumos.",
+     "Cuaja tortitas en una sartén con la mantequilla, 2 minutos por lado.",
+     "Sirve con los frutos rojos y la miel."]},
+  {"id": "tostadas-francesas", "name": "Tostadas francesas con manzana", "slots": ["breakfast", "snack"], "minutes": 15,
+   "ingredients": {"pan-molde": 56, "huevo": 40, "leche-semi": 60, "manzana": 80, "mantequilla": 6, "canela": 0.5, "miel": 8},
+   "steps": [
+     "Bate el huevo con la leche y la canela, y empapa el pan.",
+     "Dora el pan con la mantequilla 2 minutos por lado.",
+     "Saltea la manzana en láminas en la misma sartén y sirve con la miel."]},
+  {"id": "crepe-queso-espinacas", "name": "Crepe de espinacas y queso", "slots": ["breakfast", "dinner"], "minutes": 20,
+   "ingredients": {"harina": 35, "leche-semi": 90, "huevo": 40, "espinacas": 60, "queso-rallado": 25, "mantequilla": 5, "sal": 0.5},
+   "steps": [
+     "Bate la harina, la leche, el huevo y la sal, y deja reposar 10 minutos.",
+     "Saltea las espinacas en una sartén.",
+     "Cuaja la crepe con la mantequilla, rellena con las espinacas y el queso, y dobla."]},
+  {"id": "burrito-desayuno", "name": "Burrito de huevo y alubias", "slots": ["breakfast", "dinner"], "minutes": 15,
+   "ingredients": {"tortillas-trigo": 72, "huevo": 55, "alubias-negras": 60, "tomate": 50, "queso-rallado": 15, "aceite": 4, "comino": 0.3, "sal": 0.5},
+   "steps": [
+     "Calienta las alubias con el comino y el tomate en dados.",
+     "Haz el huevo revuelto con el aceite y la sal.",
+     "Rellena las tortillas con todo y el queso, y enróllalas."]},
+  {"id": "tostada-huevo-poche", "name": "Huevo escalfado con espárragos y tostada", "slots": ["breakfast", "dinner"], "minutes": 15,
+   "ingredients": {"huevo": 110, "esparragos-verdes": 100, "pan-integral": 50, "aceite": 6, "vinagre": 5, "sal": 0.8},
+   "steps": [
+     "Haz los espárragos a la plancha con el aceite 5 minutos.",
+     "Escalfa los huevos 3 minutos en agua con el vinagre, sin que hierva fuerte.",
+     "Sirve sobre el pan tostado con los espárragos y la sal."]},
+  {"id": "boniato-yogur-miel", "name": "Boniato asado con yogur y nueces", "slots": ["breakfast", "snack"], "minutes": 10,
+   "ingredients": {"batata": 180, "yogur-griego": 60, "nueces": 8, "miel": 6, "canela": 0.3},
+   "steps": [
+     "Pincha el boniato y cuécelo en el microondas unos 7 minutos, hasta que esté tierno.",
+     "Ábrelo y rellénalo con el yogur.",
+     "Termina con las nueces, la miel y la canela."]}
+]

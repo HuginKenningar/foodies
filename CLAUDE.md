@@ -32,7 +32,7 @@ Spec anclada: si código y spec no coinciden, se para y se aclara cuál está ma
 ## Privacidad
 
 - Ningún dato personal o de salud real en código, pruebas, ejemplos, capturas, commits ni pull requests.
-- La aplicación solo usa la red en `data/sync`, para hablar con móviles de la misma familia dentro del wifi de casa. Nunca se conecta a internet.
+- La red solo se usa en dos sitios: `data/sync`, para hablar con móviles de la misma familia dentro del wifi de casa, y `data/products`, para consultar un código de barras en Open Food Facts. A internet solo sale el código, nunca datos personales.
 - Solo se incluyen datos, letras e iconos con licencia para redistribuir, anotada en `NOTICE.md`.
 
 ## Git

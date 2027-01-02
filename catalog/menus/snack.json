@@ -1,0 +1,146 @@
+[
+  {"id": "macedonia", "name": "Macedonia de frutas con zumo de naranja", "slots": ["snack"], "minutes": 10,
+   "ingredients": {"manzana": 70, "platano": 60, "fresas": 70, "kiwi": 60, "zumo-naranja": 80},
+   "steps": [
+     "Pela y corta la fruta en dados.",
+     "Mezcla con el zumo y sirve fría."]},
+  {"id": "manzana-crema-cacahuete", "name": "Manzana con crema de cacahuete", "slots": ["snack"], "minutes": 3,
+   "ingredients": {"manzana": 180, "crema-cacahuete": 18},
+   "steps": [
+     "Corta la manzana en gajos.",
+     "Sirve con la crema de cacahuete para mojar."]},
+  {"id": "palitos-hummus", "name": "Palitos de verdura con hummus", "slots": ["snack"], "minutes": 8,
+   "ingredients": {"hummus": 70, "zanahoria": 80, "pepino": 80, "apio": 50},
+   "steps": [
+     "Corta las verduras en bastones.",
+     "Sirve con el hummus para mojar."]},
+  {"id": "guacamole-maiz", "name": "Guacamole con tortillas de maíz tostadas", "slots": ["snack"], "minutes": 15,
+   "ingredients": {"tortillas-maiz": 50, "aguacate": 80, "tomate": 40, "cebolla-roja": 15, "limon": 10, "cilantro": 2, "sal": 0.5},
+   "steps": [
+     "Corta las tortillas en triángulos y hornéalos a 200 °C unos 8 minutos.",
+     "Aplasta el aguacate con el limón y la sal.",
+     "Mezcla con el tomate, la cebolla y el cilantro picados."]},
+  {"id": "fruta-queso-fresco", "name": "Melón con queso fresco y menta", "slots": ["snack"], "minutes": 5,
+   "ingredients": {"melon": 200, "queso-fresco": 60, "menta": 1},
+   "steps": [
+     "Corta el melón y el queso en dados.",
+     "Mezcla con la menta picada y sirve frío."]},
+  {"id": "pina-requeson", "name": "Piña con requesón", "slots": ["snack"], "minutes": 3,
+   "ingredients": {"pina": 150, "requeson": 80, "canela": 0.3},
+   "steps": [
+     "Corta la piña en dados.",
+     "Sirve con el requesón y la canela."]},
+  {"id": "garbanzos-crujientes", "name": "Garbanzos crujientes al pimentón", "slots": ["snack"], "minutes": 35,
+   "ingredients": {"garbanzos": 100, "aceite": 5, "pimenton": 1, "ajo-polvo": 0.5, "sal": 0.5},
+   "steps": [
+     "Escurre y seca muy bien los garbanzos.",
+     "Mézclalos con el aceite, el pimentón, el ajo y la sal.",
+     "Hornea a 200 °C unos 30 minutos, moviéndolos a la mitad."]},
+  {"id": "edamame-sal", "name": "Edamame con sésamo", "slots": ["snack"], "minutes": 8,
+   "ingredients": {"edamame": 120, "sesamo": 4, "salsa-soja": 5},
+   "steps": [
+     "Cuece el edamame 5 minutos en agua y escúrrelo.",
+     "Aliña con la soja y el sésamo."]},
+  {"id": "mix-frutos-secos", "name": "Mezcla de frutos secos y pasas", "slots": ["snack"], "minutes": 2,
+   "ingredients": {"almendras": 12, "nueces": 10, "pasas": 20},
+   "steps": [
+     "Mezcla todo en un cuenco pequeño."]},
+  {"id": "tortitas-arroz-chocolate", "name": "Tortitas de arroz con chocolate y fresas", "slots": ["snack"], "minutes": 10,
+   "ingredients": {"tortitas-arroz": 18, "chocolate-negro": 15, "fresas": 80},
+   "steps": [
+     "Funde el chocolate a golpes cortos de microondas.",
+     "Repártelo sobre las tortitas y añade las fresas en láminas."]},
+  {"id": "tortitas-arroz-aguacate", "name": "Tortitas de arroz con aguacate y pavo", "slots": ["snack"], "minutes": 5,
+   "ingredients": {"tortitas-arroz": 18, "aguacate": 50, "pechuga-pavo-fiambre": 40, "limon": 5},
+   "steps": [
+     "Aplasta el aguacate con el limón.",
+     "Úntalo en las tortitas y coloca el pavo encima."]},
+  {"id": "platano-chocolate", "name": "Plátano con chocolate y avellanas", "slots": ["snack"], "minutes": 8,
+   "ingredients": {"platano": 120, "chocolate-negro": 12, "avellanas": 8},
+   "steps": [
+     "Corta el plátano en rodajas.",
+     "Funde el chocolate y viértelo por encima.",
+     "Añade las avellanas picadas."]},
+  {"id": "bocadillo-atun-tomate", "name": "Bocadillo pequeño de atún y tomate", "slots": ["snack", "dinner"], "minutes": 8,
+   "ingredients": {"barra-pan": 75, "atun-natural": 56, "tomate": 60, "aceite": 6, "aceitunas-verdes": 15},
+   "steps": [
+     "Abre el pan y ralla el tomate por encima.",
+     "Añade el atún escurrido y las aceitunas en rodajas.",
+     "Termina con el aceite."]},
+  {"id": "bocadillo-lomo-queso", "name": "Bocadillo pequeño de lomo embuchado", "slots": ["snack"], "minutes": 4,
+   "ingredients": {"barra-pan": 65, "lomo-embuchado": 30, "tomate": 50, "aceite": 5},
+   "steps": [
+     "Abre el pan y ralla el tomate.",
+     "Añade el aceite y las lonchas de lomo."]},
+  {"id": "wrap-pavo-canonigos", "name": "Rollito de pavo, queso crema y canónigos", "slots": ["snack", "dinner"], "minutes": 6,
+   "ingredients": {"tortillas-trigo": 72, "pechuga-pavo-fiambre": 60, "queso-crema": 25, "canonigos": 25, "zanahoria": 30},
+   "steps": [
+     "Unta el queso crema en las tortillas.",
+     "Reparte el pavo, los canónigos y la zanahoria rallada.",
+     "Enrolla apretando y corta por la mitad."]},
+  {"id": "pan-chocolate", "name": "Pan con chocolate", "slots": ["snack"], "minutes": 2,
+   "ingredients": {"barra-pan": 50, "chocolate-negro": 20},
+   "steps": [
+     "Abre el pan y coloca el chocolate dentro."]},
+  {"id": "yogur-griego-melocoton", "name": "Yogur griego con melocotón y avena", "slots": ["snack"], "minutes": 5,
+   "ingredients": {"yogur-griego": 125, "melocoton-almibar": 100, "avena": 15},
+   "steps": [
+     "Escurre el melocotón y córtalo en dados.",
+     "Sirve el yogur con el melocotón y la avena tostada."]},
+  {"id": "compota-manzana", "name": "Compota de manzana con yogur", "slots": ["snack"], "minutes": 20,
+   "ingredients": {"manzana": 200, "canela": 0.5, "limon": 5, "yogur": 100},
+   "steps": [
+     "Pela y trocea la manzana.",
+     "Cuécela tapada con el limón, la canela y un poco de agua 15 minutos.",
+     "Aplasta y sirve con el yogur."]},
+  {"id": "pera-queso-curado", "name": "Pera con queso curado y nueces", "slots": ["snack"], "minutes": 3,
+   "ingredients": {"pera": 150, "queso-curado": 30, "nueces": 8},
+   "steps": [
+     "Corta la pera y el queso en láminas.",
+     "Sirve con las nueces."]},
+  {"id": "huevo-duro-tomate", "name": "Huevo duro con tomate y orégano", "slots": ["snack"], "minutes": 12,
+   "ingredients": {"huevo": 55, "tomate": 120, "aceite": 4, "oregano": 0.3, "sal": 0.5},
+   "steps": [
+     "Cuece el huevo 10 minutos y enfríalo en agua.",
+     "Corta el tomate y el huevo.",
+     "Aliña con el aceite, el orégano y la sal."]},
+  {"id": "mozzarella-cherry", "name": "Brochetas de cherry y mozzarella", "slots": ["snack"], "minutes": 8,
+   "ingredients": {"cherry": 120, "mozzarella": 50, "albahaca": 2, "aceite": 4},
+   "steps": [
+     "Alterna los tomates y la mozzarella en palillos.",
+     "Aliña con el aceite y la albahaca."]},
+  {"id": "batido-mango-yogur", "name": "Batido de mango y yogur", "slots": ["snack", "breakfast"], "minutes": 5,
+   "ingredients": {"mango": 150, "yogur": 150, "leche-semi": 80},
+   "steps": [
+     "Trocea el mango.",
+     "Tritura todo hasta que quede fino y sirve frío."]},
+  {"id": "batido-cacao-datiles", "name": "Batido de cacao y dátiles", "slots": ["snack", "breakfast"], "minutes": 5,
+   "ingredients": {"leche-semi": 250, "cacao": 8, "datiles": 30, "platano": 60},
+   "steps": [
+     "Quita el hueso a los dátiles.",
+     "Tritura todo hasta que quede fino."]},
+  {"id": "galletas-avena-platano", "name": "Galletas de avena y plátano", "slots": ["snack", "breakfast"], "minutes": 25,
+   "ingredients": {"avena": 40, "platano": 80, "pasas": 10, "canela": 0.3},
+   "steps": [
+     "Aplasta el plátano y mézclalo con la avena, las pasas y la canela.",
+     "Forma galletas sobre papel de horno.",
+     "Hornea a 180 °C unos 15 minutos."]},
+  {"id": "palomitas-caseras", "name": "Palomitas caseras", "slots": ["snack"], "minutes": 8,
+   "ingredients": {"maiz-palomitas": 30, "aceite": 5, "sal": 0.5},
+   "steps": [
+     "Calienta el aceite en una olla con tapa y añade el maíz.",
+     "Mueve la olla tapada hasta que deje de oírse el maíz.",
+     "Añade la sal."]},
+  {"id": "tosta-caballa", "name": "Tosta de caballa y pimiento", "slots": ["snack", "dinner"], "minutes": 6,
+   "ingredients": {"pan-centeno": 75, "caballa-lata": 60, "piquillo": 50, "perejil": 2},
+   "steps": [
+     "Tuesta el pan.",
+     "Coloca los pimientos en tiras y la caballa escurrida.",
+     "Termina con el perejil."]},
+  {"id": "arroz-leche", "name": "Arroz con leche ligero", "slots": ["snack"], "minutes": 40,
+   "ingredients": {"arroz-redondo": 30, "leche-semi": 250, "azucar": 10, "canela": 0.5, "limon": 5},
+   "steps": [
+     "Calienta la leche con una tira de piel de limón.",
+     "Añade el arroz y cuece a fuego muy suave 35 minutos, removiendo a menudo.",
+     "Incorpora el azúcar al final y sirve con la canela."]}
+]

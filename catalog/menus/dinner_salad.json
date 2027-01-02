@@ -1,0 +1,79 @@
+[
+  {"id": "ensalada-pasta-atun", "name": "Ensalada de pasta con atún", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"macarrones": 65, "atun-natural": 80, "cherry": 80, "maiz": 40, "aceitunas-negras": 15, "aceite": 8, "vinagre": 5, "sal": 0.8},
+   "steps": [
+     "Cuece la pasta, escúrrela y enfríala con agua.",
+     "Corta los tomates por la mitad.",
+     "Mezcla todo y aliña con el aceite, el vinagre y la sal."]},
+  {"id": "ensalada-caprese-pan", "name": "Ensalada caprese con pan tostado", "slots": ["dinner"], "minutes": 10,
+   "ingredients": {"tomate": 220, "mozzarella": 100, "albahaca": 3, "aceite": 8, "barra-pan": 50, "sal": 0.5},
+   "steps": [
+     "Corta el tomate y la mozzarella en rodajas y altérnalas.",
+     "Añade la albahaca, el aceite y la sal.",
+     "Sirve con el pan tostado."]},
+  {"id": "ensalada-pollo-aguacate", "name": "Ensalada de pollo y aguacate", "slots": ["dinner", "lunch"], "minutes": 15,
+   "ingredients": {"pollo-pechuga": 130, "aguacate": 70, "lechuga": 100, "cherry": 80, "maiz": 40, "limon": 10, "aceite": 6, "sal": 0.8},
+   "steps": [
+     "Haz el pollo a la plancha con un poco de aceite y córtalo en tiras.",
+     "Mezcla la lechuga, los tomates, el maíz y el aguacate.",
+     "Coloca el pollo encima y aliña con el limón, el resto del aceite y la sal."]},
+  {"id": "ensalada-salmon-patata", "name": "Ensalada templada de salmón y patata", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"salmon": 110, "patata": 180, "judias-verdes": 80, "yogur": 40, "mostaza": 5, "eneldo": 1, "aceite": 5, "sal": 0.8},
+   "steps": [
+     "Cuece la patata en dados 10 minutos, añade las judías y cuece 6 minutos más.",
+     "Haz el salmón a la plancha y desmenúzalo.",
+     "Mezcla el yogur con la mostaza y el eneldo.",
+     "Une todo y aliña con el aceite y la sal."]},
+  {"id": "ensalada-quinoa-gambas", "name": "Ensalada de quinoa con gambas y mango", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"quinoa": 55, "gambas": 120, "mango": 80, "pepino": 60, "cebolla-roja": 15, "lima": 15, "aceite": 8, "cilantro": 2, "sal": 0.8},
+   "steps": [
+     "Cuece la quinoa 15 minutos y enfríala.",
+     "Saltea las gambas con un poco de aceite 3 minutos.",
+     "Corta el mango y el pepino en dados.",
+     "Mezcla todo y aliña con la lima, el cilantro, el aceite y la sal."]},
+  {"id": "ensalada-alubias-negras", "name": "Ensalada de alubias negras, maíz y aguacate", "slots": ["dinner", "lunch"], "minutes": 10,
+   "ingredients": {"alubias-negras": 160, "maiz": 60, "aguacate": 60, "pimiento-rojo": 60, "cebolla-roja": 20, "lima": 15, "aceite": 6, "comino": 0.5, "sal": 0.8},
+   "steps": [
+     "Escurre y enjuaga las alubias y el maíz.",
+     "Corta el pimiento, la cebolla y el aguacate en dados.",
+     "Mezcla todo y aliña con la lima, el comino, el aceite y la sal."]},
+  {"id": "ensalada-remolacha-cabra", "name": "Ensalada de remolacha, queso de cabra y nueces", "slots": ["dinner"], "minutes": 10,
+   "ingredients": {"remolacha": 160, "queso-cabra": 45, "rucula": 50, "nueces": 15, "naranja": 80, "aceite": 6, "vinagre-modena": 6, "pan-integral": 40},
+   "steps": [
+     "Corta la remolacha y la naranja en dados.",
+     "Reparte la rúcula, la remolacha, la naranja y el queso.",
+     "Añade las nueces, aliña y sirve con el pan."]},
+  {"id": "ensalada-rusa-ligera", "name": "Ensaladilla de atún con yogur", "slots": ["dinner", "lunch"], "minutes": 25,
+   "ingredients": {"ensaladilla": 250, "atun-natural": 60, "huevo": 55, "yogur": 50, "mayonesa": 15, "aceitunas-verdes": 15, "sal": 0.5},
+   "steps": [
+     "Cuece la ensaladilla el tiempo del paquete y enfríala.",
+     "Cuece el huevo 10 minutos.",
+     "Mezcla la verdura con el atún, el yogur y la mayonesa.",
+     "Sirve con el huevo y las aceitunas."]},
+  {"id": "ensalada-tofu-cacahuete", "name": "Ensalada de tofu con salsa de cacahuete", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"tofu": 140, "lombarda": 80, "zanahoria": 60, "pepino": 60, "crema-cacahuete": 15, "salsa-soja": 10, "lima": 10, "aceite": 5},
+   "steps": [
+     "Dora el tofu en dados con el aceite 8 minutos.",
+     "Corta la col, la zanahoria y el pepino en tiras finas.",
+     "Mezcla la crema de cacahuete con la soja, la lima y un poco de agua.",
+     "Une todo y cubre con la salsa."]},
+  {"id": "tabule-garbanzos", "name": "Tabulé de cuscús y garbanzos", "slots": ["dinner", "lunch"], "minutes": 15,
+   "ingredients": {"cuscus": 50, "garbanzos": 90, "tomate": 90, "pepino": 70, "perejil": 8, "menta": 2, "limon": 20, "aceite": 9, "sal": 0.8},
+   "steps": [
+     "Hidrata el cuscús con su mismo volumen de agua caliente 5 minutos.",
+     "Pica el tomate, el pepino y las hierbas.",
+     "Mezcla todo con los garbanzos y aliña con el limón, el aceite y la sal."]},
+  {"id": "ensalada-pavo-manzana", "name": "Ensalada de pavo, manzana y queso", "slots": ["dinner"], "minutes": 10,
+   "ingredients": {"pechuga-pavo-fiambre": 80, "manzana": 100, "lechuga": 100, "queso-curado": 25, "nueces": 10, "yogur": 40, "mostaza": 5, "limon": 5, "pan-integral": 40},
+   "steps": [
+     "Corta la manzana, el pavo y el queso en dados.",
+     "Mezcla el yogur con la mostaza y el limón.",
+     "Une todo con la lechuga y las nueces, y sirve con el pan."]},
+  {"id": "ensalada-naranja-bacalao", "name": "Ensalada de bacalao, naranja y aceitunas", "slots": ["dinner", "lunch"], "minutes": 20,
+   "ingredients": {"bacalao": 130, "naranja": 150, "patata": 120, "aceitunas-negras": 20, "cebolla-roja": 15, "aceite": 8, "sal": 0.5},
+   "steps": [
+     "Cuece la patata en rodajas 12 minutos.",
+     "Cuece el bacalao 5 minutos en agua y sepáralo en láminas.",
+     "Corta la naranja en rodajas y la cebolla en aros finos.",
+     "Monta todo y aliña con el aceite."]}
+]

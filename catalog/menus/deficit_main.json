@@ -1,0 +1,29 @@
+[
+  {"id": "lentejas-ensalada-atun-deficit", "name": "Ensalada de lentejas con atún y pimiento", "slots": ["lunch", "dinner"], "minutes": 10,
+   "ingredients": {"lentejas-cocidas": 180, "atun-natural": 80, "pimiento-rojo": 100, "tomate": 120, "cebolla-roja": 20, "aceite": 8, "vinagre": 5, "sal": 0.5},
+   "steps": [
+     "Enjuaga y escurre las lentejas.",
+     "Corta las verduras en dados.",
+     "Mezcla todo con el atún y aliña con el aceite, el vinagre y la sal."]},
+  {"id": "pavo-wok-brocoli", "name": "Pavo al wok con brócoli y champiñones", "slots": ["lunch", "dinner"], "minutes": 20,
+   "ingredients": {"pavo": 150, "brocoli": 200, "champinones": 120, "zanahoria": 80, "arroz-integral": 35, "salsa-soja": 12, "jengibre": 4, "aceite": 7},
+   "steps": [
+     "Cuece el arroz 30 minutos o usa arroz ya cocido.",
+     "Saltea el pavo en tiras con el aceite 4 minutos y resérvalo.",
+     "Saltea el brócoli, la zanahoria y los champiñones 7 minutos.",
+     "Devuelve el pavo, añade el jengibre y la salsa de soja y sirve con el arroz."]},
+  {"id": "crema-calabaza-huevo-alubias", "name": "Crema de calabaza y alubias con huevo", "slots": ["lunch", "dinner"], "minutes": 30,
+   "ingredients": {"calabaza": 300, "alubias-blancas": 140, "huevo": 55, "huevo-clara": 90, "puerro": 60, "aceite": 5, "comino": 0.5, "agua": 250, "sal": 1},
+   "steps": [
+     "Sofríe el puerro con el aceite 5 minutos.",
+     "Añade la calabaza, las alubias, el comino y el agua y cuece 18 minutos.",
+     "Tritura la crema.",
+     "Cuece el huevo 10 minutos, cuaja las claras a la plancha y sirve todo troceado por encima."]},
+  {"id": "berenjena-rellena-pollo", "name": "Berenjena rellena de pollo y tomate", "slots": ["lunch", "dinner"], "minutes": 45,
+   "ingredients": {"berenjena": 300, "pollo-picado": 130, "tomate-triturado": 120, "cebolla": 50, "queso-rallado": 15, "aceite": 6, "oregano": 0.5, "sal": 1},
+   "steps": [
+     "Hornea la berenjena partida a 200 °C durante 25 minutos y vacíala.",
+     "Sofríe la cebolla con el aceite, añade el pollo y dóralo.",
+     "Añade la pulpa, el tomate y el orégano y cuece 8 minutos.",
+     "Rellena la berenjena, cubre con el queso y gratina 5 minutos."]}
+]

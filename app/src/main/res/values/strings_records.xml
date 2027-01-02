@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exercise">Ejercicio</string>
+    <string name="exercises">Ejercicios</string>
+    <string name="exercises_detail">Crea ejercicios propios.</string>
+    <string name="add_exercise">Añadir ejercicio</string>
+    <string name="search_exercise">Buscar ejercicio</string>
+    <string name="create_exercise">Crear ejercicio</string>
+    <string name="edit_exercise">Editar ejercicio</string>
+    <string name="exercise_returned">Te devuelve %1$s</string>
+    <string name="exercise_needs_weight">Para estimar las calorías hace falta saber tu peso.</string>
+    <string name="exercise_note">Se descuenta lo que habrías gastado en reposo. Puedes corregir las calorías.</string>
+    <string name="minutes">Minutos</string>
+    <string name="minutes_value">%1$d min</string>
+    <string name="minutes_error">Escribe entre 1 y 1440 minutos.</string>
+    <string name="estimated_kcal">Calorías estimadas</string>
+    <string name="intensity">Intensidad</string>
+    <string name="intensity_light">Suave</string>
+    <string name="intensity_moderate">Moderada</string>
+    <string name="intensity_vigorous">Intensa</string>
+    <string name="met">Valor MET</string>
+    <string name="met_value">%1$s MET</string>
+    <string name="met_error">Escribe un valor entre 1,1 y 20.</string>
+    <string name="met_note">El valor MET dice cuántas veces más energía gastas que en reposo.</string>
+    <string name="record_weight">Apuntar peso</string>
+    <string name="weight_on">%1$s · %2$s</string>
+    <string name="weight_confirmation">Es un cambio grande en pocos días. ¿Seguro que es correcto?</string>
+    <string name="save_anyway">Guardar igualmente</string>
+</resources>

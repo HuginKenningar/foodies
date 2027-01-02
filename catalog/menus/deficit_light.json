@@ -1,0 +1,40 @@
+[
+  {"id": "tostada-integral-queso-tomate", "name": "Tostada integral con queso fresco y tomate", "slots": ["breakfast"], "minutes": 6,
+   "ingredients": {"pan-integral": 60, "queso-fresco": 50, "tomate": 120, "oregano": 0.3},
+   "steps": [
+     "Tuesta el pan.",
+     "Ralla la mitad del tomate sobre el pan y corta el resto en rodajas.",
+     "Cubre con el queso fresco y el orégano."]},
+  {"id": "gachas-claras-manzana", "name": "Gachas de avena con claras y manzana", "slots": ["breakfast"], "minutes": 10,
+   "ingredients": {"avena": 40, "leche-desnatada": 200, "huevo-clara": 80, "manzana": 100, "canela": 0.5},
+   "steps": [
+     "Cuece la avena con la leche y la canela 5 minutos.",
+     "Baja el fuego, añade las claras y remueve 2 minutos, hasta que cuajen.",
+     "Sirve con la manzana en dados."]},
+  {"id": "yogur-frutos-rojos-avena", "name": "Yogur desnatado con frutos rojos y avena", "slots": ["breakfast"], "minutes": 4,
+   "ingredients": {"yogur-sin-lactosa": 250, "frutos-rojos": 120, "avena": 25, "chia": 5},
+   "steps": [
+     "Mezcla el yogur con la avena y la chía.",
+     "Añade los frutos rojos."]},
+  {"id": "tortilla-champinones-tostada", "name": "Tortilla de champiñones con tostada integral", "slots": ["breakfast"], "minutes": 12,
+   "ingredients": {"huevo": 55, "huevo-clara": 90, "champinones": 120, "tomate": 60, "pan-integral": 50, "aceite": 3, "perejil": 2, "sal": 0.5},
+   "steps": [
+     "Saltea los champiñones en láminas con el aceite 5 minutos.",
+     "Añade el huevo y las claras batidos con el perejil y la sal, y cuaja la tortilla.",
+     "Sirve con el pan tostado y el tomate en rodajas."]},
+  {"id": "kefir-fresas-chia", "name": "Kéfir con fresas y chía", "slots": ["snack"], "minutes": 5,
+   "ingredients": {"kefir": 200, "fresas": 120, "chia": 6},
+   "steps": [
+     "Mezcla el kéfir con la chía y deja que repose 5 minutos.",
+     "Añade las fresas en láminas."]},
+  {"id": "edamame-limon", "name": "Edamame con limón y sal", "slots": ["snack"], "minutes": 6,
+   "ingredients": {"edamame": 130, "limon": 10, "sal": 1},
+   "steps": [
+     "Cuece el edamame en agua hirviendo 4 minutos.",
+     "Escúrrelo y aliña con el limón y la sal."]},
+  {"id": "tomate-atun-pepino", "name": "Tomate con atún y pepino", "slots": ["snack"], "minutes": 6,
+   "ingredients": {"tomate": 200, "atun-natural": 60, "pepino": 100, "vinagre": 5, "oregano": 0.3, "aceite": 3},
+   "steps": [
+     "Corta el tomate y el pepino.",
+     "Añade el atún y aliña con el aceite, el vinagre y el orégano."]}
+]

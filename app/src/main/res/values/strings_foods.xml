@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="foods_and_prices">Alimentos y precios</string>
+    <string name="foods_and_prices_detail">Crea alimentos propios y ajusta lo que te cuestan.</string>
+    <string name="only_own">Solo los míos</string>
+    <string name="create_food">Crear alimento</string>
+    <string name="edit_food">Editar alimento</string>
+    <string name="own_food_detail">Propio · %1$s</string>
+    <string name="price">Precio</string>
+    <string name="price_error">Escribe un precio válido.</string>
+    <string name="reset_price">Restablecer</string>
+    <string name="category">Tipo</string>
+    <string name="origin">Origen</string>
+    <string name="place">Dónde se guarda</string>
+    <string name="delete_food">Borrar alimento</string>
+    <string name="delete_food_consequence">Lo que ya apuntaste en el diario se conserva.</string>
+    <string name="field_name">Nombre</string>
+    <string name="field_kcal">Calorías</string>
+    <string name="field_fiber">Fibra (opcional)</string>
+    <string name="field_price">Precio (opcional)</string>
+    <string name="field_piece">Peso de una pieza (opcional)</string>
+    <string name="error_required">Falta este dato.</string>
+    <string name="error_invalid">Escribe un número válido.</string>
+    <string name="error_macros">Proteínas, hidratos, grasas y fibra no pueden sumar más de 100 g.</string>
+    <string name="food_used_in_menu">Este alimento está en un menú tuyo, en la despensa o en la lista de la compra. Quítalo antes de ahí.</string>
+</resources>

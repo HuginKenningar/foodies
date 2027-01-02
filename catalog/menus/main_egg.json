@@ -1,0 +1,45 @@
+[
+  {"id": "tortilla-calabacin", "name": "Tortilla de calabacín", "slots": ["lunch", "dinner"], "minutes": 20,
+   "ingredients": {"huevo": 110, "calabacin": 160, "cebolla": 50, "barra-pan": 60, "aceite": 8, "sal": 1},
+   "steps": [
+     "Corta el calabacín y la cebolla en láminas finas.",
+     "Póchalos con aceite y sal 10 minutos, hasta que estén tiernos.",
+     "Mézclalos con los huevos batidos.",
+     "Cuaja la tortilla 3 minutos por cada lado y sirve con pan."]},
+  {"id": "revuelto-setas", "name": "Revuelto de setas y gambas", "slots": ["lunch", "dinner"], "minutes": 15,
+   "ingredients": {"huevo": 110, "setas": 100, "gambas": 60, "ajo": 4, "barra-pan": 60, "perejil": 3, "aceite": 8, "sal": 1},
+   "steps": [
+     "Saltea las setas troceadas con el ajo hasta que suelten el agua y se doren.",
+     "Añade las gambas y cocina 2 minutos.",
+     "Baja el fuego, echa los huevos batidos y remueve hasta que cuajen.",
+     "Termina con perejil y sirve con pan tostado."]},
+  {"id": "shakshuka", "name": "Huevos en salsa de tomate especiada", "slots": ["lunch", "dinner"], "minutes": 25,
+   "ingredients": {"huevo": 110, "tomate-triturado": 180, "pimiento-rojo": 70, "cebolla": 50, "barra-pan": 60, "comino": 0.5, "pimenton": 1, "aceite": 8, "sal": 1},
+   "steps": [
+     "Sofríe la cebolla y el pimiento en tiras 8 minutos.",
+     "Añade comino, pimentón y el tomate. Cocina 8 minutos, hasta que espese.",
+     "Haz huecos en la salsa y casca dentro los huevos.",
+     "Tapa y cocina 5 minutos, hasta que la clara esté cuajada. Sirve con pan."]},
+  {"id": "huevos-rotos", "name": "Huevos rotos con jamón", "slots": ["lunch", "dinner"], "minutes": 25,
+   "ingredients": {"huevo": 110, "patata": 220, "taquitos-jamon": 35, "aceite": 15, "pimenton": 1, "sal": 1},
+   "steps": [
+     "Pela las patatas y córtalas en láminas finas. Cuécelas 6 minutos en el microondas, tapadas.",
+     "Dóralas en la sartén con aceite 8 minutos.",
+     "Saltea el jamón un minuto en otra sartén.",
+     "Fríe los huevos, ponlos sobre las patatas con el jamón y rómpelos al servir."]},
+  {"id": "tortilla-patata", "name": "Tortilla de patata con ensalada", "slots": ["lunch", "dinner"], "minutes": 40,
+   "ingredients": {"huevo": 110, "patata": 220, "cebolla": 60, "tomate": 100, "lechuga": 60.0, "aceite": 15, "vinagre": 5, "sal": 1},
+   "steps": [
+     "Corta las patatas y la cebolla en láminas y fríelas a fuego suave 20 minutos.",
+     "Escúrrelas y mézclalas con los huevos batidos y sal. Deja reposar 5 minutos.",
+     "Cuaja la tortilla 4 minutos por cada lado.",
+     "Sirve con la lechuga y el tomate aliñados."]},
+  {"id": "quiche-puerros", "name": "Quiche de puerros", "slots": ["lunch"], "minutes": 50,
+   "ingredients": {"hojaldre": 65, "puerro": 120, "huevo": 55, "nata": 80, "queso-rallado": 35, "nuez-moscada": 0.1, "aceite": 8, "pimienta": 0.2, "sal": 1},
+   "steps": [
+     "Precalienta el horno a 190 °C.",
+     "Pocha los puerros en rodajas 12 minutos a fuego suave.",
+     "Forra un molde con el hojaldre y pínchalo.",
+     "Mezcla los huevos con la nata, el queso, la nuez moscada y los puerros. Vierte en el molde.",
+     "Hornea 30-35 minutos, hasta que esté cuajada y dorada."]}
+]
