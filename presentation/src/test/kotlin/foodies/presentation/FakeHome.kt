@@ -1,5 +1,6 @@
 package foodies.presentation
 
+import foodies.domain.food.FoodId
 import foodies.domain.household.DeviceId
 import foodies.domain.household.FamilyCode
 import foodies.domain.household.FamilyLink
@@ -18,6 +19,7 @@ import foodies.domain.pantry.PantryItem
 import foodies.domain.pantry.PantryRepository
 import foodies.domain.pantry.takenBy
 import foodies.domain.product.Barcode
+import foodies.domain.product.FoodLabel
 import foodies.domain.product.KnownProduct
 import foodies.domain.product.ProductCatalog
 import foodies.domain.product.ProductLookup
@@ -98,6 +100,12 @@ class FakeProductRepository : ProductRepository {
 
     override suspend fun remember(barcode: Barcode, product: KnownProduct) {
         known[barcode] = product
+    }
+
+    override suspend fun correct(food: FoodId, label: FoodLabel) {
+        known.replaceAll { _, product ->
+            if (product.food.id == food && product.label?.name == label.name) product.copy(label = label) else product
+        }
     }
 }
 

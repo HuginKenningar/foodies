@@ -59,4 +59,4 @@ androidComponents.onVariants(androidComponents.selector().withBuildType("release
 }
 
 configureAndroidKotlin()
-runSqliteOnDevelopmentMachine()
+runNativeLibrariesOnDevelopmentMachine()

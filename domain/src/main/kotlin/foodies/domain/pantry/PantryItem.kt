@@ -18,6 +18,8 @@ data class PantryItem(
     val expiresOn: LocalDate? = null,
     val label: FoodLabel? = null,
 ) {
+    val name: String get() = if (label == null) food.name else label.name
+
     val nutrition: Nutrition get() = if (label == null) food.nutrition else label.nutrition
 
     val isUsedUp: Boolean get() = amount.milligrams == 0L
@@ -30,5 +32,5 @@ fun List<PantryItem>.inOrder(today: LocalDate): List<PantryItem> = sortedWith(
     compareBy<PantryItem> { it.isUsedUp }
         .thenBy { !it.expiresSoon(today) }
         .then(compareBy(nullsLast()) { item -> item.expiresOn.takeIf { item.expiresSoon(today) } })
-        .thenBy { it.food.name.lowercase() },
+        .thenBy { it.name.lowercase() },
 )

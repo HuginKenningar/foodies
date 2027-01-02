@@ -97,7 +97,8 @@ private fun DayCard(day: DayAtHome, state: WeekState, viewModel: WeekViewModel) 
         day.meals.forEach { meal ->
             MealRow(meal, viewModel::select)
             state.ownAttendance(meal)?.let { own ->
-                FoodiesChip(stringResource(R.string.own_attendance), own.isHome, { viewModel.setOwnHome(meal.moment, !own.isHome) })
+                val text = stringResource(meal.moment.meal.slot.attendance.own)
+                FoodiesChip(text, own.isHome, { viewModel.setOwnHome(meal.moment, !own.isHome) })
             }
         }
     }

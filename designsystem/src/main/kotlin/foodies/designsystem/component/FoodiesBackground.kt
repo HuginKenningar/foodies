@@ -20,19 +20,16 @@ fun FoodiesBackground(modifier: Modifier = Modifier, content: @Composable BoxSco
             .fillMaxSize()
             .background(colors.background)
             .drawWithCache {
-                val radius = size.maxDimension * HALO_RADIUS
-                val top = halo(colors.halo, Offset(size.width, 0f), radius)
-                val bottom = halo(colors.accentHalo, Offset(0f, size.height), radius)
-                onDrawBehind {
-                    drawRect(top)
-                    drawRect(bottom)
-                }
+                val halos = listOf(
+                    halo(colors.halo, Offset(size.width * 0.88f, 0f), size.maxDimension * 0.5f),
+                    halo(colors.secondaryHalo, Offset(0f, size.height * 0.04f), size.maxDimension * 0.45f),
+                    halo(colors.accentHalo, Offset(size.width / 2, size.height), size.maxDimension * 0.4f),
+                )
+                onDrawBehind { halos.forEach { drawRect(it) } }
             },
         content = content,
     )
 }
-
-private const val HALO_RADIUS = 0.6f
 
 private fun halo(color: Color, center: Offset, radius: Float) =
     Brush.radialGradient(listOf(color, color.copy(alpha = 0f)), center, radius)

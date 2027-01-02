@@ -2,6 +2,7 @@ package foodies.presentation.home
 
 import foodies.domain.food.Amount
 import foodies.domain.food.FoodField
+import foodies.domain.food.MeasureUnit
 import foodies.domain.food.Nutrition
 import foodies.domain.product.Barcode
 import foodies.domain.product.FoodLabel
@@ -30,7 +31,7 @@ class ScanViewModelTest : ViewModelTest() {
     private val label = ProductLabel("Arroz Sample", pack = Amount.ofGrams(1000.0))
     private val eggLabel = FoodLabel("Huevos", egg.nutrition)
     private val catalog = FakeProductCatalog(ProductLookup.Found(label))
-    private val viewModel = ScanViewModel(products, catalog, FakeFoodRepository(rice, egg))
+    private val viewModel = ScanViewModel(products, catalog, FakeFoodRepository(rice, egg)) { "new" }
     private val step get() = viewModel.step.value
 
     private fun scan() {
@@ -38,27 +39,17 @@ class ScanViewModelTest : ViewModelTest() {
         viewModel.read(CODE)
     }
 
-    @Test
-    fun `AC-53-1 proposes the food and the pack of a new product`() {
-        scan()
-        val choosing = assertIs<ScanStep.Choosing>(step)
-        assertEquals(label, choosing.label)
-        assertEquals(listOf(rice), choosing.foods)
-        viewModel.choose(rice)
-        assertEquals(ScanStep.Ready(PantryItemEditor(rice, amount = "1000", barcode = barcode)), step)
-        viewModel.close()
-        assertNull(step)
-    }
+    private val editor get() = assertIs<ScanStep.Ready>(step).editor
 
     @Test
     fun `AC-53-2 opens a known product without asking the internet`() {
         products.known[barcode] = KnownProduct(egg, Amount.ofGrams(360.0), eggLabel)
         scan()
-        assertEquals(ScanStep.Ready(PantryItemEditor(egg, amount = "360", barcode = barcode, label = eggLabel)), step)
+        assertEquals(PantryItemEditor(egg, amount = "360", barcode = barcode, product = factsOf(egg, eggLabel)), editor)
+        assertEquals(eggLabel, editor.label)
         assertTrue(catalog.asked.isEmpty())
-        viewModel.correct(barcode)
-        assertIs<ScanStep.Choosing>(step)
-        assertEquals(listOf(barcode), catalog.asked)
+        viewModel.close()
+        assertNull(step)
     }
 
     @Test
@@ -67,23 +58,26 @@ class ScanViewModelTest : ViewModelTest() {
             catalog.answer = answer
             scan()
             val choosing = assertIs<ScanStep.Choosing>(step)
-            assertEquals(answer, choosing.lookup)
-            assertNull(choosing.label)
+            assertEquals(answer == ProductLookup.Unavailable, choosing.isOffline)
             assertTrue(choosing.foods.isEmpty())
             viewModel.search("hue")
             assertEquals("hue", assertIs<ScanStep.Choosing>(step).query)
             assertEquals(listOf(egg), assertIs<ScanStep.Choosing>(step).foods)
             viewModel.choose(egg)
-            assertEquals(ScanStep.Ready(PantryItemEditor(egg, barcode = barcode)), step)
+            assertEquals(PantryItemEditor(egg, barcode = barcode, product = blankFacts(egg)), editor)
+            scan()
+            viewModel.choose(egg.copy(source = null))
+            assertTrue(editor.isOwnFood)
         }
     }
 
     @Test
     fun `AC-53-4 offers to create the food`() {
+        catalog.answer = ProductLookup.Missing
         scan()
         viewModel.search("none")
         viewModel.search("")
-        assertEquals(listOf(rice), assertIs<ScanStep.Choosing>(step).foods)
+        assertEquals(listOf(rice, egg), assertIs<ScanStep.Choosing>(step).foods)
         viewModel.create()
         assertTrue(assertIs<ScanStep.Choosing>(step).isCreating)
     }
@@ -102,6 +96,7 @@ class ScanViewModelTest : ViewModelTest() {
         viewModel.changeText("123")
         viewModel.submit()
         assertEquals(ScanStep.Reading("123", isWrong = true), step)
+        catalog.answer = ProductLookup.Missing
         viewModel.changeText(CODE)
         viewModel.submit()
         assertIs<ScanStep.Choosing>(step)
@@ -121,27 +116,60 @@ class ScanViewModelTest : ViewModelTest() {
     }
 
     @Test
-    fun `AC-53-9 keeps the nutrition of the label`() {
+    fun `AC-53-9 asks for the label of a known food without one`() {
         val stock = food("stock", "Caldo").copy(source = "table")
-        val nutrients = listOf(FoodField.KCAL, FoodField.PROTEIN, FoodField.CARBS, FoodField.FAT).associateWith { 1.0 }
-        val facts = FoodLabel(label.name, Nutrition(1.0, 1.0, 1.0, 1.0, 0.0))
-        catalog.answer = ProductLookup.Found(label.copy(nutrients = nutrients))
-        val ready = ScanStep.Ready(PantryItemEditor(stock, amount = "1000", barcode = barcode, label = facts))
-        scan()
-        viewModel.choose(stock)
-        assertEquals(ready, step)
         products.known[barcode] = KnownProduct(stock, Amount.ofGrams(1000.0))
+        val nutrients = listOf(FoodField.KCAL, FoodField.PROTEIN, FoodField.CARBS, FoodField.FAT).associateWith { 1.0 }
+        catalog.answer = ProductLookup.Found(label.copy(nutrients = nutrients))
         scan()
-        assertEquals(ready, step)
-        catalog.answer = ProductLookup.Unavailable
+        assertEquals(FoodLabel(label.name, Nutrition(1.0, 1.0, 1.0, 1.0, 0.0)), editor.label)
+        assertEquals(stock, editor.food)
+        listOf(ProductLookup.Unavailable, ProductLookup.Found(label.copy(unit = MeasureUnit.MILLILITER))).forEach {
+            catalog.answer = it
+            scan()
+            assertEquals(blankFacts(stock), editor.product)
+            assertEquals(stock.nutrition, editor.nutrition)
+        }
+    }
+
+    @Test
+    fun `AC-53-2 opens a known product that is its own food`() {
+        val own = rice.copy(source = null)
+        products.known[barcode] = KnownProduct(own, Amount.ofGrams(50.0))
         scan()
-        assertEquals(ready.copy(ready.editor.copy(label = null)), step)
-        products.known[barcode] = KnownProduct(stock, Amount.ofGrams(1000.0), facts)
+        assertTrue(editor.isOwnFood)
+        assertEquals(own, editor.storedFood)
+        assertTrue(catalog.asked.isEmpty())
+    }
+
+    @Test
+    fun `AC-53-1 AC-53-4 opens the card of a new product`() {
+        catalog.answer = ProductLookup.Found(ProductLabel("Stevia", pack = Amount.ofGrams(50.0)))
         scan()
-        assertEquals(ready, step)
-        products.known[barcode] = KnownProduct(stock.copy(source = null), Amount.ofGrams(1000.0))
+        assertEquals(listOf("Stevia", "50", "new"), listOf(editor.name, editor.amount, editor.food.id.value))
+        assertTrue(editor.isOwnFood)
+        assertEquals(barcode, editor.barcode)
+        assertNull(editor.toItem())
+        catalog.answer = ProductLookup.Found(ProductLabel("Stevia"))
         scan()
-        assertNull(assertIs<ScanStep.Ready>(step).editor.label)
-        assertEquals(3, catalog.asked.size)
+        assertEquals("", editor.amount)
+    }
+
+    @Test
+    fun `AC-53-12 does not ask for the nutrition when only meals are used`() {
+        catalog.answer = ProductLookup.Found(ProductLabel("Stevia", pack = Amount.ofGrams(50.0)))
+        val simple = ScanViewModel(products, catalog, FakeFoodRepository(), skipsNutrition = true)
+        simple.start()
+        simple.read(CODE)
+        assertEquals("Stevia", assertIs<ScanStep.Ready>(simple.step.value).editor.toItem()?.name)
+    }
+
+    @Test
+    fun `AC-53-13 opens the card linked to the food of the same name`() {
+        scan()
+        assertEquals(rice, editor.food)
+        assertEquals("1000", editor.amount)
+        assertEquals("Arroz Sample", editor.name)
+        assertEquals("new", editor.keepApart().food.id.value)
     }
 }

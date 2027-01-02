@@ -49,10 +49,10 @@ fun FoodEditorScreen(state: FoodEditorState, viewModel: FoodEditorViewModel, onB
 
 @Composable
 internal fun FoodForm(state: FoodEditorState, viewModel: FoodEditorViewModel) {
-    FoodFields(listOf(FoodField.NAME), state, viewModel::change)
+    FoodFields(listOf(FoodField.NAME), state.draft, state.errors, viewModel::change)
     ChipGroup(MeasureUnit.entries, state.draft.unit, MeasureUnit::label, viewModel::chooseUnit)
-    if (LocalShowsNutrition.current) FoodFields(nutritionFields, state, viewModel::change)
-    FoodFields(listOf(FoodField.PRICE, FoodField.PIECE), state, viewModel::change)
+    if (LocalShowsNutrition.current) FoodFields(nutritionFields, state.draft, state.errors, viewModel::change)
+    FoodFields(listOf(FoodField.PRICE, FoodField.PIECE), state.draft, state.errors, viewModel::change)
     FoodClassification(state, viewModel)
     FoodiesButton(stringResource(R.string.save), viewModel::save, Modifier.fillMaxWidth())
     if (state.isUsedInMenu) ErrorNote(stringResource(R.string.food_used_in_menu))

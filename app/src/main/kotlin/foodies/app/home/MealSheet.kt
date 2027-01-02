@@ -31,7 +31,8 @@ private val ListHeight = 420.dp
 internal fun peopleText(meal: MealAtHome): String {
     val guests = if (meal.guests == 0) null else guestsText(meal.guests)
     val people = meal.eaters.map { it.name } + listOfNotNull(guests)
-    return if (people.isEmpty()) stringResource(R.string.nobody_home) else stringResource(R.string.eaters, people.joinToString())
+    val texts = meal.moment.meal.slot.attendance
+    return if (people.isEmpty()) stringResource(texts.nobody) else stringResource(texts.people, people.joinToString())
 }
 
 @Composable
@@ -69,10 +70,11 @@ fun MealSheet(state: WeekState, meal: MealAtHome, viewModel: WeekViewModel) {
 
 @Composable
 private fun People(meal: MealAtHome, viewModel: WeekViewModel) {
+    val texts = meal.moment.meal.slot.attendance
     meal.attendance.forEach { (member, isHome) ->
         FoodiesSwitchRow(
             title = member.name,
-            detail = stringResource(if (isHome) R.string.eats_here else R.string.eats_away),
+            detail = stringResource(if (isHome) texts.here else texts.away),
             isOn = isHome,
             onChange = { viewModel.setHome(member, it) },
         )

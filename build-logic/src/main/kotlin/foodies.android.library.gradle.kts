@@ -19,4 +19,4 @@ android {
 }
 
 configureAndroidKotlin()
-runSqliteOnDevelopmentMachine()
+runNativeLibrariesOnDevelopmentMachine()

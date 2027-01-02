@@ -83,6 +83,8 @@ class SharingJourneyTest {
         app.sees("Nadie", substring = true)
         app.tapBelow("Hoy", "Yo como en casa")
         app.doesNotSee("Nadie", substring = true)
+        app.tapBelow("Hoy", "Yo ceno en casa")
+        app.sees("Nadie cena en casa")
     }
 
     @Test

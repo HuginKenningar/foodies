@@ -1,9 +1,9 @@
 # Foodies: plan técnico
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.8
+- **Versión:** v0.9
 - **Fecha:** 2027-01-02
-- **Cumple:** `spec.md` v0.8
+- **Cumple:** `spec.md` v0.9
 
 Este documento dice **cómo** se cumple la spec. No añade requisitos: si al construir aparece una necesidad nueva, primero se cambia la spec. La lista de tareas se escribe después de aprobar los dos documentos.
 
@@ -147,13 +147,15 @@ Estilo definido dentro del propio proyecto, sin importar ningún paquete.
 
 | Elemento | Oscuro | Claro |
 |---|---|---|
-| Fondo | `#070D14` con halos azules y ámbar muy suaves | `#F0F5FB` |
-| Tarjeta | `#222D3A` al 62 %, borde claro al 10 % | `#FFFFFF` al 62 %, borde oscuro al 10 % |
+| Fondo | `#070D14` con tres halos: azul arriba a la derecha (28 %), azul grisáceo arriba a la izquierda (14 %) y ámbar abajo (12 %) | `#F0F5FB` con los mismos halos al 16, 15 y 20 % |
+| Tarjeta | `#222D3A` al 62 %, borde claro al 10 % y brillo blanco en diagonal desde la esquina (8 %) | `#FFFFFF` al 62 %, borde oscuro al 10 % y el mismo brillo (55 %) |
+| Botones principales y filtros elegidos | Degradado del color principal al secundario, con brillo blanco arriba (20 %) | Igual, con brillo al 12 % |
 | Texto | `#F0F5FB`, secundario `#9AAABC` | `#121B25`, secundario `#404E5E` |
 | Principal | `#59A2FC`, texto encima `#04070B` | `#0F64BF`, texto encima `#FFFFFF` |
 | Secundario y acento | `#6EA9C7` y `#ECC06E` | `#2F6E8C` y `#845F00` |
 | Éxito, aviso y error | `#40FD88`, `#FFD95D`, `#FF7C81` | `#006E33`, `#725B00`, `#B7002F` |
 
+- Los halos y los brillos llegan hasta donde el texto sigue siendo legible. La prueba de contraste los incluye.
 - Letra Plus Jakarta Sans (licencia OFL), incluida en la aplicación. Títulos en 600 y etiquetas en 500.
 - Esquinas: 10 dp en botones, 16 dp en tarjetas y 8 dp en el resto.
 - Iconos Material Symbols Rounded (licencia Apache 2.0), solo los que se usan.
@@ -189,12 +191,25 @@ La mezcla de cambios y el formato de los mensajes viven en `domain/household`, c
 
 La cámara lee el código en el propio móvil con CameraX y ZXing, sin guardar ni enviar imágenes. Se amplía al doble, porque muchas cámaras no enfocan a menos de 10 cm, se analiza a 1920 × 1080, tal como llega y girada 90°, porque con el móvil en vertical las barras llegan tumbadas, y se vuelve a enfocar el centro cada dos segundos. Se comprueba el dígito de control antes de buscar.
 
-1. Si el código ya está en `scanned_product`, se propone el alimento y la cantidad guardados, sin red.
+1. Si el código ya está en `scanned_product`, se abre la ficha guardada, sin red.
 2. Si no, `data/products` pide el producto a la API pública de Open Food Facts por HTTPS. Solo viajan el código y el nombre de la aplicación. La dirección IP la ve el servidor, como en cualquier conexión.
-3. Se proponen hasta tres alimentos del catálogo cuyo nombre aparece en el del producto. Así los menús siguen reconociendo lo que hay. También se puede buscar otro o crear uno nuevo con los datos de la etiqueta.
-4. Al guardar en la despensa se recuerda el código con su alimento y su cantidad.
+3. Se abre la ficha del producto con los datos de la etiqueta. No se pregunta qué alimento es.
+4. La aplicación lo relaciona sola con un alimento del catálogo si empieza por la misma palabra, usa la misma unidad y sus proteínas, hidratos y grasas se diferencian en 30 g o menos en total. Gana el que comparte más palabras y, si empatan, el de macros más cercanas. Sin macros, hace falta que el nombre del alimento esté entero. Si no hay ninguno, es un alimento propio. Se puede cambiar en la ficha.
+5. Las calorías cuadran si se diferencian de las que suman las macros en 25 kcal o en un 20 %, lo que sea mayor. Se prueban las kcal y después los kJ. Si nada cuadra, se avisa.
+6. Lo que falta en la etiqueta, o no es posible, se pide en la misma ficha. No se guarda un cero que nadie ha escrito.
+7. Si el producto no aparece o no hay conexión, se elige el alimento a mano.
+8. Al guardar se recuerda el código con su alimento, su cantidad y sus datos. Si se corrigen más tarde desde la despensa, también cambian los del código.
 
 Los datos de Open Food Facts no se incluyen en el repositorio. Se usan con licencia ODbL y se citan en la pantalla.
+
+### Tabla nutricional del envase
+
+`data/label` lee la foto en el móvil con dos modelos abiertos de PaddleOCR (Apache 2.0) y ONNX Runtime (MIT): uno encuentra los renglones y otro lee sus letras. Ocupan unos 10 MB, más el motor. `domain/label` busca en los renglones, ya enderezados, las filas de grasas, hidratos, proteínas y fibra, y la columna de 100 g. Hacen falta al menos tres datos para darla por leída.
+
+- ML Kit se descarta porque envía estadísticas de uso a Google.
+- ONNX Runtime se queda en la 1.23.2. Las versiones 1.30 a 1.32 para Android incluyen telemetría. `packageCheck` solo admite esta.
+- El APK incluye solo móviles ARM (`arm64-v8a` y `armeabi-v7a`), con las bibliotecas comprimidas, para que ocupe menos.
+- Las pruebas usan el motor y los modelos reales en el ordenador, con una tabla dibujada.
 
 ## 9. Pruebas
 
@@ -294,3 +309,4 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | v0.6 | 2027-01-02 | Menús para superávit, reparto entre varios platos y proteína en polvo |
 | v0.7 | 2027-01-02 | Despensa, compra y platos compartidos, tamaño de ración, datos de la etiqueta y enfoque |
 | v0.8 | 2027-01-02 | El escáner prueba la imagen girada y con más resolución |
+| v0.9 | 2027-01-02 | Ficha del producto escaneado, comprobación de las calorías y lectura de la tabla del envase (§8 bis). Degradados de la referencia visual (§7) |

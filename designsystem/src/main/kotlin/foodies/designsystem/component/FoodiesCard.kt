@@ -1,6 +1,5 @@
 package foodies.designsystem.component
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,6 +12,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import foodies.designsystem.theme.CardShape
 import foodies.designsystem.theme.FoodiesTheme
+import foodies.designsystem.theme.cardFill
 
 @Composable
 fun FoodiesCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
@@ -21,7 +21,7 @@ fun FoodiesCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.
         modifier = modifier
             .fillMaxWidth()
             .clip(CardShape)
-            .background(colors.card)
+            .cardFill(colors, CardShape)
             .border(1.dp, colors.cardBorder, CardShape)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),

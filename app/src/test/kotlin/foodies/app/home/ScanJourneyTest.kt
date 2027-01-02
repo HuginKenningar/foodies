@@ -68,7 +68,7 @@ class ScanJourneyTest {
     }
 
     @Test
-    fun `AC-53-1 AC-53-2 AC-53-6 AC-53-8 adds a product and recognises it later`() {
+    fun `AC-53-1 AC-53-2 AC-53-6 AC-53-8 AC-53-13 adds a product and recognises it later`() {
         found("Arroz redondo Sample", grams = 1000.0)
         openPantry()
         app.tap("Escanear un producto")
@@ -81,16 +81,19 @@ class ScanJourneyTest {
         app.sees("Ese número no es un código válido", substring = true)
         app.write("Número del código de barras", "3017620422003")
         app.tap("Buscar producto")
-        app.sees("He leído «Arroz redondo Sample»", substring = true)
+        app.sees("Arroz redondo Sample")
+        app.sees("En los menús y la compra cuenta como «Arroz redondo».")
         app.sees("Datos de Open Food Facts", substring = true)
-        app.tap("Arroz redondo")
         app.tap("Guardar")
         app.sees("1000", substring = true)
         answer = ProductLookup.Unavailable
         scan("3017620422003")
         app.sees("1000")
-        app.tap("No es este alimento")
-        app.sees("No he podido consultar Open Food Facts", substring = true)
+        app.tap("Cambiar el alimento")
+        app.sees("¿Como qué alimento cuenta?")
+        app.write("Buscar alimento", "arroz integral")
+        app.tap("Arroz integral")
+        app.sees("En los menús y la compra cuenta como «Arroz integral».")
     }
 
     @Test
@@ -101,8 +104,12 @@ class ScanJourneyTest {
         app.write("Buscar alimento", "arroz redondo")
         app.tap("Arroz redondo")
         app.write("Cantidad", "500")
+        app.sees("Datos de referencia de «Arroz redondo»", substring = true)
         app.tap("Guardar")
         app.sees("500", substring = true)
+        answer = ProductLookup.Unavailable
+        scan("3017620422003")
+        app.sees("No he podido consultar Open Food Facts", substring = true)
     }
 
     @Test
@@ -112,21 +119,6 @@ class ScanJourneyTest {
         app.sees("Buscando el producto…")
         gate.complete(Unit)
         app.sees("Este producto no aparece", substring = true)
-    }
-
-    @Test
-    fun `AC-53-4 creates the food of the label`() {
-        val nutrients = mapOf(
-            FoodField.KCAL to 120.0, FoodField.PROTEIN to 5.0, FoodField.CARBS to 20.0, FoodField.FAT to 2.0,
-        )
-        found("Zumbalina", grams = 250.0, nutrients = nutrients)
-        openPantry()
-        scan("96385074")
-        app.tap("No está: crear alimento")
-        app.tap("Guardar")
-        app.write("Cantidad", "200")
-        app.tap("Guardar")
-        app.sees("Zumbalina")
     }
 
     @Test
@@ -146,7 +138,6 @@ class ScanJourneyTest {
         found("Arroz redondo Sample", grams = 1000.0, nutrients = nutrients)
         openPantry()
         scan("3017620422003")
-        app.tap("Arroz", substring = true)
         app.sees("Por 100 g: 345 kcal · 6,5 g prot. · 77 g hidr. · 0,8 g grasa")
         app.sees("En total: 3.450 kcal", substring = true)
         app.sees("Datos de la etiqueta de «Arroz redondo Sample».")
@@ -160,5 +151,27 @@ class ScanJourneyTest {
         app.sees("aleja el móvil", substring = true)
         compose.mainClock.advanceTimeBy(5_000)
         app.sees("Número del código de barras")
+    }
+
+    @Test
+    fun `AC-53-3 AC-53-15 creates by hand a product that is missing`() {
+        openPantry()
+        scan("96385074")
+        app.tap("No está: crear alimento")
+        app.write("Nombre", "Zumbalina")
+        listOf("Calorías", "Proteínas", "Hidratos", "Grasas").forEach { app.write(it, "1") }
+        app.tap("Guardar")
+        app.sees("cuenta como un alimento propio", substring = true)
+        app.tap("Corregir los datos")
+        app.write("Calorías", "12")
+        app.sees("Por 100 g: 12 kcal", substring = true)
+    }
+
+    @Test
+    fun `AC-53-12 explains that the amount is unknown`() {
+        answer = ProductLookup.Found(ProductLabel("Arroz redondo"))
+        openPantry()
+        scan("96385074")
+        app.sees("No sé cuánto trae el envase", substring = true)
     }
 }

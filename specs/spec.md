@@ -1,7 +1,7 @@
 # Foodies: especificación
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.8
+- **Versión:** v0.9
 - **Fecha:** 2027-01-02
 - **Prefijo:** `FOOD`
 
@@ -262,17 +262,28 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 - **AC-35.2** MIENTRAS se use la dieta, el sistema DEBERÁ mostrar en la ficha de cada alimento de la despensa sus calorías y macros por 100 g o 100 ml, y las de la cantidad guardada.
 
 **FOOD-R-53.** El sistema DEBERÁ permitir añadir productos a la despensa leyendo su código de barras con la cámara.
-- **AC-53.1** CUANDO se lea un código que el móvil no conoce, el sistema DEBERÁ buscarlo en Open Food Facts y proponer a qué alimento de la aplicación corresponde y la cantidad del envase, para confirmar antes de guardar.
-- **AC-53.2** CUANDO se lea un código ya guardado, el sistema DEBERÁ proponer el mismo alimento y cantidad sin usar internet. Solo vuelve a consultarlo si faltan los datos de la etiqueta, y si no hay respuesta sigue igual.
+- **AC-53.1** CUANDO se lea un código que el móvil no conoce, el sistema DEBERÁ buscarlo en Open Food Facts y abrir directamente la ficha del producto, con su nombre, calorías, macros y cantidad del envase, para confirmar antes de guardar.
+- **AC-53.2** CUANDO se lea un código ya guardado, el sistema DEBERÁ abrir la misma ficha, con sus datos corregidos y su cantidad, sin usar internet. Solo vuelve a consultarlo si faltan los datos de la etiqueta, y si no hay respuesta sigue igual.
 - **AC-53.3** SI no hay conexión o el producto no aparece, ENTONCES el sistema DEBERÁ explicarlo, permitir elegir el alimento a mano y recordarlo para ese código.
-- **AC-53.4** CUANDO el producto no corresponda a ningún alimento de la aplicación, el sistema DEBERÁ permitir crearlo con los datos de su etiqueta ya rellenos.
+- **AC-53.4** CUANDO el producto no corresponda a ningún alimento de la aplicación, el sistema DEBERÁ guardarlo como alimento nuevo con los datos de su etiqueta, sin pedir que se busque.
 - **AC-53.5** El sistema DEBERÁ enviar a Open Food Facts solo el código de barras, y solo al leerlo, y decirlo en la pantalla.
 - **AC-53.6** SI no se da permiso de cámara, ENTONCES el sistema DEBERÁ permitir escribir el número del código.
 - **AC-53.7** SI el número leído o escrito no es un código válido, ENTONCES el sistema NO DEBERÁ buscarlo.
 - **AC-53.9** CUANDO la etiqueta del producto leído tenga calorías y macros, el sistema DEBERÁ guardarlas con él en la despensa y mostrarlas en lugar de las del alimento genérico, diciendo de dónde salen. El producto sigue contando como ese alimento en los menús y en la compra.
 - **AC-53.10** El sistema DEBERÁ enfocar el código de forma continua, ampliar la imagen para leerlo desde una distancia que la cámara pueda enfocar, y explicar cómo colocarlo.
 - **AC-53.11** El sistema DEBERÁ leer el código con el móvil en vertical o en horizontal, y con el producto derecho, tumbado o del revés.
+- **AC-53.12** SI a la etiqueta le faltan calorías, macros o cantidad, ENTONCES el sistema DEBERÁ abrir igualmente la ficha, decir qué falta y permitir escribirlo.
+- **AC-53.13** CUANDO el producto empiece por el mismo nombre que un alimento de la aplicación y sus macros se parezcan, el sistema DEBERÁ contarlo por sí solo como ese alimento en los menús y en la compra, decirlo en la ficha y permitir cambiarlo.
+- **AC-53.14** SI las calorías de la etiqueta no cuadran con sus macros, ENTONCES el sistema DEBERÁ usar los kilojulios cuando estos sí cuadren, y si no, avisar y ofrecer las calorías que suman las macros.
+- **AC-53.15** El sistema DEBERÁ permitir corregir las calorías y las macros en la ficha, también después de guardarla, y recordarlas para ese código.
 - **AC-53.8** El sistema DEBERÁ citar Open Food Facts, con enlace y licencia, junto a sus datos.
+
+**FOOD-R-62.** El sistema DEBERÁ permitir rellenar la ficha de un producto con una foto de la tabla nutricional de su envase.
+- **AC-62.1** CUANDO se haga una foto de la tabla, el sistema DEBERÁ leer sus calorías y macros y ponerlas en la ficha, para revisarlas antes de guardar.
+- **AC-62.2** CUANDO la tabla tenga varias columnas, el sistema DEBERÁ usar la de 100 g o 100 ml.
+- **AC-62.3** El sistema DEBERÁ leer la foto en el propio móvil, sin enviarla ni guardarla, y decirlo en la pantalla.
+- **AC-62.4** SI no se encuentra la tabla en la foto, ENTONCES el sistema DEBERÁ decirlo, conservar los datos de la ficha y permitir repetirla.
+- **AC-62.5** SI no se da permiso de cámara, ENTONCES el sistema DEBERÁ permitir escribir los datos.
 
 **FOOD-R-36.** El sistema DEBERÁ mostrar qué menús se pueden cocinar con lo que hay y cuáles casi, con lo que les falta.
 - **AC-36.1** CUANDO falten como máximo dos ingredientes, el sistema DEBERÁ mostrar el menú como «Casi» y nombrarlos.
@@ -350,7 +361,7 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 - **AC-52.1** CUANDO se cree una familia o se una un móvil, el sistema DEBERÁ preguntar el nombre de quien lo usa, dejando elegir a alguien ya apuntado o escribir uno nuevo.
 - **AC-52.7** MIENTRAS un móvil esté unido sin nombre, también tras actualizar la aplicación, el sistema DEBERÁ pedirlo al abrir «Casa».
 - **AC-52.8** SI se escribe el nombre de alguien ya apuntado, ENTONCES el sistema DEBERÁ usar a esa persona sin duplicarla.
-- **AC-52.9** El sistema DEBERÁ mostrar en «Familia» el nombre de la persona de cada móvil conectado, y en «Semana» un botón en cada comida de hoy en adelante para que quien usa el móvil marque si come en casa.
+- **AC-52.9** El sistema DEBERÁ mostrar en «Familia» el nombre de la persona de cada móvil conectado, y en «Semana» un botón en cada comida de hoy en adelante para que quien usa el móvil marque si come en casa. Dirá «Yo como en casa» en la comida y «Yo ceno en casa» en la cena, y los demás textos de la cena hablarán de cenar.
 - **AC-52.2** SI un móvil no tiene el código de la familia, ENTONCES el sistema NO DEBERÁ enviarle ni aceptarle ningún dato, aunque esté en el mismo wifi.
 - **AC-52.3** El sistema DEBERÁ cifrar todo lo que envía entre móviles.
 - **AC-52.4** CUANDO se cambie el código, el sistema DEBERÁ dejar de sincronizar con los móviles que tengan el anterior.
@@ -469,3 +480,4 @@ Cada recorrido tendrá al menos una prueba de integración de principio a fin.
 | v0.6 | 2027-01-02 | Menús para superávit y varios platos en la misma comida, pedidos por Hugin: se añaden R-58, R-59 y S-12, y cambian R-30 y R-33. Proteína en polvo en el catálogo: AC-27.3 |
 | v0.7 | 2027-01-02 | Tras la prueba de Hugin con dos móviles: nombre obligatorio al unirse (R-52), despensa, compra y platos compartidos (R-60, cambia AC-41.5), tamaño de ración (R-61), calorías en la despensa (AC-35.2, AC-53.9) y enfoque del escáner (AC-53.10) |
 | v0.8 | 2027-01-02 | El escáner lee el código en cualquier posición (AC-53.11), tras la prueba en un móvil real |
+| v0.9 | 2027-01-02 | Al escanear se abre directamente la ficha del producto (AC-53.1, AC-53.4, AC-53.12, AC-53.13), con las calorías comprobadas (AC-53.14), corregible (AC-53.15) y con lectura de la tabla del envase (R-62), elegida por Hugin. Los textos de la cena hablan de cenar (AC-52.9) |

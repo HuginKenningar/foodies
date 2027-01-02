@@ -8,6 +8,12 @@
     <string name="previous_week">Semana anterior</string>
     <string name="next_week">Semana siguiente</string>
     <string name="meal_with_dish">%1$s: %2$s</string>
+    <string name="nobody_dines">Nadie cena en casa</string>
+    <string name="diners">Cenan: %1$s</string>
+    <string name="dines_here">Cena en casa</string>
+    <string name="dines_away">No cena en casa</string>
+    <string name="choose_diners">Toca a quien cene este plato.</string>
+    <string name="own_dinner">Yo ceno en casa</string>
     <string name="nobody_home">Nadie come en casa</string>
     <string name="eaters">Comen: %1$s</string>
     <string name="eats_here">Come en casa</string>
@@ -53,6 +59,7 @@
     <string name="nutrition_total">En total</string>
     <string name="precise_macros">%1$s g prot. · %2$s g hidr. · %3$s g grasa</string>
     <string name="nutrition_from_label">Datos de la etiqueta de «%1$s».</string>
+    <string name="nutrition_from_own_food">Datos de «%1$s», de tus alimentos.</string>
     <string name="nutrition_from_food">Datos de referencia de «%1$s». Si escaneas el producto, verás los de su etiqueta.</string>
     <string name="add_own_ration">Añadir mi ración al diario</string>
     <string name="ration_recorded">Tu ración ya está en el diario.</string>
@@ -73,7 +80,7 @@
     <string name="almost_ready">Casi: te faltan uno o dos ingredientes</string>
     <string name="nothing_ready">Con lo que hay en la despensa no sale ningún menú completo.</string>
     <string name="missing_ingredients">Falta: %1$s</string>
-    <string name="empty_family">Añade a las personas que comen en casa para saber quién come cada día.</string>
+    <string name="empty_family">Añade a las personas de casa para saber quién come y quién cena cada día.</string>
     <string name="add_member">Añadir persona</string>
     <string name="edit_member">Editar persona</string>
     <string name="delete_member">Quitar persona</string>
@@ -81,7 +88,7 @@
     <string name="member_name">Nombre</string>
     <string name="eats_everything">Come de todo</string>
     <string name="eats_fish">Pescado, sin carne</string>
-    <string name="usual_meals">Suele comer en casa</string>
-    <string name="usual_meals_count">Come en casa %1$d de 14 veces por semana</string>
+    <string name="usual_meals">Suele comer o cenar en casa</string>
+    <string name="usual_meals_count">Come o cena en casa %1$d de 14 veces por semana</string>
     <string name="day_and_meal">%1$s, %2$s</string>
 </resources>

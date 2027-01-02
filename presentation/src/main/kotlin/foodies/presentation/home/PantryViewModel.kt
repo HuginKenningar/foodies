@@ -2,19 +2,13 @@ package foodies.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import foodies.domain.food.Amount
 import foodies.domain.food.Food
 import foodies.domain.food.FoodRepository
-import foodies.domain.food.Nutrition
 import foodies.domain.food.SearchIndex
-import foodies.domain.food.StoragePlace
 import foodies.domain.food.toText
-import foodies.domain.pantry.NEW_ITEM_ID
 import foodies.domain.pantry.PantryItem
 import foodies.domain.pantry.PantryRepository
 import foodies.domain.pantry.inOrder
-import foodies.domain.product.Barcode
-import foodies.domain.product.FoodLabel
 import foodies.domain.product.KnownProduct
 import foodies.domain.product.ProductRepository
 import foodies.presentation.common.toState
@@ -26,24 +20,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-data class PantryItemEditor(
-    val food: Food,
-    val id: Long = NEW_ITEM_ID,
-    val amount: String = "",
-    val place: StoragePlace = food.place,
-    val expiresOn: LocalDate? = null,
-    val barcode: Barcode? = null,
-    val label: FoodLabel? = null,
-) {
-    val nutrition: Nutrition get() = if (label == null) food.nutrition else label.nutrition
-
-    val total: Nutrition? get() = Amount.parse(amount)?.let(nutrition::forAmount)
-
-    val isNew: Boolean get() = id == NEW_ITEM_ID
-
-    fun toItem(): PantryItem? = Amount.parse(amount)?.let { PantryItem(id, food, it, place, expiresOn, label) }
-}
-
 data class PantryState(
     val today: LocalDate,
     val items: List<PantryItem> = emptyList(),
@@ -54,7 +30,7 @@ data class PantryState(
 
 class PantryViewModel(
     private val pantry: PantryRepository,
-    foods: FoodRepository,
+    private val foods: FoodRepository,
     private val products: ProductRepository,
     private val today: LocalDate = LocalDate.now(),
 ) : ViewModel() {
@@ -67,26 +43,39 @@ class PantryViewModel(
 
     fun search(query: String) = input.update { it.copy(query = query) }
 
-    fun add(food: Food) = open(PantryItemEditor(food))
+    fun choose(food: Food) = input.update {
+        it.copy(query = null, editor = if (it.editor == null) PantryItemEditor(food) else it.editor.countAs(food))
+    }
 
     fun open(editor: PantryItemEditor) = input.update { it.copy(query = null, editor = editor) }
 
     fun edit(item: PantryItem) = input.update {
         val amount = if (item.isUsedUp) "" else item.amount.toText()
-        it.copy(editor = PantryItemEditor(item.food, item.id, amount, item.place, item.expiresOn, label = item.label))
+        val editor = PantryItemEditor(
+            food = item.food,
+            id = item.id,
+            amount = amount,
+            place = item.place,
+            expiresOn = item.expiresOn,
+            product = factsOf(item.food, item.label),
+        )
+        it.copy(editor = editor)
     }
 
     fun change(change: PantryItemEditor.() -> PantryItemEditor) =
         input.update { it.copy(editor = it.editor?.change()) }
 
-    fun close() = input.update { it.copy(query = null, editor = null) }
+    fun close() = input.update { it.copy(query = null, editor = if (it.query == null) null else it.editor) }
 
     fun save() {
         val editor = input.value.editor ?: return
         val item = editor.toItem() ?: return
+        val label = item.label
         viewModelScope.launch {
+            if (editor.isOwnFood) foods.saveCustom(item.food)
             pantry.save(item)
             if (editor.barcode != null) products.remember(editor.barcode, KnownProduct(item.food, item.amount, item.label))
+            if (!editor.isNew && label != null) products.correct(item.food.id, label)
         }
         close()
     }

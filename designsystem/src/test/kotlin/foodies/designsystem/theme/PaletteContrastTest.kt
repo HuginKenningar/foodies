@@ -9,6 +9,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 private const val MINIMUM_CONTRAST = 4.5
+private const val SHEEN_AT_TEXT = 0.83f
 
 @RunWith(RobolectricTestRunner::class)
 class PaletteContrastTest {
@@ -22,9 +23,11 @@ class PaletteContrastTest {
             background,
             halo.compositeOver(background),
             accentHalo.compositeOver(background),
-            accentHalo.compositeOver(halo.compositeOver(background)),
+            secondaryHalo.compositeOver(background),
         )
-        bases + bases.map(card::compositeOver) + sheet
+        val cards = bases.map(card::compositeOver)
+        val shiningCard = sheen.copy(alpha = sheen.alpha * SHEEN_AT_TEXT).compositeOver(card.compositeOver(secondaryHalo.compositeOver(background)))
+        bases + cards + shiningCard + sheet
     }
 
     private fun foregrounds(palette: Palette) = with(palette) {
@@ -40,7 +43,11 @@ class PaletteContrastTest {
                     assertTrue(contrast >= MINIMUM_CONTRAST, "$color on $surface is $contrast")
                 }
             }
-            assertTrue(contrast(palette.onPrimary, palette.primary) >= MINIMUM_CONTRAST)
+            for (fill in listOf(palette.primary, palette.secondary)) {
+                val shining = palette.shine.copy(alpha = palette.shine.alpha / 2).compositeOver(fill)
+                assertTrue(contrast(palette.onPrimary, fill) >= MINIMUM_CONTRAST)
+                assertTrue(contrast(palette.onPrimary, shining) >= MINIMUM_CONTRAST, "$fill")
+            }
         }
     }
 }

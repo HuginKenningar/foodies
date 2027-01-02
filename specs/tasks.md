@@ -2,7 +2,7 @@
 
 - **Estado:** PREPARADA
 - **Fecha:** 2027-01-01
-- **Cumple:** `spec.md` v0.8 y `plan.md` v0.8
+- **Cumple:** `spec.md` v0.9 y `plan.md` v0.9
 
 ## 1. Reglas
 
@@ -486,6 +486,36 @@ Semana, familia, sincronización por wifi y despensa.
   - Resultado: `domain/household`, `data/database`, `presentation/home`, `app/home`
   - Comprobación: Unitarias, mutación, migración y S-12
   - Depende de: T-80
+- [x] `FOOD-T-89` Abrir directamente la ficha del producto escaneado.
+  - Hecha: 2027-01-02
+  - Cumple: AC-53.1, AC-53.2, AC-53.4, AC-53.12, AC-53.13, AC-53.15; plan §8 bis
+  - Resultado: `domain/product`, `presentation/home`, `app/home`
+  - Comprobación: Unitarias, mutación e interfaz
+  - Depende de: T-85, B-04
+- [x] `FOOD-B-06` Faltan los degradados de la referencia visual en tarjetas, botones y fondo.
+  - Hecha: 2027-01-02
+  - Cumple: AC-49.1; FOOD-D-08, plan §7
+  - Resultado: `designsystem`
+  - Comprobación: Contraste e interfaz
+  - Depende de: Ninguna
+- [x] `FOOD-T-91` Textos de cenar en casa.
+  - Hecha: 2027-01-02
+  - Cumple: AC-52.9
+  - Resultado: `app/home`
+  - Comprobación: Interfaz
+  - Depende de: Ninguna
+- [x] `FOOD-B-05` Las calorías de Open Food Facts salen aunque no cuadren con las macros.
+  - Hecha: 2027-01-02
+  - Cumple: AC-53.14; plan §8 bis
+  - Resultado: `domain/food`, `data/products`, `app/home`
+  - Comprobación: Unitarias e interfaz
+  - Depende de: T-85
+- [x] `FOOD-T-90` Leer la tabla nutricional del envase con una foto.
+  - Hecha: 2027-01-02
+  - Cumple: R-62; plan §8 bis
+  - Resultado: `domain/label`, `data/label`, `presentation/home`, `app/scan`, `app/home`
+  - Comprobación: Unitarias, mutación, integración e interfaz. Falta un móvil real
+  - Depende de: T-89
 - [x] `FOOD-B-04` El escáner no lee los códigos de barras con el móvil en vertical.
   - Hecha: 2027-01-02
   - Cumple: AC-53.11; plan §8 bis
@@ -614,3 +644,4 @@ Primera versión instalable desde el repositorio.
 | v0.5 | 2027-01-02 | Menús para superávit (T-81 y T-82), varios platos en la misma comida (T-83) y proteína en polvo (T-84), de la spec v0.6 |
 | v0.6 | 2027-01-02 | Lo visto en la prueba con dos móviles (spec v0.7): B-02, B-03 y T-85 a T-88 |
 | v0.7 | 2027-01-02 | El escáner no lee en vertical (spec v0.8): B-04 |
+| v0.8 | 2027-01-02 | Ficha del producto escaneado (spec v0.9): T-89 a T-91, B-05 y B-06 |

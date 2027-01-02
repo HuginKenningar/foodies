@@ -17,7 +17,7 @@ import foodies.presentation.profile.FoodEditorViewModel
 internal fun ProductFoodForm(step: ScanStep.Choosing, foods: FoodRepository, onCreate: (Food) -> Unit) {
     val skipsNutrition = !LocalShowsNutrition.current
     val editor = viewModel(key = step.barcode.digits) {
-        FoodEditorViewModel(foods, null, step.label?.toDraft() ?: FoodDraft(), skipsNutrition)
+        FoodEditorViewModel(foods, null, FoodDraft(), skipsNutrition)
     }
     val state by editor.state.collectAsStateWithLifecycle()
     LaunchedEffect(state.saved) { state.saved?.let(onCreate) }

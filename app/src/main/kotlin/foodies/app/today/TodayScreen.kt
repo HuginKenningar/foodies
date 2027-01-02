@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
@@ -27,6 +28,7 @@ import foodies.app.R
 import foodies.designsystem.icon.FoodiesIcon
 import foodies.designsystem.theme.ButtonShape
 import foodies.designsystem.theme.FoodiesTheme
+import foodies.designsystem.theme.primaryFill
 import foodies.domain.diary.DiaryEntry
 import foodies.domain.diary.MealSlot
 import foodies.domain.exercise.ExerciseEntry
@@ -76,9 +78,11 @@ fun TodayScreen(state: TodayState, viewModel: TodayViewModel, actions: TodayActi
 private fun AddButton(onClick: () -> Unit) {
     ExtendedFloatingActionButton(
         onClick = onClick,
+        modifier = Modifier.primaryFill(FoodiesTheme.colors, ButtonShape),
         shape = ButtonShape,
-        containerColor = FoodiesTheme.colors.primary,
+        containerColor = Color.Transparent,
         contentColor = FoodiesTheme.colors.onPrimary,
+        elevation = FloatingActionButtonDefaults.loweredElevation(0.dp, 0.dp, 0.dp, 0.dp),
     ) {
         Icon(painterResource(FoodiesIcon.ADD.drawable), contentDescription = null)
         Text(stringResource(R.string.add), Modifier.padding(start = 8.dp))

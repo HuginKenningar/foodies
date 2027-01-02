@@ -2,18 +2,18 @@ package foodies.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import foodies.domain.food.Amount
 import foodies.domain.food.Food
+import foodies.domain.food.FoodId
 import foodies.domain.food.FoodRepository
 import foodies.domain.food.SearchIndex
 import foodies.domain.food.toText
 import foodies.domain.product.Barcode
-import foodies.domain.product.FoodLabel
 import foodies.domain.product.ProductCatalog
 import foodies.domain.product.ProductLabel
 import foodies.domain.product.ProductLookup
 import foodies.domain.product.ProductRepository
-import foodies.domain.product.suggestFoods
+import foodies.domain.product.sameFood
+import java.util.UUID
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,13 +28,11 @@ sealed interface ScanStep {
 
     data class Choosing(
         val barcode: Barcode,
-        val lookup: ProductLookup,
+        val isOffline: Boolean,
         val foods: List<Food>,
         val query: String = "",
         val isCreating: Boolean = false,
-    ) : ScanStep {
-        val label: ProductLabel? get() = (lookup as? ProductLookup.Found)?.label
-    }
+    ) : ScanStep
 
     data class Ready(val editor: PantryItemEditor) : ScanStep
 }
@@ -43,6 +41,8 @@ class ScanViewModel(
     private val products: ProductRepository,
     private val catalog: ProductCatalog,
     private val foods: FoodRepository,
+    private val skipsNutrition: Boolean = false,
+    private val newId: () -> String = { UUID.randomUUID().toString() },
 ) : ViewModel() {
     private val mutableStep = MutableStateFlow<ScanStep?>(null)
     private var searching: Job = Job()
@@ -71,17 +71,16 @@ class ScanViewModel(
         searching.cancel()
         mutableStep.value = choosing.copy(query = query)
         searching = viewModelScope.launch {
-            mutableStep.value = choosing.copy(query = query, foods = matches(query, choosing.label))
+            mutableStep.value = choosing.copy(query = query, foods = matches(query))
         }
     }
 
     fun create() = onChoosing { mutableStep.value = it.copy(isCreating = true) }
 
     fun choose(food: Food) = onChoosing { choosing ->
-        prepare(food, choosing.label?.packFor(food), choosing.barcode, choosing.label?.factsFor(food))
+        val facts = factsOf(food, null) ?: blankFacts(food)
+        mutableStep.value = ScanStep.Ready(PantryItemEditor(food, barcode = choosing.barcode, product = facts))
     }
-
-    fun correct(barcode: Barcode) = searchFor { ask(barcode) }
 
     fun close() {
         searching.cancel()
@@ -91,9 +90,11 @@ class ScanViewModel(
     private fun lookUp(barcode: Barcode) = searchFor {
         val known = products.find(barcode)
         if (known == null) {
-            ask(barcode)
+            propose(barcode)
         } else {
-            prepare(known.food, known.pack, barcode, known.label ?: askLabel(known.food, barcode))
+            val facts = factsOf(known.food, known.label) ?: askFacts(known.food, barcode)
+            val editor = PantryItemEditor(known.food, amount = known.pack.toText(), barcode = barcode, product = facts)
+            mutableStep.value = ScanStep.Ready(editor)
         }
     }
 
@@ -102,26 +103,35 @@ class ScanViewModel(
         searching = viewModelScope.launch { search() }
     }
 
-    private suspend fun ask(barcode: Barcode) {
+    private suspend fun propose(barcode: Barcode) {
         val lookup = catalog.find(barcode)
-        val choosing = ScanStep.Choosing(barcode, lookup, emptyList())
-        mutableStep.value = choosing.copy(foods = matches("", choosing.label))
+        mutableStep.value = if (lookup is ProductLookup.Found) {
+            ScanStep.Ready(editorOf(lookup.label, barcode))
+        } else {
+            ScanStep.Choosing(barcode, isOffline = lookup == ProductLookup.Unavailable, foods = emptyList())
+        }
     }
 
-    private suspend fun askLabel(food: Food, barcode: Barcode): FoodLabel? {
-        val answer = if (food.isCustom) ProductLookup.Missing else catalog.find(barcode)
-        return if (answer is ProductLookup.Found) answer.label.factsFor(food) else null
+    private suspend fun editorOf(label: ProductLabel, barcode: Barcode): PantryItemEditor {
+        val ownId = FoodId(newId())
+        val draft = label.toDraft().copy(skipsNutrition = skipsNutrition)
+        val own = PantryItemEditor(
+            food = draft.toPartialFood(ownId),
+            amount = label.pack?.toText().orEmpty(),
+            barcode = barcode,
+            product = ProductFacts(draft, ownId, isOwnFood = true),
+        )
+        val same = sameFood(label, foods.foods.first())
+        return if (same == null) own else own.countAs(same)
     }
 
-    private suspend fun matches(query: String, label: ProductLabel?): List<Food> {
-        val all = foods.foods.first()
-        return if (query.isBlank()) suggestFoods(label?.name.orEmpty(), all) else SearchIndex(all, Food::name).find(query)
+    private suspend fun askFacts(food: Food, barcode: Barcode): ProductFacts {
+        val answer = catalog.find(barcode)
+        val isUseful = answer is ProductLookup.Found && answer.label.unit == food.unit
+        return if (isUseful) ProductFacts(answer.label.toDraft()) else blankFacts(food)
     }
 
-    private fun prepare(food: Food, pack: Amount?, barcode: Barcode, label: FoodLabel?) {
-        val editor = PantryItemEditor(food, amount = pack?.toText().orEmpty(), barcode = barcode, label = label)
-        mutableStep.value = ScanStep.Ready(editor)
-    }
+    private suspend fun matches(query: String): List<Food> = SearchIndex(foods.foods.first(), Food::name).find(query)
 
     private fun onChoosing(action: (ScanStep.Choosing) -> Unit) {
         (mutableStep.value as? ScanStep.Choosing)?.let(action)

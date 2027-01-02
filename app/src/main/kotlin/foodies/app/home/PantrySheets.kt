@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import foodies.app.R
 import foodies.app.common.ChipGroup
 import foodies.app.common.LocalShowsNutrition
+import foodies.app.common.Note
 import foodies.app.common.label
 import foodies.app.common.shortDateText
 import foodies.app.common.symbol
@@ -23,7 +24,6 @@ import foodies.designsystem.component.FoodiesListItem
 import foodies.designsystem.component.FoodiesSheet
 import foodies.designsystem.component.FoodiesTextField
 import foodies.domain.food.StoragePlace
-import foodies.domain.product.Barcode
 import foodies.presentation.home.PantryItemEditor
 import foodies.presentation.home.PantryState
 import foodies.presentation.home.PantryViewModel
@@ -33,22 +33,19 @@ private const val LONGEST_EXPIRY_YEARS = 10L
 private val ListHeight = 420.dp
 
 @Composable
-fun PantrySheets(state: PantryState, viewModel: PantryViewModel, onCorrect: (Barcode) -> Unit) {
+fun PantrySheets(state: PantryState, viewModel: PantryViewModel, onReadTable: () -> Unit) {
     val close = stringResource(R.string.close)
     state.query?.let { query ->
-        FoodiesSheet(stringResource(R.string.add_to_pantry), close, viewModel::close) {
+        FoodiesSheet(stringResource(if (state.editor == null) R.string.add_to_pantry else R.string.counts_as_which), close, viewModel::close) {
             FoodSearch(query, state, viewModel)
         }
     }
+    if (state.query != null) return
     state.editor?.let { editor ->
-        FoodiesSheet(editor.food.name, close, viewModel::close, scrolls = true) {
-            ItemForm(editor, state.today, viewModel)
-            editor.barcode?.let { barcode ->
-                SecondaryButton(R.string.not_this_food) {
-                    viewModel.close()
-                    onCorrect(barcode)
-                }
-            }
+        FoodiesSheet(editor.name, close, viewModel::close, scrolls = true) {
+            ItemForm(editor, state.today, viewModel, onReadTable)
+            editor.product?.let { ProductLink(editor, it, viewModel) }
+            if (editor.barcode != null) ProductSource()
         }
     }
 }
@@ -58,13 +55,13 @@ private fun ColumnScope.FoodSearch(query: String, state: PantryState, viewModel:
     FoodiesTextField(query, viewModel::search, stringResource(R.string.search_food))
     LazyColumn(Modifier.weight(1f, fill = false).height(ListHeight)) {
         items(state.foods, key = { it.id.value }) { food ->
-            FoodiesListItem(food.name, { viewModel.add(food) }, detail = stringResource(food.place.label))
+            FoodiesListItem(food.name, { viewModel.choose(food) }, detail = stringResource(food.place.label))
         }
     }
 }
 
 @Composable
-private fun ItemForm(editor: PantryItemEditor, today: LocalDate, viewModel: PantryViewModel) {
+private fun ItemForm(editor: PantryItemEditor, today: LocalDate, viewModel: PantryViewModel, onReadTable: () -> Unit) {
     FoodiesTextField(
         value = editor.amount,
         onValueChange = { viewModel.change { copy(amount = it) } },
@@ -72,7 +69,11 @@ private fun ItemForm(editor: PantryItemEditor, today: LocalDate, viewModel: Pant
         isNumeric = true,
         suffix = editor.food.unit.symbol(),
     )
-    if (LocalShowsNutrition.current) NutritionFacts(editor)
+    if (editor.barcode != null && editor.amount.isBlank()) Note(stringResource(R.string.unknown_pack))
+    if (LocalShowsNutrition.current) {
+        NutritionFacts(editor)
+        editor.product?.let { ProductValues(it, viewModel, onReadTable) }
+    }
     ChipGroup(StoragePlace.entries, editor.place, StoragePlace::label, { viewModel.change { copy(place = it) } })
     ExpiryField(editor, today, viewModel)
     FoodiesButton(

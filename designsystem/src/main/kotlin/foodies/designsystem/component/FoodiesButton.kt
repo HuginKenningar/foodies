@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import foodies.designsystem.icon.FoodiesIcon
 import foodies.designsystem.theme.ButtonShape
 import foodies.designsystem.theme.FoodiesTheme
+import foodies.designsystem.theme.primaryFill
 
 enum class ButtonStyle { PRIMARY, SECONDARY, DANGER }
 
@@ -37,11 +38,13 @@ fun FoodiesButton(
     val isFilled = style == ButtonStyle.PRIMARY
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = MinimumTouchHeight),
+        modifier = modifier
+            .heightIn(min = MinimumTouchHeight)
+            .then(if (isFilled && enabled) Modifier.primaryFill(colors, ButtonShape) else Modifier),
         enabled = enabled,
         shape = ButtonShape,
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (isFilled) colors.primary else Color.Transparent,
+            containerColor = Color.Transparent,
             contentColor = content,
         ),
         border = if (isFilled) null else BorderStroke(1.dp, colors.cardBorder),

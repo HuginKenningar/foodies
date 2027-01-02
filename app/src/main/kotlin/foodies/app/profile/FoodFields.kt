@@ -9,18 +9,22 @@ import foodies.designsystem.component.FoodiesTextField
 import foodies.domain.food.FieldError
 import foodies.domain.food.FoodDraft
 import foodies.domain.food.FoodField
-import foodies.presentation.profile.FoodEditorState
 
 @Composable
-fun FoodFields(fields: List<FoodField>, state: FoodEditorState, onChange: (FoodField, String) -> Unit) {
+fun FoodFields(
+    fields: List<FoodField>,
+    draft: FoodDraft,
+    errors: Map<FoodField, FieldError> = emptyMap(),
+    onChange: (FoodField, String) -> Unit,
+) {
     fields.forEach { field ->
         FoodiesTextField(
-            value = state.draft.values[field].orEmpty(),
+            value = draft.values[field].orEmpty(),
             onValueChange = { onChange(field, it) },
             label = stringResource(field.label),
             isNumeric = field != FoodField.NAME,
-            suffix = suffixOf(field, state.draft),
-            error = state.errors[field]?.let { stringResource(it.message) },
+            suffix = suffixOf(field, draft),
+            error = errors[field]?.let { stringResource(it.message) },
         )
     }
 }

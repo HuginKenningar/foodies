@@ -93,4 +93,23 @@ class OpenFoodFactsTest {
             if (previous == null) System.clearProperty("https.proxyPort") else System.setProperty("https.proxyPort", previous)
         }
     }
+
+    @Test
+    fun `AC-53-14 uses the kilojoules when the calories do not fit the macros`() = runTest {
+        val label = labelOf(
+            """{"product_name":"Tuna","nutriments":{"energy-kcal_100g":97,"energy_100g":1038.3,"proteins_100g":21,
+            "carbohydrates_100g":0.9,"fat_100g":18}}""",
+        )
+        assertEquals(248.16, label.nutrients.getValue(FoodField.KCAL), absoluteTolerance = 0.01)
+    }
+
+    @Test
+    fun `AC-53-1 understands a pack written as text`() = runTest {
+        suspend fun packOf(text: String) = labelOf("""{"product_name":"A","quantity":"$text"}""").pack?.grams
+        assertEquals(480.0, packOf("6 latas de 80 gramos"))
+        assertEquals(480.0, packOf("6 x 80 g"))
+        assertEquals(1500.0, packOf("1,5 L"))
+        assertEquals(330.0, packOf("33cl"))
+        assertEquals(null, packOf("docena"))
+    }
 }

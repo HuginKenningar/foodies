@@ -1,6 +1,7 @@
 package foodies.presentation.home
 
 import foodies.domain.food.Amount
+import foodies.domain.food.FoodField
 import foodies.domain.food.Nutrition
 import foodies.domain.food.StoragePlace
 import foodies.domain.pantry.PantryItem
@@ -38,14 +39,14 @@ class PantryViewModelTest : ViewModelTest() {
         assertTrue(state.foods.isEmpty())
         viewModel.search("arr")
         assertEquals(listOf(rice), state.foods)
-        viewModel.add(rice)
+        viewModel.choose(rice)
         assertNull(state.query)
         viewModel.save()
         assertEquals(true, state.editor?.isNew)
         viewModel.change { copy(amount = "500") }
         viewModel.save()
         assertNull(state.editor)
-        viewModel.add(egg)
+        viewModel.choose(egg)
         viewModel.change { copy(amount = "120", place = StoragePlace.FRIDGE, expiresOn = sampleToday.plusDays(3)) }
         viewModel.save()
         val eggs = PantryItem(2, egg, Amount.ofGrams(120.0), StoragePlace.FRIDGE, sampleToday.plusDays(3))
@@ -71,6 +72,9 @@ class PantryViewModelTest : ViewModelTest() {
         viewModel.edit(item)
         val editor = assertNotNull(state.editor)
         assertEquals(PantryItemEditor(rice, 1, "500", StoragePlace.FREEZER, sampleToday), editor)
+        viewModel.save()
+        assertEquals(listOf(item), state.items)
+        viewModel.edit(item)
         assertFalse(editor.isNew)
         viewModel.edit(item.copy(amount = Amount(0)))
         assertEquals("", state.editor?.amount)
@@ -112,16 +116,37 @@ class PantryViewModelTest : ViewModelTest() {
     }
 
     @Test
-    fun `AC-35-2 shows the calories of the label and of the amount`() = observing(viewModel.state) {
+    fun `AC-35-2 AC-53-15 shows and corrects the values of the label`() = observing(viewModel.state) {
         val facts = FoodLabel("Caldo", Nutrition(5.0, 0.3, 0.5, 0.2, 0.0))
-        viewModel.add(rice)
+        val barcode = checkNotNull(Barcode.parse("3017620422003"))
+        viewModel.choose(rice)
         assertEquals(rice.nutrition, state.editor?.nutrition)
         assertNull(state.editor?.total)
-        viewModel.change { copy(amount = "1000", label = facts) }
+        viewModel.open(PantryItemEditor(rice, amount = "1000", barcode = barcode, product = factsOf(rice, facts)))
         assertEquals(facts.nutrition, state.editor?.nutrition)
         assertEquals(50, state.editor?.total?.wholeKcal)
         viewModel.save()
         viewModel.edit(state.items.single())
         assertEquals(facts, state.editor?.label)
+        viewModel.change { write(FoodField.KCAL, "6") }
+        viewModel.save()
+        assertEquals(6, state.items.single().label?.nutrition?.wholeKcal)
+        assertEquals(6, products.known.getValue(barcode).label?.nutrition?.wholeKcal)
+    }
+
+    @Test
+    fun `AC-53-13 looks for the food it counts as`() = observing(viewModel.state) {
+        viewModel.open(PantryItemEditor(rice, amount = "5", product = blankFacts(rice)))
+        viewModel.search("")
+        viewModel.close()
+        assertNull(state.query)
+        assertEquals(rice, state.editor?.food)
+        viewModel.search("")
+        viewModel.choose(egg)
+        assertNull(state.query)
+        assertEquals(egg, state.editor?.food)
+        assertEquals("5", state.editor?.amount)
+        viewModel.close()
+        assertNull(state.editor)
     }
 }

@@ -18,7 +18,7 @@
     <string name="save_name">Guardar mi nombre</string>
     <string name="put_name">Poner mi nombre</string>
     <string name="waiting_names">Buscando los nombres de tu familia. Aparecerán aquí en cuanto se conecte otro móvil.</string>
-    <string name="how_sharing_works">En «Semana», cada persona toca «Yo como en casa» en las comidas que haga aquí. La despensa, la compra y los platos se ven en todos los móviles.</string>
+    <string name="how_sharing_works">En «Semana», cada persona toca «Yo como en casa» o «Yo ceno en casa» cuando lo haga aquí. La despensa, la compra y los platos se ven en todos los móviles.</string>
     <string name="connected_now">Conectado ahora</string>
     <string name="this_phone">Este móvil es de %1$s</string>
     <string name="change_family_code">Cambiar el código</string>

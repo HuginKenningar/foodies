@@ -9,7 +9,7 @@ private val macroRange = 0L..100_000L
 private val pieceRange = 1L..10_000_000L
 private val fullMass = Mass.ofGrams(100.0)
 private val macroFields = setOf(FoodField.PROTEIN, FoodField.CARBS, FoodField.FAT, FoodField.FIBER)
-private val nutritionFields = macroFields + FoodField.KCAL
+internal val nutritionFields = macroFields + FoodField.KCAL
 private val optionalFields = setOf(FoodField.FIBER, FoodField.PRICE, FoodField.PIECE)
 
 data class FoodDraft(
@@ -34,21 +34,20 @@ data class FoodDraft(
         return errors + macroFields.associateWith { FieldError.MACROS_OVER_100 }
     }
 
-    fun toFood(id: FoodId): Food? {
-        if (errors().isNotEmpty()) return null
-        return Food(
-            id = id,
-            name = text(FoodField.NAME),
-            category = category,
-            unit = unit,
-            place = place,
-            origin = origin,
-            nutrition = nutrition(),
-            price = parsePrice(text(FoodField.PRICE)),
-            piece = number(FoodField.PIECE)?.let { Piece(Amount(it)) },
-            source = null,
-        )
-    }
+    fun toFood(id: FoodId): Food? = if (errors().isEmpty()) toPartialFood(id) else null
+
+    fun toPartialFood(id: FoodId) = Food(
+        id = id,
+        name = text(FoodField.NAME),
+        category = category,
+        unit = unit,
+        place = place,
+        origin = origin,
+        nutrition = nutrition(),
+        price = parsePrice(text(FoodField.PRICE)),
+        piece = number(FoodField.PIECE)?.let { Piece(Amount(it)) },
+        source = null,
+    )
 
     fun nutritionOrNull(): Nutrition? = nutrition().takeIf { errors().keys.none(nutritionFields::contains) }
 
@@ -85,13 +84,8 @@ data class FoodDraft(
 }
 
 fun Food.toDraft() = FoodDraft(
-    values = mapOf(
+    values = nutrition.toTexts() + mapOf(
         FoodField.NAME to name,
-        FoodField.KCAL to decimalText(nutrition.milliKcal, decimals = 3),
-        FoodField.PROTEIN to nutrition.protein.toText(),
-        FoodField.CARBS to nutrition.carbs.toText(),
-        FoodField.FAT to nutrition.fat.toText(),
-        FoodField.FIBER to nutrition.fiber.toText(),
         FoodField.PRICE to price?.toText().orEmpty(),
         FoodField.PIECE to piece?.weight?.toText().orEmpty(),
     ),

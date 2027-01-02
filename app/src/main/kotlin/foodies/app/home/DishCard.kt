@@ -47,7 +47,7 @@ internal fun DishCard(dish: DishAtHome, meal: MealAtHome, ration: Ration?, viewM
 @Composable
 private fun Sharing(dish: DishAtHome, meal: MealAtHome, viewModel: WeekViewModel) {
     if (meal.eaters.isNotEmpty()) {
-        Note(stringResource(R.string.choose_eaters))
+        Note(stringResource(meal.moment.meal.slot.attendance.choose))
         Chips {
             meal.eaters.forEach { member ->
                 FoodiesChip(member.name, member in dish.eaters, { viewModel.serve(member, dish.menu) })

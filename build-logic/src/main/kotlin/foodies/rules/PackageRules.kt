@@ -13,7 +13,7 @@ private const val OWN_PERMISSION = ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
 private val allowedGroups = listOf(
     "androidx.", "org.jetbrains", "org.jspecify", "org.checkerframework", "javax.inject", "jakarta.inject",
     "com.google.zxing", "com.google.guava", "com.google.auto.value", "com.google.code.findbugs",
-    "com.google.dagger", "com.google.j2objc", "com.google.errorprone", "project",
+    "com.microsoft.onnxruntime:onnxruntime-android:1.23.2", "com.google.dagger", "com.google.j2objc", "com.google.errorprone", "project",
 )
 
 fun unexpectedPermissions(manifest: String): List<String> = permission.findAll(manifest)

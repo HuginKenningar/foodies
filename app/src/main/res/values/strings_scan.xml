@@ -9,12 +9,27 @@
     <string name="wrong_barcode">Ese número no es un código válido. Revisa las cifras.</string>
     <string name="search_product">Buscar producto</string>
     <string name="searching_product">Buscando el producto…</string>
-    <string name="product_found">He leído «%1$s». ¿Qué alimento es?</string>
     <string name="product_missing">Este producto no aparece en Open Food Facts. Elige qué alimento es y lo recordaré.</string>
     <string name="product_unavailable">No he podido consultar Open Food Facts. Elige qué alimento es y lo recordaré.</string>
     <string name="create_from_product">No está: crear alimento</string>
     <string name="product_source">Datos de %1$s, con licencia ODbL. Los escriben voluntarios y pueden tener errores.</string>
     <string name="open_food_facts" translatable="false">Open Food Facts</string>
     <string name="open_food_facts_url" translatable="false">https://world.openfoodfacts.org</string>
-    <string name="not_this_food">No es este alimento</string>
+    <string name="unknown_pack">No sé cuánto trae el envase. Escríbelo aquí.</string>
+    <string name="missing_facts">Faltan datos de la etiqueta. Léela con la cámara o cópialos del envase, por 100 g o 100 ml. El cero vale.</string>
+    <string name="odd_energy">Las calorías no cuadran con las macros, que suman unas %1$d kcal. Compruébalo en el envase. Con edulcorantes o alcohol puede ser correcto.</string>
+    <string name="use_energy">Usar %1$d kcal</string>
+    <string name="correct_values">Corregir los datos</string>
+    <string name="read_table">Leer la tabla del envase</string>
+    <string name="table_privacy">La foto se lee en tu móvil. No se envía ni se guarda.</string>
+    <string name="table_hint">Haz la foto de frente, con la tabla nutricional entera y las letras derechas.</string>
+    <string name="take_table_photo">Hacer la foto</string>
+    <string name="reading_table">Leyendo la tabla…</string>
+    <string name="table_not_found">No he encontrado la tabla en la foto. Acércate un poco, con buena luz y sin brillos, y repítela.</string>
+    <string name="camera_denied_table">Sin permiso de cámara no puedo leer la tabla. Puedes escribir los datos en la ficha.</string>
+    <string name="counts_as">En los menús y la compra cuenta como «%1$s».</string>
+    <string name="counts_as_own">En los menús y la compra cuenta como un alimento propio.</string>
+    <string name="counts_as_which">¿Como qué alimento cuenta?</string>
+    <string name="change_food">Cambiar el alimento</string>
+    <string name="keep_apart">Guardarlo como alimento propio</string>
 </resources>

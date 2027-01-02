@@ -65,7 +65,7 @@ class HomeStorageTest {
     private val meal = MealAtHome(PlannedMeal(lunch, listOf(PlannedDish(dish.id)), guests = 4), menus = listOf(dish))
 
     @Test
-    fun `AC-53-2 AC-53-3 remembers the food of each barcode`() = databaseTest {
+    fun `AC-53-2 AC-53-3 AC-53-15 remembers the food of each barcode`() = databaseTest {
         val products = RoomProductRepository(storage.database.productDao(), foods)
         val barcode = checkNotNull(Barcode.parse("3017620422003"))
         foods.saveCustom(rice)
@@ -73,6 +73,11 @@ class HomeStorageTest {
         products.remember(barcode, KnownProduct(rice, Amount.ofGrams(1000.0)))
         products.remember(barcode, KnownProduct(rice, Amount.ofGrams(500.0), label))
         assertEquals(KnownProduct(rice, Amount.ofGrams(500.0), label), products.find(barcode))
+        val corrected = label.copy(nutrition = Nutrition(350.0, 7.0, 78.0, 1.0, 2.0))
+        products.correct(rice.id, corrected.copy(name = "Otro"))
+        assertEquals(label, products.find(barcode)?.label)
+        products.correct(rice.id, corrected)
+        assertEquals(corrected, products.find(barcode)?.label)
         foods.deleteCustom(rice.id)
         assertNull(products.find(barcode))
     }

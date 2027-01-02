@@ -24,7 +24,17 @@ Están en `.claude/skills/`, sin cambios, y no forman parte de la aplicación. C
 | Biblioteca | Origen | Licencia |
 |---|---|---|
 | ZXing core | [zxing/zxing](https://github.com/zxing/zxing) | Apache 2.0 |
+| ONNX Runtime 1.23.2 | [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) | MIT |
 | CameraX | [Android Jetpack](https://developer.android.com/jetpack/androidx/releases/camera) | Apache 2.0 |
+
+## Modelos de lectura de texto
+
+Están en `data/src/main/assets/label/`, sin cambios. Son de [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR), convertidos a ONNX por [RapidOCR](https://github.com/RapidAI/RapidOCR) (v3.10.0). Licencia Apache 2.0, copia en `data/licenses/`.
+
+| Archivo | Modelo | SHA-256 |
+|---|---|---|
+| `find-text.onnx` | `PP-OCRv6_det_tiny` | `f42c0fbd294d95eac1a550e131b277dac97462c8025fa4b6c3cec1b7894bd3d5` |
+| `read-text.onnx` | `latin_PP-OCRv5_rec_mobile` | `b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a` |
 
 ## Datos consultados en internet
 

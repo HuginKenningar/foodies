@@ -21,6 +21,7 @@ robolectric = "4.18.1"
 androidxTestCore = "1.7.0"
 camera = "1.7.0"
 zxing = "3.6.0"
+onnxruntime = "1.23.2"
 
 [libraries]
 agp = { module = "com.android.tools.build:gradle", version.ref = "agp" }
@@ -58,4 +59,5 @@ androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTes
 camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camera" }
 camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camera" }
 camera-view = { module = "androidx.camera:camera-view", version.ref = "camera" }
+onnxruntime = { module = "com.microsoft.onnxruntime:onnxruntime-android", version.ref = "onnxruntime" }
 zxing = { module = "com.google.zxing:core", version.ref = "zxing" }

@@ -13,10 +13,14 @@ import foodies.designsystem.component.FoodiesButton
 data class CameraTexts(val ask: String, val denied: String)
 
 @Composable
-fun CameraReader(formats: List<BarcodeFormat>, texts: CameraTexts, onCode: (String) -> Unit) {
+fun CameraReader(formats: List<BarcodeFormat>, texts: CameraTexts, onCode: (String) -> Unit) =
+    CameraAccess(texts) { CodeScanner(formats, onCode) }
+
+@Composable
+fun CameraAccess(texts: CameraTexts, content: @Composable () -> Unit) {
     val camera = rememberPermission(Manifest.permission.CAMERA)
     if (camera.isGranted) {
-        CodeScanner(formats, onCode)
+        content()
     } else {
         FoodiesButton(texts.ask, camera.request, Modifier.fillMaxWidth(), ButtonStyle.SECONDARY)
     }

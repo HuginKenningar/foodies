@@ -8,9 +8,11 @@ android {
     namespace = "foodies.app"
     defaultConfig {
         applicationId = "io.github.huginkenningar.foodies"
-        versionCode = 5
+        versionCode = 6
         versionName = "0.1.0"
+        ndk.abiFilters += listOf("arm64-v8a", "armeabi-v7a")
     }
+    packaging.jniLibs.useLegacyPackaging = true
     sourceSets.getByName("test").kotlin.directories.add(rootDir.resolve("data/src/sharedTest/kotlin").path)
 }
 

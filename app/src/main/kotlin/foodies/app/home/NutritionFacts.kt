@@ -13,16 +13,16 @@ import foodies.presentation.home.PantryItemEditor
 
 @Composable
 internal fun NutritionFacts(editor: PantryItemEditor) {
-    Facts(stringResource(R.string.nutrition_per_100, editor.food.unit.symbol()), editor.nutrition, preciseMacrosText(editor.nutrition))
+    val nutrition = editor.nutrition ?: return
+    Facts(stringResource(R.string.nutrition_per_100, editor.food.unit.symbol()), nutrition, preciseMacrosText(nutrition))
     editor.total?.let { Facts(stringResource(R.string.nutrition_total), it, macrosText(it)) }
-    val label = editor.label
-    Note(
-        if (label == null) {
-            stringResource(R.string.nutrition_from_food, editor.food.name)
-        } else {
-            stringResource(R.string.nutrition_from_label, label.name)
-        },
-    )
+    Note(stringResource(sourceOf(editor), if (editor.label == null) editor.food.name else editor.name))
+}
+
+private fun sourceOf(editor: PantryItemEditor) = when {
+    editor.label != null || (editor.isOwnFood && editor.barcode != null) -> R.string.nutrition_from_label
+    editor.food.isCustom -> R.string.nutrition_from_own_food
+    else -> R.string.nutrition_from_food
 }
 
 @Composable

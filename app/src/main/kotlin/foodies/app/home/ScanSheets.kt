@@ -23,7 +23,6 @@ import foodies.designsystem.component.FoodiesSheet
 import foodies.designsystem.component.FoodiesTextField
 import foodies.designsystem.theme.FoodiesTheme
 import foodies.domain.food.FoodRepository
-import foodies.domain.product.ProductLookup
 import foodies.presentation.home.ScanStep
 import foodies.presentation.home.ScanViewModel
 
@@ -64,7 +63,7 @@ private fun ColumnScope.Reading(step: ScanStep.Reading, viewModel: ScanViewModel
 
 @Composable
 private fun ColumnScope.Choosing(step: ScanStep.Choosing, viewModel: ScanViewModel, foods: FoodRepository) {
-    Text(titleOf(step.lookup), style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(if (step.isOffline) R.string.product_unavailable else R.string.product_missing), style = MaterialTheme.typography.titleMedium)
     if (step.isCreating) {
         ProductFoodForm(step, foods, viewModel::choose)
     } else {
@@ -72,18 +71,10 @@ private fun ColumnScope.Choosing(step: ScanStep.Choosing, viewModel: ScanViewMod
         step.foods.take(MAX_RESULTS).forEach { food -> FoodiesListItem(food.name, { viewModel.choose(food) }) }
         SecondaryButton(R.string.create_from_product, viewModel::create)
     }
-    if (step.label != null) ProductSource()
 }
 
 @Composable
-private fun titleOf(lookup: ProductLookup): String = when (lookup) {
-    is ProductLookup.Found -> stringResource(R.string.product_found, lookup.label.name)
-    ProductLookup.Missing -> stringResource(R.string.product_missing)
-    else -> stringResource(R.string.product_unavailable)
-}
-
-@Composable
-private fun ProductSource() {
+internal fun ProductSource() {
     val name = stringResource(R.string.open_food_facts)
     val text = stringResource(R.string.product_source, name)
     val style = SpanStyle(color = FoodiesTheme.colors.accent, textDecoration = TextDecoration.Underline)

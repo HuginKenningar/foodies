@@ -11,7 +11,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 
 private const val ADDRESS = "https://world.openfoodfacts.org/api/v3/product/"
-private const val FIELDS = "product_name,product_name_es,brands,product_quantity,product_quantity_unit,nutriments"
+private const val FIELDS = "product_name,product_name_es,brands,quantity,product_quantity,product_quantity_unit,nutriments"
 private const val TIMEOUT_MILLIS = 8_000
 
 class OpenFoodFacts(
