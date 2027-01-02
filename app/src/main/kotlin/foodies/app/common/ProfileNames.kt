@@ -9,8 +9,10 @@ import foodies.domain.goal.GoalType
 import foodies.domain.goal.Rejection
 import foodies.domain.goal.SafetyLimit
 import foodies.domain.menu.Diet
+import foodies.domain.menu.DietChoice
 import foodies.domain.menu.MenuOrigin
 import foodies.domain.menu.MenuProblem
+import foodies.domain.menu.MenuTag
 import foodies.domain.profile.Activity
 import foodies.domain.profile.AppMode
 import foodies.domain.profile.Sex
@@ -44,6 +46,13 @@ private val labels: Map<Enum<*>, Int> = mapOf(
     Diet.FISH to R.string.diet_fish,
     Diet.VEGETARIAN to R.string.diet_vegetarian,
     Diet.VEGAN to R.string.diet_vegan,
+    DietChoice.MEAT to R.string.diet_meat,
+    DietChoice.MEATLESS to R.string.diet_meatless,
+    DietChoice.FISH to R.string.diet_fish,
+    DietChoice.VEGETARIAN to R.string.diet_vegetarian,
+    DietChoice.VEGAN to R.string.diet_vegan,
+    MenuTag.LOW_FODMAP to R.string.low_fodmap,
+    MenuTag.DEFICIT to R.string.for_deficit,
     MenuOrigin.ALL to R.string.origin_all,
     MenuOrigin.CATALOG to R.string.origin_catalog,
     MenuOrigin.CUSTOM to R.string.origin_custom,

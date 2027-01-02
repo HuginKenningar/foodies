@@ -23,6 +23,7 @@ import foodies.designsystem.component.FoodiesButton
 import foodies.designsystem.component.ScreenHeader
 import foodies.domain.menu.Menu
 import foodies.domain.menu.MenuId
+import foodies.domain.menu.MenuTag
 import foodies.presentation.diary.AddFoodViewModel
 import foodies.presentation.menus.MenuDetailState
 import foodies.presentation.menus.MenuDetailViewModel
@@ -57,6 +58,7 @@ private fun MenuDetail(state: MenuDetailState, viewModel: MenuDetailViewModel, o
     IngredientsCard(prepared, state.servings, viewModel::changeServings)
     if (menu.steps.isNotEmpty()) StepsCard(menu.steps)
     Note(stringResource(R.string.allergy_notice))
+    if (MenuTag.LOW_FODMAP in menu.tags) Note(stringResource(R.string.fodmap_notice))
 }
 
 @Composable

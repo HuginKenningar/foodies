@@ -29,6 +29,7 @@ data class Food(
     val price: Price?,
     val piece: Piece?,
     val source: String?,
+    val fodmapLimits: FodmapLimits? = null,
 ) {
     val isCustom: Boolean get() = source == null
 }

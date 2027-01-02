@@ -11,6 +11,7 @@
     <string name="filters">Filtros</string>
     <string name="filter_slot">Momento</string>
     <string name="filter_diet">Dieta</string>
+    <string name="filter_tags">Apto para</string>
     <string name="filter_minutes">Tiempo</string>
     <string name="filter_kcal">Calorías por ración</string>
     <string name="clear_filters">Quitar filtros</string>
@@ -23,9 +24,13 @@
     <string name="kcal_450">Hasta 450</string>
     <string name="kcal_600">Hasta 600</string>
     <string name="diet_meat">Con carne</string>
+    <string name="diet_meatless">Sin carne</string>
     <string name="diet_fish">Con pescado</string>
     <string name="diet_vegetarian">Vegetariano</string>
     <string name="diet_vegan">Vegano</string>
+    <string name="low_fodmap">Bajo en FODMAP</string>
+    <string name="for_deficit">Para déficit</string>
+    <string name="fodmap_notice">«Bajo en FODMAP» es una orientación según las cantidades de una ración. Esta dieta se sigue con un médico o dietista y no es para siempre.</string>
     <string name="origin_all">Todos</string>
     <string name="origin_catalog">Predefinidos</string>
     <string name="origin_custom">Míos</string>

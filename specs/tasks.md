@@ -2,7 +2,7 @@
 
 - **Estado:** PREPARADA
 - **Fecha:** 2027-01-01
-- **Cumple:** `spec.md` v0.2 y `plan.md` v0.2, aprobados por Hugin el 2027-01-01
+- **Cumple:** `spec.md` v0.4 y `plan.md` v0.4
 
 ## 1. Reglas
 
@@ -257,7 +257,7 @@ Perfil, plan con fecha, peso y ejercicio.
 
 ### Entrega 4. Menús
 
-Catálogo de 207 menús, menús propios y filtros.
+Catálogo de 250 menús, menús propios y filtros.
 
 - [x] `FOOD-T-37` Crear el menú y el cálculo de calorías, macros y coste por ración.
   - Hecha: 2027-01-01
@@ -319,6 +319,24 @@ Catálogo de 207 menús, menús propios y filtros.
   - Resultado: `catalog/menus`
   - Comprobación: El validador cuenta 207 menús y los mínimos por momento
   - Depende de: T-45
+- [x] `FOOD-T-75` Marcar los menús bajos en FODMAP y para déficit.
+  - Hecha: 2027-01-02
+  - Cumple: AC-54.1, AC-54.2, AC-55.1, AC-55.2, AC-55.3; plan §4 y §5
+  - Resultado: `domain/menu`, `catalog/foods`, `data/database`
+  - Comprobación: Unitarias, mutación y migración
+  - Depende de: T-38, T-40
+- [x] `FOOD-T-76` Filtrar y mostrar las dos categorías y «Sin carne».
+  - Hecha: 2027-01-02
+  - Cumple: AC-33.4, AC-33.5, AC-33.6, AC-54.3; plan §6
+  - Resultado: `domain/menu`, `presentation/menus`, `app/menus`
+  - Comprobación: Unitarias e interfaz
+  - Depende de: T-41, T-75
+- [x] `FOOD-T-77` Escribir 43 menús bajos en FODMAP, para déficit o ambos.
+  - Hecha: 2027-01-02
+  - Cumple: AC-30.1, AC-30.2, AC-30.3, AC-33.1; plan §4
+  - Resultado: `catalog/menus`
+  - Comprobación: El validador cuenta 250 menús y los mínimos de cada categoría
+  - Depende de: T-46, T-75
 - [ ] `FOOD-T-47` Probar de principio a fin S-03 y S-09.
   - Cumple: AC-16.1, AC-17.1, AC-18.1, AC-20.1; plan §9
   - Resultado: `app/src/androidTest`
@@ -496,3 +514,4 @@ Primera versión instalable desde el repositorio.
 |---|---|---|
 | v0.1 | 2027-01-01 | Primera lista: 72 tareas |
 | v0.2 | 2027-01-01 | Lector de códigos de barras (spec v0.3): T-73 y T-74 |
+| v0.3 | 2027-01-02 | Menús bajos en FODMAP y para déficit (spec v0.4): T-75, T-76 y T-77 |

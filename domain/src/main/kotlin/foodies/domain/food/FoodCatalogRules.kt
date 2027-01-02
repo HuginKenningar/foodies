@@ -6,7 +6,7 @@ const val MINIMUM_CATALOG_FOODS = 300
 private const val ENERGY_TOLERANCE = 20_000L
 private const val ENERGY_TOLERANCE_DIVISOR = 5
 
-enum class FoodProblem { DUPLICATE, MISSING_SOURCE, MISSING_PRICE, ENERGY_MISMATCH, MACROS_OVER_100 }
+enum class FoodProblem { DUPLICATE, MISSING_SOURCE, MISSING_PRICE, ENERGY_MISMATCH, MACROS_OVER_100, INVALID_LIMIT }
 
 data class CatalogFood(val food: Food, val energyNote: String? = null)
 
@@ -21,6 +21,7 @@ fun catalogProblems(foods: List<CatalogFood>): List<Pair<FoodId, FoodProblem>> {
             if (food.price == null) add(FoodProblem.MISSING_PRICE)
             if (entry.energyNote == null && !hasCoherentEnergy(food.nutrition)) add(FoodProblem.ENERGY_MISMATCH)
             if (food.nutrition.totalMass.wholeGrams > 100) add(FoodProblem.MACROS_OVER_100)
+            if (food.fodmapLimits.orEmpty().values.any { it.milligrams <= 0 }) add(FoodProblem.INVALID_LIMIT)
         }.map { food.id to it }
     }
 }

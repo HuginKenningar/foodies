@@ -5,19 +5,31 @@ import foodies.domain.food.SearchIndex
 
 enum class MenuOrigin { ALL, CATALOG, CUSTOM }
 
+enum class DietChoice(internal val diets: Set<Diet>) {
+    MEAT(setOf(Diet.MEAT)),
+    MEATLESS(Diet.entries.toSet() - Diet.MEAT),
+    FISH(setOf(Diet.FISH)),
+    VEGETARIAN(setOf(Diet.VEGETARIAN, Diet.VEGAN)),
+    VEGAN(setOf(Diet.VEGAN)),
+}
+
 data class MenuFilter(
     val origin: MenuOrigin = MenuOrigin.ALL,
     val query: String = "",
     val slot: MealSlot? = null,
-    val diet: Diet? = null,
+    val diet: DietChoice? = null,
     val maxMinutes: Int? = null,
     val maxKcal: Int? = null,
+    val tags: Set<MenuTag> = emptySet(),
 ) {
     fun accepts(menu: Menu): Boolean =
         (slot == null || slot in menu.slots) &&
-            (diet == null || menu.suits(diet)) &&
+            (diet == null || menu.diet in diet.diets) &&
             (maxMinutes == null || menu.minutes <= maxMinutes) &&
-            (maxKcal == null || menu.nutrition.wholeKcal <= maxKcal)
+            (maxKcal == null || menu.nutrition.wholeKcal <= maxKcal) &&
+            menu.tags.containsAll(tags)
+
+    fun toggled(tag: MenuTag) = copy(tags = if (tag in tags) tags - tag else tags + tag)
 }
 
 class MenuFinder(menus: List<Menu>) {
@@ -35,5 +47,3 @@ class MenuFinder(menus: List<Menu>) {
 }
 
 data class MenuMatches(val menus: List<Menu>, val counts: Map<MenuOrigin, Int>)
-
-private fun Menu.suits(wanted: Diet) = diet == wanted || (wanted == Diet.VEGETARIAN && diet == Diet.VEGAN)

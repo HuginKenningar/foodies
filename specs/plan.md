@@ -1,9 +1,9 @@
 # Foodies: plan técnico
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.2
-- **Fecha:** 2027-01-01
-- **Cumple:** `spec.md` v0.2
+- **Versión:** v0.4
+- **Fecha:** 2027-01-02
+- **Cumple:** `spec.md` v0.4
 
 Este documento dice **cómo** se cumple la spec. No añade requisitos: si al construir aparece una necesidad nueva, primero se cambia la spec. La lista de tareas se escribe después de aprobar los dos documentos.
 
@@ -73,7 +73,7 @@ Las carpetas van por función y no por tipo técnico: todo lo de un tema está j
 | `diary_entry` | Fecha, momento, origen, cantidad y **copia** de nombre, calorías y macros |
 | `diary_day` | Fecha y si está completo |
 | `exercise`, `exercise_entry` | Catálogo; y fecha, duración, MET, peso usado y calorías |
-| `food` | Nutrición por 100 g o ml, precio, peso por pieza, origen y fuente |
+| `food` | Nutrición por 100 g o ml, precio, peso por pieza, origen, fuente y límites de FODMAP |
 | `food_price` | Precio cambiado por la persona |
 | `menu`, `menu_ingredient` | Plato, pasos, tiempo, momento, origen y cantidades por ración |
 | `pantry_item` | Alimento, cantidad, lugar y caducidad |
@@ -87,7 +87,9 @@ Las carpetas van por función y no por tipo técnico: todo lo de un tema está j
 - Índices por fecha en el diario y por nombre normalizado en alimentos y menús.
 - Los esquemas de Room se guardan en el repositorio y cada migración se prueba desde todas las versiones publicadas.
 
-**Catálogo inicial.** Sale de los JSON de `catalog/`, versionados. En el primer arranque y tras una actualización se insertan o actualizan solo los elementos predefinidos, en una transacción. El validador comprueba en cada cambio cantidades, fuentes, recuentos y coherencia entre calorías y macros (AC-27.2, AC-30.1, AC-30.2).
+**Catálogo inicial.** Sale de los JSON de `catalog/`, versionados. En el primer arranque y tras una actualización se insertan o actualizan solo los elementos predefinidos, en una transacción. El validador comprueba en cada cambio cantidades, fuentes, recuentos y coherencia entre calorías y macros (AC-27.2, AC-30.1, AC-30.2, AC-30.3).
+
+**Límites de FODMAP.** Cada alimento apto lleva en `catalog/foods` el campo `fodmapLimits`, con los gramos por ración y grupo. Si está vacío, no tiene límite; si falta, el alimento no es apto o no hay dato. Los alimentos sin límite son los que la guía del Departamento de Veteranos de Estados Unidos da por libres, y las carnes y pescados sin elaborar. Los demás llevan un límite propio, igual o más bajo que la ración de la guía de los servicios de salud de Alberta. No se copian las tablas de la Universidad Monash, que son de pago. Los límites son por grupo porque cada uno se tolera por separado, y se suman porque varios ingredientes del mismo grupo se acumulan en una comida.
 
 Las recetas de Comida en familia tienen el aceite sin cantidad y solo cubren la comida principal. Hay que completarlas: es la razón de que los menús nuevos prioricen desayunos, meriendas y cenas.
 
@@ -104,6 +106,8 @@ Todos están en `domain`, son funciones puras y reciben la fecha de hoy como dat
 | Ejercicio | `(MET − 1) × kg × horas × porcentaje devuelto`. Se resta 1 porque el reposo ya cuenta en el gasto diario |
 | Restante | `objetivo − consumido + devuelto` |
 | Tendencia | Media móvil de 7 días con registro |
+| Bajo en FODMAP | Para cada grupo, `suma de (cantidad ÷ límite del alimento)` no pasa de 1. Un alimento sin dato de límites descarta el menú |
+| Para déficit | `kcal ≤ tope del momento`, `proteína × 4 ≥ 20 % de las kcal` y `fibra ≥ 1,5 g por 100 kcal` |
 | Gasto observado | `media tomada − media de ejercicio − pendiente del peso × 7.700`, con regresión lineal de 28 días |
 
 El valor de 7.700 kcal por kg es una aproximación conocida. Por eso `FOOD-R-11` corrige el plan con los datos reales de cada persona. La precisión individual de estas ecuaciones es limitada y la aplicación lo dice.
@@ -115,7 +119,7 @@ Barra inferior con cinco destinos y un botón «Añadir» siempre a mano en «Ho
 | Destino | Contenido | Requisitos |
 |---|---|---|
 | **Hoy** | Anillo de calorías, tres barras de macros, comidas del día, ejercicio y peso. Flechas para cambiar de día | R-12 a R-21, R-24 |
-| **Menús** | Búsqueda, filtros, detalle con raciones, editor | R-30 a R-34 |
+| **Menús** | Búsqueda, filtros, detalle con raciones, editor | R-30 a R-34, R-54, R-55 |
 | **Casa** | Semana con quién come y qué se cocina, qué falta, despensa, familia y unión de móviles | R-35 a R-42, R-52 |
 | **Progreso** | Gráfica de peso, medias y ajuste propuesto | R-03, R-11, R-22, R-23 |
 | **Perfil** | Datos, objetivo, modo, tema, catálogos propios, copia y borrado | R-01, R-02, R-04 a R-10, R-25 a R-29, R-43 a R-46, R-48 |
@@ -207,7 +211,7 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | 1. Base | Proyecto, módulos, reglas, pruebas, estilo y navegación | Ninguno |
 | 2. Diario | Alimentos, registro de comidas y «Hoy» | S-09 en parte |
 | 3. Objetivo | Perfil, plan con fecha, límites, macros, peso y ejercicio | S-01, S-02, S-04 |
-| 4. Menús | 69 menús completados, editor y filtros; después, los 138 nuevos | S-03, S-09 |
+| 4. Menús | 69 menús completados, editor y filtros; después, los 138 nuevos y los 43 bajos en FODMAP o para déficit | S-03, S-09 |
 | 5. Progreso | Gráfica, medias y ajuste del gasto | S-05 |
 | 6. Casa | Familia, sincronización, semana, despensa y «Solo comidas» | S-06, S-07, S-08 |
 | 7. Publicación | Copias, rendimiento, accesibilidad, README y primera versión | S-10 |
@@ -219,7 +223,7 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | Google exigirá verificar a los desarrolladores. Ya ocurre en algunos países y la extensión mundial está anunciada para 2027 | Sin verificación, instalar el APK exigirá a los usuarios un proceso avanzado | Antes de la entrega 7, Hugin decide: cuenta completa (25 $ y verificar identidad), cuenta gratuita limitada a 50 dispositivos o no registrarse |
 | Pitest puede generar mutantes sin sentido con Kotlin 2.5 | Ruido en los resultados | Prueba en la entrega 1, antes de fijar el 90 % |
 | Los datos de USDA son de alimentos de Estados Unidos | Diferencias con productos españoles | Elegir equivalentes básicos, anotar la fuente y permitir corregirlos con la etiqueta |
-| Completar 207 menús es mucho contenido | Errores de cantidades | Validador automático y revisión por tandas |
+| Completar 250 menús es mucho contenido | Errores de cantidades | Validador automático y revisión por tandas |
 | Algunos routers aíslan los móviles entre sí, sobre todo en redes de invitados | No se encuentran | Explicarlo en pantalla y permitir marcar a mano |
 | El emulador no reproduce bien el descubrimiento entre móviles | Un fallo real podría pasar las pruebas | Integración con dos instancias conectadas en la misma máquina y prueba manual con dos móviles |
 | La base es local | Perder el móvil supone perder los datos | Copia exportable y recordatorio visible de la última copia en el perfil |
@@ -236,7 +240,7 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | R-21 a R-23 | `domain/diary`, `designsystem/chart`, `presentation/progress` | Unitario y S-05 |
 | R-24 a R-26 | `domain/exercise`, `catalog/exercises` | Unitario, mutación y S-02, S-09 |
 | R-27 a R-29 | `domain/food`, `catalog/foods` | Validador, unitario y S-09 |
-| R-30 a R-34 | `domain/menu`, `catalog/menus` | Validador, unitario y S-03, S-08 |
+| R-30 a R-34, R-54, R-55 | `domain/menu`, `catalog/menus` | Validador, unitario y S-03, S-08 |
 | R-35 a R-38 | `domain/pantry` | Unitario, integración y S-07 |
 | R-39 a R-42, R-52 | `domain/household`, `data/sync` | Unitario, integración y S-06, S-07 |
 | R-43 a R-46 | `domain/backup`, `data/backup`, `data/database` | Integración y S-10 |
@@ -253,6 +257,8 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 - [Compendio de actividades físicas](https://pacompendium.com/), referencia para los MET; falta comprobar sus condiciones de uso antes de copiar valores
 - [Permiso de red local de Android](https://developer.android.com/privacy-and-security/local-network-permission)
 - [Verificación de desarrolladores de Android](https://developer.android.com/developer-verification/guides) y [tipos de cuenta](https://support.google.com/android-developer-console/answer/16561738)
+- Dieta baja en FODMAP: [alimentos libres y grupos, Departamento de Veteranos](https://www.nutrition.va.gov/docs/UpdatedPatientEd/MyLowFODMAPdietPersonalizedPlanMar2023.pdf) y [raciones, Alberta Health Services](https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-low-fodmap-eating-form.pdf)
+- [Declaraciones nutricionales de la UE](https://food.ec.europa.eu/food-safety/labelling-and-nutrition/nutrition-and-health-claims/nutrition-claims_en), para las proporciones de proteína y fibra
 
 ## 15. Cambios
 
@@ -260,3 +266,4 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 |---|---|---|
 | v0.1 | 2027-01-01 | Primera propuesta |
 | v0.2 | 2027-01-01 | Asistencia por el wifi de casa en lugar de un enlace |
+| v0.4 | 2027-01-02 | Límites de FODMAP por alimento y cálculo de las dos categorías de menús |

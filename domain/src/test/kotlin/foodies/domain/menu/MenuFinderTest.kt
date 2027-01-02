@@ -1,7 +1,9 @@
 package foodies.domain.menu
 
 import foodies.domain.diary.MealSlot
+import foodies.domain.food.Food
 import foodies.domain.food.FoodOrigin
+import foodies.domain.food.Nutrition
 import foodies.domain.food.sampleFood
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -19,10 +21,10 @@ class MenuFinderTest {
 
     @Test
     fun `AC-33-1 counts all, catalog and custom menus`() {
-        val catalog = List(207) { sampleMenu("catalog $it") }
+        val catalog = List(250) { sampleMenu("catalog $it") }
         val custom = List(3) { sampleMenu("custom $it", isCustom = true) }
         val finder = MenuFinder(catalog + custom)
-        val counts = mapOf(MenuOrigin.ALL to 210, MenuOrigin.CATALOG to 207, MenuOrigin.CUSTOM to 3)
+        val counts = mapOf(MenuOrigin.ALL to 253, MenuOrigin.CATALOG to 250, MenuOrigin.CUSTOM to 3)
         counts.forEach { (origin, count) ->
             val matches = finder.find(MenuFilter(origin))
             assertEquals(count, matches.menus.size)
@@ -42,10 +44,33 @@ class MenuFinderTest {
     }
 
     @Test
-    fun `AC-33-2 vegetarian includes vegan`() {
-        assertEquals(listOf("beans", "eggs"), find(MenuFilter(diet = Diet.VEGETARIAN)))
-        assertEquals(listOf("beans"), find(MenuFilter(diet = Diet.VEGAN)))
-        assertEquals(listOf("steak"), find(MenuFilter(diet = Diet.MEAT)))
-        assertEquals(emptyList(), find(MenuFilter(diet = Diet.FISH)))
+    fun `AC-33-5 meatless and vegetarian include the stricter diets`() {
+        val tuna = ingredient(sampleFood("tuna", origin = FoodOrigin.FISH), 100.0)
+        val finder = MenuFinder(menus + sampleMenu("tuna", ingredients = listOf(tuna)))
+        val found = DietChoice.entries.associateWith { diet -> finder.find(MenuFilter(diet = diet)).menus.map { it.name } }
+        val expected = mapOf(
+            DietChoice.MEAT to listOf("steak"),
+            DietChoice.MEATLESS to listOf("beans", "eggs", "tuna"),
+            DietChoice.FISH to listOf("tuna"),
+            DietChoice.VEGETARIAN to listOf("beans", "eggs"),
+            DietChoice.VEGAN to listOf("beans"),
+        )
+        assertEquals(expected, found)
+    }
+
+    @Test
+    fun `AC-33-4 finds the menus with every chosen tag`() {
+        val filling = Nutrition(100.0, 10.0, 5.0, 2.0, 5.0)
+        fun menuOf(name: String, food: Food) = sampleMenu(name, ingredients = listOf(ingredient(food, 100.0)))
+        val both = menuOf("both", sampleFood("a", nutrition = filling, fodmapLimits = emptyMap()))
+        val lowFodmap = menuOf("gentle", sampleFood("b", fodmapLimits = emptyMap()))
+        val deficit = menuOf("light", sampleFood("c", nutrition = filling))
+        val finder = MenuFinder(listOf(both, lowFodmap, deficit))
+        fun find(filter: MenuFilter) = finder.find(filter).menus.map { it.name }
+        val gentle = MenuFilter().toggled(MenuTag.LOW_FODMAP)
+        assertEquals(listOf("both", "gentle"), find(gentle))
+        assertEquals(listOf("both"), find(gentle.toggled(MenuTag.DEFICIT)))
+        assertEquals(listOf("both", "light"), find(gentle.toggled(MenuTag.DEFICIT).toggled(MenuTag.LOW_FODMAP)))
+        assertEquals(emptyList(), find(gentle.copy(diet = DietChoice.MEAT)))
     }
 }

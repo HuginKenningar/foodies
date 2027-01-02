@@ -11,7 +11,7 @@ interface FoodDao {
     @Query(
         """
         SELECT food.id, name, category, unit, place, origin, milliKcal, proteinMg, carbsMg, fatMg, fiberMg,
-            COALESCE(food_price.priceCents, food.priceCents) AS priceCents, pieceMg, pieceName, source
+            COALESCE(food_price.priceCents, food.priceCents) AS priceCents, pieceMg, pieceName, source, fodmapLimits
         FROM food LEFT JOIN food_price ON food_price.foodId = food.id
         """,
     )

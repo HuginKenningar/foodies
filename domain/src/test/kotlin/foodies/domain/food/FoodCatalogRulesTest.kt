@@ -56,6 +56,14 @@ class FoodCatalogRulesTest {
     }
 
     @Test
+    fun `AC-54-1 rejects an empty FODMAP limit`() {
+        fun problemsWith(grams: Double) =
+            problems(CatalogFood(sampleFood(fodmapLimits = mapOf(Fodmap.LACTOSE to Amount.ofGrams(grams)))))
+        assertEquals(listOf(FoodProblem.INVALID_LIMIT), problemsWith(0.0))
+        assertEquals(emptyList(), problemsWith(0.001))
+    }
+
+    @Test
     fun `names the food with the problem`() {
         val result = catalogProblems(listOf(CatalogFood(sampleFood("a", price = null)), CatalogFood(sampleFood("b"))))
         assertEquals(listOf(FoodId("a") to FoodProblem.MISSING_PRICE), result)

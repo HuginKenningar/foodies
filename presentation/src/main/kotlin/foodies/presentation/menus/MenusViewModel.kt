@@ -12,6 +12,7 @@ import foodies.domain.menu.MenuFinder
 import foodies.domain.menu.MenuMatches
 import foodies.domain.menu.MenuOrigin
 import foodies.domain.menu.MenuRepository
+import foodies.domain.menu.MenuTag
 import foodies.domain.profile.ProfileRepository
 import foodies.presentation.common.toState
 import java.time.LocalDate
@@ -29,7 +30,7 @@ data class MenusState(
     val counts: Map<MenuOrigin, Int> = emptyMap(),
 ) {
     val activeFilters: Int
-        get() = listOf(filter.slot, filter.diet, filter.maxMinutes, filter.maxKcal).count { it != null } +
+        get() = listOf(filter.slot, filter.diet, filter.maxMinutes, filter.maxKcal).count { it != null } + filter.tags.size +
             if (onlyFitting) 1 else 0
 }
 
@@ -56,6 +57,8 @@ class MenusViewModel(
     }.toState(viewModelScope, MenusState())
 
     fun change(change: MenuFilter.() -> MenuFilter) = input.update { it.copy(filter = it.filter.change()) }
+
+    fun toggle(tag: MenuTag) = change { toggled(tag) }
 
     fun showOnlyFitting(onlyFitting: Boolean) = input.update { it.copy(onlyFitting = onlyFitting) }
 

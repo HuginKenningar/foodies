@@ -2,6 +2,7 @@ package foodies.data.catalog
 
 import foodies.domain.food.Amount
 import foodies.domain.food.CatalogFood
+import foodies.domain.food.Fodmap
 import foodies.domain.food.Food
 import foodies.domain.food.FoodCategory
 import foodies.domain.food.FoodId
@@ -32,6 +33,7 @@ internal data class FoodJson(
     val pieceName: String? = null,
     val source: String? = null,
     val energyNote: String? = null,
+    val fodmapLimits: Map<String, Double>? = null,
 )
 
 private fun FoodJson.toCatalogFood() = CatalogFood(
@@ -46,6 +48,9 @@ private fun FoodJson.toCatalogFood() = CatalogFood(
         price = priceCents?.let(::Price),
         piece = pieceGrams?.let { Piece(Amount.ofGrams(it), pieceName) },
         source = source,
+        fodmapLimits = fodmapLimits?.entries?.associate { (fodmap, grams) ->
+            Fodmap.valueOf(fodmap.uppercase()) to Amount.ofGrams(grams)
+        },
     ),
     energyNote = energyNote,
 )

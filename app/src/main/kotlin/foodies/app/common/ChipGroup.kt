@@ -20,6 +20,16 @@ fun <T> ChipGroup(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,
+) = MultiChipGroup(options, setOfNotNull(selected), labelOf, onSelect, modifier, title)
+
+@Composable
+fun <T> MultiChipGroup(
+    options: List<T>,
+    selected: Set<T>,
+    labelOf: (T) -> Int,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    title: String? = null,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         title?.let {
@@ -30,7 +40,7 @@ fun <T> ChipGroup(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             options.forEach { option ->
-                FoodiesChip(stringResource(labelOf(option)), option == selected, { onSelect(option) })
+                FoodiesChip(stringResource(labelOf(option)), option in selected, { onSelect(option) })
             }
         }
     }

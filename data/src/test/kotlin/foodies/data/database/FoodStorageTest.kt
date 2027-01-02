@@ -2,6 +2,7 @@ package foodies.data.database
 
 import foodies.data.catalog.CatalogLoader
 import foodies.domain.food.Amount
+import foodies.domain.food.Fodmap
 import foodies.domain.food.Food
 import foodies.domain.food.FoodCategory
 import foodies.domain.food.FoodId
@@ -65,6 +66,15 @@ class FoodStorageTest {
         repository.changePrice(chicken, Price(999))
         repository.resetPrice(chicken)
         assertEquals(reference, food(chicken)?.price)
+    }
+
+    @Test
+    fun `AC-54-1 AC-54-2 stores the FODMAP limits of a food`() = databaseTest {
+        val limits = mapOf(Fodmap.FRUCTOSE to Amount.ofGrams(45.0), Fodmap.OLIGOSACCHARIDES to Amount.ofGrams(40.0))
+        listOf(null, emptyMap(), limits).forEach {
+            repository.saveCustom(custom.copy(fodmapLimits = it))
+            assertEquals(it, food(custom.id)?.fodmapLimits)
+        }
     }
 
     @Test

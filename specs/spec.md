@@ -1,8 +1,8 @@
 # Foodies: especificación
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.3
-- **Fecha:** 2027-01-01
+- **Versión:** v0.4
+- **Fecha:** 2027-01-02
 - **Prefijo:** `FOOD`
 
 Este documento dice **qué** hace la aplicación y **por qué**. El **cómo** está en `plan.md`. Si el código y la spec no coinciden, uno de los dos está mal: primero se corrige la spec y después el código.
@@ -53,6 +53,7 @@ Cada móvil tiene **un solo perfil personal**. Los demás miembros de la familia
 | Menú | Plato con ingredientes y cantidades por ración, pasos y tiempo |
 | Ración | Cantidad de un menú para una persona. Admite fracciones |
 | Macros | Proteínas, hidratos de carbono y grasas |
+| FODMAP | Hidratos de carbono que fermentan en el intestino y que algunas personas digieren mal |
 | Gasto diario | Calorías que se gastan en un día normal, sin contar el ejercicio registrado |
 | Objetivo diario | Calorías y macros que conviene tomar ese día, sin contar el ejercicio |
 | Calorías devueltas | Calorías que el ejercicio registrado añade a lo que se puede comer ese día |
@@ -208,9 +209,10 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 
 ### 5.8 Menús
 
-**FOOD-R-30.** El sistema DEBERÁ incluir 207 menús predefinidos: los 69 de Comida en familia y 138 nuevos.
+**FOOD-R-30.** El sistema DEBERÁ incluir 250 menús predefinidos: los 69 de Comida en familia y 181 nuevos.
 - **AC-30.1** El sistema DEBERÁ incluir al menos 30 desayunos, 20 meriendas y 50 cenas entre los menús.
 - **AC-30.2** El sistema DEBERÁ indicar en todos los menús las cantidades de todo ingrediente que aporte calorías, incluido el aceite.
+- **AC-30.3** El sistema DEBERÁ incluir al menos 30 menús bajos en FODMAP, 55 para déficit y 18 que cumplan las dos cosas. Entre estos últimos habrá al menos 4 desayunos, 4 meriendas y 10 cenas.
 
 **FOOD-R-31.** El sistema DEBERÁ calcular las calorías, macros y coste de cada menú por ración a partir de sus ingredientes.
 - **AC-31.1** CUANDO una ración tenga 100 g de un alimento de 350 kcal y 10 g de otro de 900 kcal por 100 g, el sistema DEBERÁ mostrar 440 kcal.
@@ -221,13 +223,26 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 - **AC-32.2** SI un menú no tiene nombre o ingredientes, ENTONCES el sistema NO DEBERÁ guardarlo.
 
 **FOOD-R-33.** El sistema DEBERÁ permitir filtrar los menús por «Todos», «Predefinidos» y «Míos».
-- **AC-33.1** CUANDO haya 207 predefinidos y 3 propios, el sistema DEBERÁ mostrar 210, 207 y 3 en cada filtro.
+- **AC-33.1** CUANDO haya 250 predefinidos y 3 propios, el sistema DEBERÁ mostrar 253, 250 y 3 en cada filtro.
 - **AC-33.2** El sistema DEBERÁ permitir combinar ese filtro con búsqueda, momento del día, tiempo, dieta y calorías máximas.
 - **AC-33.3** DONDE haya un objetivo, el sistema DEBERÁ permitir filtrar los menús que caben en las calorías que quedan hoy.
+- **AC-33.4** El sistema DEBERÁ permitir filtrar por «Bajo en FODMAP» y por «Para déficit», por separado o a la vez, y combinarlos con los demás filtros. Con los dos activos solo se muestran los menús que cumplen ambos.
+- **AC-33.5** CUANDO se filtre por «Sin carne», el sistema DEBERÁ mostrar los menús con pescado, vegetarianos y veganos. CUANDO se filtre por «Vegetariano», DEBERÁ mostrar también los veganos.
+- **AC-33.6** MIENTRAS se use «Solo comidas», el sistema NO DEBERÁ mostrar el filtro ni la etiqueta «Para déficit».
 
 **FOOD-R-34.** El sistema DEBERÁ clasificar cada menú como con carne, con pescado, vegetariano o vegano a partir de sus ingredientes.
 - **AC-34.1** CUANDO un menú lleve atún y ninguna carne, el sistema DEBERÁ clasificarlo como pescado.
 - **AC-34.2** El sistema DEBERÁ avisar de que la clasificación no sirve para alergias.
+
+**FOOD-R-54.** El sistema DEBERÁ marcar como «Bajo en FODMAP» los menús, predefinidos o propios, cuya ración no pase de los límites de sus ingredientes.
+- **AC-54.1** El sistema DEBERÁ sumar, para cada grupo de FODMAP (fructanos y galactanos, fructosa, lactosa y polioles), la parte del límite que ocupa cada ingrediente, y marcar el menú solo si ningún grupo pasa del límite completo.
+- **AC-54.2** SI un menú lleva un alimento sin límite conocido, incluidos los creados por la persona, ENTONCES el sistema NO DEBERÁ marcarlo.
+- **AC-54.3** El sistema DEBERÁ avisar, en los filtros y en los menús marcados, de que es una orientación y de que esta dieta se sigue con un profesional.
+
+**FOOD-R-55.** El sistema DEBERÁ marcar como «Para déficit» los menús, predefinidos o propios, moderados en calorías y saciantes.
+- **AC-55.1** El sistema DEBERÁ marcar un menú si su ración cumple las tres condiciones: no pasa de 350 kcal en el desayuno, 200 en la merienda y 500 en la comida o la cena; al menos el 20 % de sus calorías viene de las proteínas; y tiene al menos 1,5 g de fibra por cada 100 kcal.
+- **AC-55.2** CUANDO un menú sirva para varios momentos, el sistema DEBERÁ aplicar el límite de calorías más bajo.
+- **AC-55.3** SI un menú no tiene momento o lleva un alimento propio sin calorías, ENTONCES el sistema NO DEBERÁ marcarlo.
 
 ### 5.9 Despensa
 
@@ -366,7 +381,10 @@ Cada recorrido tendrá al menos una prueba de integración de principio a fin.
 
 | Punto | Lectura |
 |---|---|
-| «El doble de los que ya tiene» | Se suman 138 menús a los 69 actuales: 207 en total |
+| «El doble de los que ya tiene» | Se suman 138 menús a los 69 actuales: 207 en total. El 2027-01-02 se añaden 43 para las dietas bajas en FODMAP y para déficit: 250 |
+| «Dietas Foodmaps» | Dieta baja en FODMAP |
+| «Sin carne» | Sin carne, pero puede llevar pescado. Para excluirlo está «Vegetariano» |
+| Límites de `FOOD-R-54` y `FOOD-R-55` | Los de FODMAP son iguales o más bajos que los de las guías sanitarias citadas en el plan. Las proporciones de proteína y fibra son las que la UE exige para anunciar «alto contenido de proteínas» y «fuente de fibra». Los topes de calorías son una elección del proyecto |
 | «Menú» | Un plato o combinación con cantidades por ración, no la planificación de un día entero |
 | Lista de la compra | No se pidió, así que solo se muestra qué falta y cuánto cuesta |
 | Licencia | MIT, para que cualquiera pueda usar y modificar el código |
@@ -379,3 +397,4 @@ Cada recorrido tendrá al menos una prueba de integración de principio a fin.
 | v0.1 | 2027-01-01 | Primera propuesta |
 | v0.2 | 2027-01-01 | La asistencia se comparte por el wifi de casa (`FOOD-Q-01`): cambian R-41 y AC-43.1, se añade R-52 |
 | v0.3 | 2027-01-01 | Lector de códigos de barras para la despensa con consulta a Open Food Facts, elegido por Hugin: se añade R-53 y cambia AC-43.1 |
+| v0.4 | 2027-01-02 | Menús bajos en FODMAP y para déficit, pedidos por Hugin: se añaden R-54 y R-55 y cambian R-30 y R-33 |

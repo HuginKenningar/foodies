@@ -26,7 +26,7 @@ class MenusJourneyTest {
     private fun openMenus() {
         app.startWith(sampleProfile)
         app.tap("Menús")
-        app.sees("Todos (207)")
+        app.sees("Todos (250)")
     }
 
     private fun openMenu(name: String) {
@@ -90,11 +90,24 @@ class MenusJourneyTest {
         app.tap("Filtros (5)")
         app.tap("Hasta 300")
         app.tap("Quitar filtros")
-        app.tap("Ver 207 menús")
+        app.tap("Ver 250 menús")
         app.write("Buscar menú", "zzz")
         app.sees("No hay ningún menú con esos filtros.")
         app.tap("Míos (0)")
         app.sees("Todos (0)")
+    }
+
+    @Test
+    fun `AC-33-4 AC-33-5 AC-54-3 finds meatless menus for both diets`() {
+        openMenus()
+        app.tap("Filtros")
+        app.sees("«Bajo en FODMAP» es una orientación", substring = true)
+        listOf("Sin carne", "Bajo en FODMAP", "Para déficit").forEach(app::tapInSheet)
+        app.tap("Ver", substring = true)
+        app.sees("Filtros (3)")
+        openMenu("Merluza con acelgas y patata")
+        app.sees("30 min · Con pescado · Comida · Cena · Bajo en FODMAP · Para déficit")
+        app.sees("Esta dieta se sigue con un médico o dietista", substring = true)
     }
 
     @Test
@@ -154,9 +167,14 @@ class MenusJourneyTest {
     }
 
     @Test
-    fun `FOOD-S-08 only meals has menus without a diary`() {
+    fun `FOOD-S-08 AC-33-6 only meals has menus without a diary`() {
         app.startWith(sampleProfile.copy(mode = AppMode.MEALS))
-        openMenu("Pollo al limón")
+        app.tap("Filtros")
+        app.sees("Bajo en FODMAP")
+        app.doesNotSee("Para déficit")
+        app.tap("Ver 250 menús")
+        openMenu("Merluza con acelgas y patata")
         app.doesNotSee("Añadir al diario")
+        app.sees("30 min · Con pescado · Comida · Cena · Bajo en FODMAP")
     }
 }

@@ -18,6 +18,7 @@ data class FoodEntity(
     val pieceMg: Long?,
     val pieceName: String?,
     val source: String?,
+    val fodmapLimits: String?,
 )
 
 data class NutritionColumns(

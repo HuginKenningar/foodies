@@ -30,6 +30,8 @@ data class Menu(
 
     val diet: Diet = dietOf(ingredients.map { it.food.origin })
 
+    val tags: Set<MenuTag> = tagsOf(this)
+
     val weight: Amount = ingredients.fold(Amount(0)) { total, ingredient -> total + ingredient.amount }
 
     fun forServings(servings: Int): Menu {

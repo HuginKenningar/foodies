@@ -19,6 +19,7 @@ import foodies.app.common.kcalInDiet
 import foodies.app.common.label
 import foodies.app.common.macrosText
 import foodies.app.common.personLabel
+import foodies.app.common.tagsInDiet
 import foodies.designsystem.component.FoodiesCard
 import foodies.domain.menu.Menu
 
@@ -26,7 +27,8 @@ import foodies.domain.menu.Menu
 fun menuDetail(menu: Menu): String {
     val minutes = if (menu.minutes == 0) null else stringResource(R.string.minutes_value, menu.minutes)
     val slots = menu.slots.map { stringResource(it.label) }
-    return (listOfNotNull(minutes, stringResource(menu.diet.personLabel)) + slots).joinToString(" · ")
+    val tags = tagsInDiet(menu.tags).map { stringResource(it.personLabel) }
+    return (listOfNotNull(minutes, stringResource(menu.diet.personLabel)) + slots + tags).joinToString(" · ")
 }
 
 @Composable

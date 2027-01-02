@@ -6,9 +6,10 @@ import foodies.domain.food.Amount
 import foodies.domain.goal.Goal
 import foodies.domain.goal.GoalChoice
 import foodies.domain.goal.Macros
-import foodies.domain.menu.Diet
+import foodies.domain.menu.DietChoice
 import foodies.domain.menu.MenuFilter
 import foodies.domain.menu.MenuOrigin
+import foodies.domain.menu.MenuTag
 import foodies.presentation.FakeDiaryRepository
 import foodies.presentation.FakeExerciseRepository
 import foodies.presentation.FakeGoalRepository
@@ -67,11 +68,14 @@ class MenusViewModelTest : ViewModelTest() {
     }
 
     @Test
-    fun `counts and clears the filters keeping the search`() = observing(viewModel.state) {
+    fun `AC-33-4 counts and clears the filters keeping the search`() = observing(viewModel.state) {
         assertEquals(0, state.activeFilters)
-        viewModel.change { copy(MenuOrigin.CATALOG, "b", MealSlot.LUNCH, Diet.VEGAN, maxMinutes = 30) }
+        viewModel.change { copy(MenuOrigin.CATALOG, "b", MealSlot.LUNCH, DietChoice.VEGAN, maxMinutes = 30) }
         viewModel.showOnlyFitting(true)
         assertEquals(4, state.activeFilters)
+        MenuTag.entries.forEach(viewModel::toggle)
+        assertEquals(MenuTag.entries.toSet(), state.filter.tags)
+        assertEquals(6, state.activeFilters)
         viewModel.clearFilters()
         assertEquals(0, state.activeFilters)
         assertEquals(MenuFilter(MenuOrigin.CATALOG, "b"), state.filter)

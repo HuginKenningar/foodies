@@ -29,7 +29,8 @@ class CatalogTest {
               {"id": "a", "name": "A", "category": "meat", "unit": "g", "place": "fridge", "origin": "meat",
                "kcal": 900, "protein": 60, "carbs": 60, "fat": 0, "fiber": 0},
               {"id": "a", "name": "B", "category": "drink", "unit": "ml", "place": "pantry", "origin": "plant",
-               "kcal": 0, "protein": 0, "carbs": 0, "fat": 0, "fiber": 0, "priceCents": 1, "source": "x"}
+               "kcal": 0, "protein": 0, "carbs": 0, "fat": 0, "fiber": 0, "priceCents": 1, "source": "x",
+               "fodmapLimits": {"lactose": 0}}
             ]
         """.trimIndent()
         val problems = catalogProblems(parseCatalogFoods(broken))

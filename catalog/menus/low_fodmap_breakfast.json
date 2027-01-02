@@ -1,0 +1,48 @@
+[
+  {"id": "gachas-sin-lactosa-frambuesas", "name": "Gachas sin lactosa con frambuesas", "slots": ["breakfast"], "minutes": 8,
+   "ingredients": {"avena": 30, "leche-sin-lactosa": 220, "frambuesas": 60, "huevo-clara": 60, "canela": 0.5},
+   "steps": [
+     "Cuece la avena con la leche 5 minutos, sin dejar de remover.",
+     "Baja el fuego, añade la clara poco a poco y remueve 2 minutos más, hasta que cuaje.",
+     "Sirve con las frambuesas y la canela."]},
+  {"id": "yogur-sin-lactosa-chia-fresas", "name": "Yogur sin lactosa con chía y fresas", "slots": ["breakfast"], "minutes": 5,
+   "ingredients": {"yogur-sin-lactosa": 250, "chia": 15, "fresas": 65, "tortitas-arroz": 9},
+   "steps": [
+     "Mezcla el yogur con la chía y deja que repose 5 minutos.",
+     "Añade las fresas en láminas y la tortita de arroz troceada."]},
+  {"id": "revuelto-acelgas-pan-sin-gluten", "name": "Revuelto de acelgas con tostada sin gluten", "slots": ["breakfast"], "minutes": 10,
+   "ingredients": {"huevo": 55, "huevo-clara": 90, "acelgas": 80, "pan-sin-gluten": 36, "zanahoria": 50, "aceite": 3, "sal": 0.5},
+   "steps": [
+     "Saltea las acelgas en tiras con el aceite 4 minutos.",
+     "Añade el huevo y las claras batidos con la sal y remueve hasta que cuajen.",
+     "Sirve con el pan tostado y la zanahoria en bastones."]},
+  {"id": "tostada-queso-fresco-frambuesas", "name": "Tostada sin gluten con queso fresco y frambuesas", "slots": ["breakfast"], "minutes": 5,
+   "ingredients": {"pan-sin-gluten": 50, "queso-fresco-sin-lactosa": 50, "frambuesas": 60, "canela": 0.3},
+   "steps": [
+     "Tuesta el pan.",
+     "Reparte el queso fresco y cubre con las frambuesas y la canela."]},
+  {"id": "tortitas-arroz-pollo-pepino", "name": "Tortitas de arroz con pollo y pepino", "slots": ["breakfast"], "minutes": 10,
+   "ingredients": {"tortitas-arroz": 27, "pollo-pechuga": 80, "pepino": 100, "zanahoria": 100, "mostaza": 5, "aceite": 4, "sal": 0.5},
+   "steps": [
+     "Haz el pollo en láminas finas a la plancha con el aceite y la sal.",
+     "Unta las tortitas con la mostaza.",
+     "Reparte el pollo y el pepino, y acompaña con la zanahoria en bastones."]},
+  {"id": "gachas-sin-lactosa-fresas-chia", "name": "Gachas sin lactosa con fresas y semillas", "slots": ["breakfast"], "minutes": 10,
+   "ingredients": {"avena": 20, "chia": 6, "leche-sin-lactosa": 250, "fresas": 65, "tortitas-arroz": 18, "azucar": 5},
+   "steps": [
+     "Cuece la avena y la chía con la leche 6 minutos, sin dejar de remover.",
+     "Endulza con el azúcar y sirve con las fresas.",
+     "Acompaña con las tortitas de arroz."]},
+  {"id": "tostada-huevo-serrano-sin-gluten", "name": "Tostada sin gluten con huevo y jamón serrano", "slots": ["breakfast"], "minutes": 10,
+   "ingredients": {"pan-sin-gluten": 50, "huevo": 110, "jamon-serrano": 20, "naranja": 130, "aceite": 5},
+   "steps": [
+     "Tuesta el pan y riégalo con parte del aceite.",
+     "Haz los huevos a la plancha con el resto del aceite.",
+     "Monta la tostada con los huevos y el jamón, y toma la naranja aparte."]},
+  {"id": "arroz-leche-sin-lactosa-desayuno", "name": "Arroz con leche sin lactosa y canela", "slots": ["breakfast", "snack"], "minutes": 30,
+   "ingredients": {"arroz-redondo": 40, "leche-sin-lactosa": 250, "limon": 5, "azucar": 8, "canela": 0.5},
+   "steps": [
+     "Calienta la leche con la canela y un trozo de piel de limón.",
+     "Añade el arroz y cuece a fuego suave 25 minutos, removiendo a menudo.",
+     "Endulza con el azúcar y deja que se temple."]}
+]

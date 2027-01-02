@@ -16,6 +16,7 @@ fun sampleFood(
     source: String? = "sample",
     origin: FoodOrigin = FoodOrigin.PLANT,
     piece: Piece? = null,
+    fodmapLimits: FodmapLimits? = null,
 ) = Food(
     id = FoodId(id),
     name = name,
@@ -27,4 +28,5 @@ fun sampleFood(
     price = price,
     piece = piece,
     source = source,
+    fodmapLimits = fodmapLimits,
 )
