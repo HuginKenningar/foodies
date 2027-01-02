@@ -2,7 +2,7 @@
 
 - **Estado:** PREPARADA
 - **Fecha:** 2027-01-01
-- **Cumple:** `spec.md` v0.9 y `plan.md` v0.9
+- **Cumple:** `spec.md` v0.10 y `plan.md` v0.10
 
 ## 1. Reglas
 
@@ -492,6 +492,18 @@ Semana, familia, sincronización por wifi y despensa.
   - Resultado: `domain/product`, `presentation/home`, `app/home`
   - Comprobación: Unitarias, mutación e interfaz
   - Depende de: T-85, B-04
+- [x] `FOOD-B-07` Los títulos y los botones salen con letra fina en algunos móviles.
+  - Hecha: 2027-01-02
+  - Cumple: AC-49.1; plan §7
+  - Resultado: `designsystem`
+  - Comprobación: Unitaria y capturas. Falta un móvil real
+  - Depende de: Ninguna
+- [x] `FOOD-T-92` Ampliar el README y explicar cómo publicar.
+  - Hecha: 2027-01-02
+  - Cumple: AC-51.2; plan §10
+  - Resultado: `README.md`, `docs/`
+  - Comprobación: Los enlaces y los comandos existen
+  - Depende de: T-70
 - [x] `FOOD-B-06` Faltan los degradados de la referencia visual en tarjetas, botones y fondo.
   - Hecha: 2027-01-02
   - Cumple: AC-49.1; FOOD-D-08, plan §7
@@ -645,3 +657,4 @@ Primera versión instalable desde el repositorio.
 | v0.6 | 2027-01-02 | Lo visto en la prueba con dos móviles (spec v0.7): B-02, B-03 y T-85 a T-88 |
 | v0.7 | 2027-01-02 | El escáner no lee en vertical (spec v0.8): B-04 |
 | v0.8 | 2027-01-02 | Ficha del producto escaneado (spec v0.9): T-89 a T-91, B-05 y B-06 |
+| v0.9 | 2027-01-02 | Letra más gruesa y README ampliado: B-07 y T-92 |

@@ -1,7 +1,7 @@
 # Foodies: especificación
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.9
+- **Versión:** v0.10
 - **Fecha:** 2027-01-02
 - **Prefijo:** `FOOD`
 
@@ -29,7 +29,6 @@ La aplicación es gratuita, de código abierto y cualquiera puede instalarla. To
 
 - Cuentas de usuario, servidor propio y sincronización fuera del wifi de casa.
 - Búsqueda de alimentos por nombre en internet. Sí se consulta el código de barras de un producto (`FOOD-R-53`).
-- Compartir la despensa o la lista de la compra entre móviles.
 - Precios de los productos de droguería y perfumería.
 - Precios actualizados desde un supermercado. Los precios son de referencia y se pueden editar.
 - Conexión con pulseras, relojes o Health Connect.
@@ -481,3 +480,4 @@ Cada recorrido tendrá al menos una prueba de integración de principio a fin.
 | v0.7 | 2027-01-02 | Tras la prueba de Hugin con dos móviles: nombre obligatorio al unirse (R-52), despensa, compra y platos compartidos (R-60, cambia AC-41.5), tamaño de ración (R-61), calorías en la despensa (AC-35.2, AC-53.9) y enfoque del escáner (AC-53.10) |
 | v0.8 | 2027-01-02 | El escáner lee el código en cualquier posición (AC-53.11), tras la prueba en un móvil real |
 | v0.9 | 2027-01-02 | Al escanear se abre directamente la ficha del producto (AC-53.1, AC-53.4, AC-53.12, AC-53.13), con las calorías comprobadas (AC-53.14), corregible (AC-53.15) y con lectura de la tabla del envase (R-62), elegida por Hugin. Los textos de la cena hablan de cenar (AC-52.9) |
+| v0.10 | 2027-01-02 | §2 deja de decir que no se comparten la despensa y la compra, que ya se comparten desde la v0.7 |

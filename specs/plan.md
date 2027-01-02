@@ -1,7 +1,7 @@
 # Foodies: plan técnico
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.9
+- **Versión:** v0.10
 - **Fecha:** 2027-01-02
 - **Cumple:** `spec.md` v0.9
 
@@ -156,7 +156,7 @@ Estilo definido dentro del propio proyecto, sin importar ningún paquete.
 | Éxito, aviso y error | `#40FD88`, `#FFD95D`, `#FF7C81` | `#006E33`, `#725B00`, `#B7002F` |
 
 - Los halos y los brillos llegan hasta donde el texto sigue siendo legible. La prueba de contraste los incluye.
-- Letra Plus Jakarta Sans (licencia OFL), incluida en la aplicación. Títulos en 600 y etiquetas en 500.
+- Letra Plus Jakarta Sans (licencia OFL), incluida en la aplicación. Títulos y botones en 700, etiquetas pequeñas en 600 y texto en 400. Cada grosor es un archivo fijo, porque hay móviles que no aplican los grosores de una letra variable.
 - Esquinas: 10 dp en botones, 16 dp en tarjetas y 8 dp en el resto.
 - Iconos Material Symbols Rounded (licencia Apache 2.0), solo los que se usan.
 - Una prueba recorre todas las parejas de texto y fondo y falla si alguna baja de 4,5:1.
@@ -310,3 +310,4 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | v0.7 | 2027-01-02 | Despensa, compra y platos compartidos, tamaño de ración, datos de la etiqueta y enfoque |
 | v0.8 | 2027-01-02 | El escáner prueba la imagen girada y con más resolución |
 | v0.9 | 2027-01-02 | Ficha del producto escaneado, comprobación de las calorías y lectura de la tabla del envase (§8 bis). Degradados de la referencia visual (§7) |
+| v0.10 | 2027-01-02 | Letra más gruesa, con un archivo por grosor (§7) |
