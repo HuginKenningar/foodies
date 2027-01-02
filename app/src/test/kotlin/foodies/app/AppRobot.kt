@@ -1,6 +1,7 @@
 package foodies.app
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.SemanticsNodeInteractionCollection
 import androidx.compose.ui.test.hasClickAction
@@ -41,12 +42,21 @@ class AppRobot(private val compose: ComposeTestRule) {
 
     fun tapInSheet(text: String) = tapOne(text, substring = false) { onLast() }
 
+    fun tapBelow(title: String, text: String) {
+        sees(title)
+        fun tops(matcher: SemanticsMatcher) =
+            compose.onAllNodes(matcher).fetchSemanticsNodes().map { it.boundsInRoot.top }
+        val limit = tops(hasText(title) and hasClickAction().not()).min()
+        val button = hasText(text, substring = true) and hasClickAction()
+        compose.onAllNodes(button)[tops(button).indexOfFirst { it > limit }].performClick()
+    }
+
     private fun tapOne(
         text: String,
         substring: Boolean,
         choose: SemanticsNodeInteractionCollection.() -> SemanticsNodeInteraction,
     ) {
-        val button = (hasText(text, substring) or hasContentDescription(text)) and
+        val button = (hasText(text, substring) or hasContentDescription(text, substring)) and
             hasClickAction() and hasSetTextAction().not()
         compose.waitUntilAtLeastOneExists(button, TIMEOUT_MILLIS)
         compose.onAllNodes(button).choose().performClick()

@@ -55,7 +55,7 @@ class FakePantryRepository(
     override suspend fun delete(id: Long) = items.update { all -> all.filter { it.id != id } }
 
     override suspend fun cook(meal: MealAtHome) {
-        cooked += items.value.takenBy(meal.dish?.ingredients.orEmpty())
+        cooked += items.value.takenBy(meal.ingredients)
         household.save(meal.plan.copy(isCooked = true))
     }
 

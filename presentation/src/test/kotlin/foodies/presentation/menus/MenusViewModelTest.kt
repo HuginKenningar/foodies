@@ -73,8 +73,8 @@ class MenusViewModelTest : ViewModelTest() {
         viewModel.change { copy(MenuOrigin.CATALOG, "b", MealSlot.LUNCH, DietChoice.VEGAN, maxMinutes = 30) }
         viewModel.showOnlyFitting(true)
         assertEquals(4, state.activeFilters)
-        MenuTag.entries.forEach(viewModel::toggle)
-        assertEquals(MenuTag.entries.toSet(), state.filter.tags)
+        listOf(MenuTag.LOW_FODMAP, MenuTag.DEFICIT).forEach(viewModel::toggle)
+        assertEquals(setOf(MenuTag.LOW_FODMAP, MenuTag.DEFICIT), state.filter.tags)
         assertEquals(6, state.activeFilters)
         viewModel.clearFilters()
         assertEquals(0, state.activeFilters)

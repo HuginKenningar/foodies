@@ -51,7 +51,7 @@ class HomeJourneyTest {
 
     private fun openTodayLunch() {
         app.tap("Semana")
-        app.tap("Comida", substring = true)
+        app.tapBelow("Hoy", "Comida")
         app.sees("Hoy, comida")
     }
 
@@ -67,7 +67,7 @@ class HomeJourneyTest {
         openTodayLunch()
         app.tap("Elegir plato")
         app.write("Buscar menú", "pollo")
-        app.tap("pollo", substring = true)
+        app.tap("Pollo", substring = true)
         app.sees("No encaja con la dieta de Eva.")
         app.tap("Un invitado más")
         app.sees("3 raciones")

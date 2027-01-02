@@ -19,12 +19,14 @@ import foodies.app.R
 import foodies.app.navigation.Navigator
 import foodies.app.navigation.Tab
 import foodies.app.navigation.TabTitle
+import foodies.app.shopping.ShoppingRoute
 import foodies.data.DataContainer
 import foodies.designsystem.component.FoodiesChip
 
 private enum class HomeSection(val label: Int, val content: @Composable (DataContainer, Navigator) -> Unit) {
     WEEK(R.string.section_week, { container, _ -> WeekRoute(container) }),
-    PANTRY(R.string.section_pantry, { container, _ -> PantryRoute(container) }),
+    SHOPPING(R.string.section_shopping, { container, _ -> ShoppingRoute(container) }),
+    PANTRY(R.string.section_pantry, { container, _ -> PantrySection(container) }),
     COOK(R.string.section_cook, { container, navigator -> CookableRoute(container, navigator) }),
     FAMILY(R.string.section_family, { container, _ -> FamilyRoute(container) }),
 }
@@ -34,14 +36,17 @@ fun HomeRoute(container: DataContainer, navigator: Navigator) {
     var section by rememberSaveable { mutableStateOf(HomeSection.WEEK) }
     Column(Modifier.fillMaxSize()) {
         TabTitle(Tab.HOME)
-        Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            HomeSection.entries.forEach { option ->
-                FoodiesChip(stringResource(option.label), option == section, { section = option })
-            }
-        }
+        SectionChips(HomeSection.entries, section, HomeSection::label) { section = it }
         section.content(container, navigator)
+    }
+}
+
+@Composable
+internal fun <T> SectionChips(options: List<T>, selected: T, labelOf: (T) -> Int, onSelect: (T) -> Unit) {
+    Row(
+        modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        options.forEach { option -> FoodiesChip(stringResource(labelOf(option)), option == selected, { onSelect(option) }) }
     }
 }

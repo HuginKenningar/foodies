@@ -6,6 +6,7 @@ import foodies.data.database.MenuRow
 import foodies.data.database.toEntity
 import foodies.domain.exercise.Exercise
 import foodies.domain.food.CatalogFood
+import foodies.domain.supply.SupplySuggestion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -24,6 +25,8 @@ internal fun AssetManager.readCatalogFoods(): List<CatalogFood> = readAll("foods
 internal fun AssetManager.readCatalogExercises(): List<Exercise> = readAll("exercises", ::parseCatalogExercises)
 
 internal fun AssetManager.readCatalogMenus(): List<MenuRow> = readAll("menus", ::parseCatalogMenus)
+
+internal fun AssetManager.readSupplySuggestions(): List<SupplySuggestion> = readAll("supplies", ::parseSupplySuggestions)
 
 private fun <T> AssetManager.readAll(folder: String, parse: (String) -> List<T>): List<T> =
     list(folder).orEmpty().flatMap { file ->

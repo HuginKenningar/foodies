@@ -16,6 +16,7 @@ import foodies.domain.household.MealAtHome
 import foodies.domain.household.MealMoment
 import foodies.domain.household.Member
 import foodies.domain.household.MemberId
+import foodies.domain.household.PlannedDish
 import foodies.domain.household.PlannedMeal
 import foodies.domain.household.UsualMeal
 import foodies.domain.menu.Diet
@@ -58,7 +59,7 @@ class HomeStorageTest {
         MenuId("rice"), "Arroz", setOf(MealSlot.LUNCH), 20,
         listOf(MenuIngredient(rice, Amount.ofGrams(90.0))), emptyList(), isCustom = true,
     )
-    private val meal = MealAtHome(lunch, emptyList(), guests = 4, menu = dish)
+    private val meal = MealAtHome(PlannedMeal(lunch, listOf(PlannedDish(dish.id)), guests = 4), menus = listOf(dish))
 
     @Test
     fun `AC-53-2 AC-53-3 remembers the food of each barcode`() = databaseTest {
@@ -100,8 +101,13 @@ class HomeStorageTest {
     }
 
     @Test
-    fun `stores the dish of a meal`() = databaseTest {
-        val plan = PlannedMeal(lunch, MenuId("rice"), guests = 2)
+    fun `AC-59-3 AC-59-4 stores the dishes of a meal and who eats them`() = databaseTest {
+        val plan = PlannedMeal(
+            moment = lunch,
+            dishes = listOf(PlannedDish(MenuId("rice")), PlannedDish(MenuId("fish"), guests = 1), PlannedDish(MenuId("soup"))),
+            guests = 2,
+            choices = mapOf(ana.id to MenuId("soup"), leo.id to MenuId("fish")),
+        )
         household.save(PlannedMeal(lunch))
         household.save(PlannedMeal(lunch.copy(meal = HomeMeal.DINNER)))
         household.save(plan)
@@ -126,7 +132,7 @@ class HomeStorageTest {
         val before = items()
         pantry.cook(meal)
         assertEquals(140.0, items().single().amount.grams)
-        assertEquals(listOf(PlannedMeal(lunch, dish.id, guests = 4, isCooked = true)), household.plans.first())
+        assertEquals(listOf(meal.plan.copy(isCooked = true)), household.plans.first())
         pantry.undoCooking(lunch)
         assertEquals(before, items())
         assertFalse(household.plans.first().single().isCooked)
@@ -143,7 +149,7 @@ class HomeStorageTest {
         pantry.delete(before.single().id)
         pantry.undoCooking(lunch)
         assertEquals(before, items())
-        pantry.cook(meal.copy(menu = null))
+        pantry.cook(meal.copy(menus = emptyList()))
         assertEquals(before, items())
     }
 }

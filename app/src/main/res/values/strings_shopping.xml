@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_shopping">Compra</string>
+    <string name="pantry_foods">Alimentos</string>
+    <string name="supplies">Droguería y perfumería</string>
+    <string name="supply_cleaning">Droguería</string>
+    <string name="supply_toiletry">Perfumería</string>
+    <string name="stock_enough">Hay</string>
+    <string name="stock_low">Queda poco</string>
+    <string name="stock_out">No queda</string>
+    <string name="add_supply">Añadir producto</string>
+    <string name="edit_supply">Editar producto</string>
+    <string name="create_supply">Crear otro producto</string>
+    <string name="search_supply">Buscar producto de casa</string>
+    <string name="choose_supplies">Toca los que usas en casa. Puedes añadir varios seguidos.</string>
+    <string name="empty_supplies">Añade lo que usas en casa, como detergente o champú. Cuando quede poco, pasará solo a la lista de la compra.</string>
+    <string name="add_to_shopping">Añadir a la lista</string>
+    <string name="search_to_buy">Buscar o escribir algo</string>
+    <string name="add_named">Añadir «%1$s»</string>
+    <string name="only_in_list">Solo en la lista, sin pasar a la despensa</string>
+    <string name="empty_shopping">No hace falta comprar nada. Aquí aparece solo lo que falta para los platos de los próximos 7 días y los productos de casa que se acaban.</string>
+    <string name="shopping_foods">Comida</string>
+    <string name="other_things">Otras cosas</string>
+    <string name="needed_this_week">Falta para la semana</string>
+    <string name="added_by_hand">Añadido a mano</string>
+    <string name="needed_and_added">Falta para la semana y añadido a mano</string>
+    <string name="remove">Quitar</string>
+    <string name="bought">Comprado</string>
+    <string name="bought_detail">La comida ya está en la despensa. Toca algo para devolverlo a la lista.</string>
+    <string name="clear_bought">Quitar lo comprado de la lista</string>
+    <string name="goes_to_pantry">Pasará a la despensa con esta cantidad. Cámbiala si compras otra.</string>
+    <string name="mark_bought">Marcar como comprado</string>
+    <string name="remove_added">Quitar lo añadido a mano</string>
+</resources>

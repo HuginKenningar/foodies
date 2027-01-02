@@ -4,7 +4,7 @@
     <string name="section_pantry">Despensa</string>
     <string name="section_cook">Cocinar</string>
     <string name="section_family">Familia</string>
-    <string name="next_days">Desde el %1$s</string>
+    <string name="week_range">Del %1$s al %2$s</string>
     <string name="previous_week">Semana anterior</string>
     <string name="next_week">Semana siguiente</string>
     <string name="meal_with_dish">%1$s: %2$s</string>
@@ -30,6 +30,10 @@
     <string name="hide_list">Ocultar lista</string>
     <string name="nothing_missing">No falta nada para los platos elegidos.</string>
     <string name="choose_dish">Elegir plato</string>
+    <string name="add_dish">Añadir otro plato</string>
+    <string name="choose_eaters">Toca a quien coma este plato.</string>
+    <string name="fewer_dish_guests">Un invitado menos para %1$s</string>
+    <string name="more_dish_guests">Un invitado más para %1$s</string>
     <string name="change_dish">Cambiar plato</string>
     <string name="remove_dish">Quitar plato</string>
     <string name="cooked">Ya está cocinado</string>

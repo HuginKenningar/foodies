@@ -5,14 +5,17 @@ import androidx.lifecycle.viewModelScope
 import foodies.domain.diary.DiaryEntry
 import foodies.domain.diary.DiaryRepository
 import foodies.domain.diary.toEntry
+import foodies.domain.household.DishAtHome
 import foodies.domain.household.HouseholdRepository
 import foodies.domain.household.MealAtHome
 import foodies.domain.household.MealMoment
 import foodies.domain.household.Member
 import foodies.domain.household.PlannedMeal
 import foodies.domain.household.WEEK_DAYS
+import foodies.domain.household.mondayOf
 import foodies.domain.household.weekFrom
 import foodies.domain.menu.Menu
+import foodies.domain.menu.MenuId
 import foodies.domain.menu.MenuRepository
 import foodies.domain.menu.asFood
 import foodies.domain.menu.toFood
@@ -43,7 +46,7 @@ class WeekViewModel(
     profiles: ProfileRepository,
     private val today: LocalDate = LocalDate.now(),
 ) : ViewModel() {
-    private val input = MutableStateFlow(WeekInput(firstDay = today))
+    private val input = MutableStateFlow(WeekInput(firstDay = mondayOf(today)))
     private val firstDay = input.map { it.firstDay }.distinctUntilChanged()
     private val week = combine(firstDay, household.household, household.plans, menus.menus, ::weekFrom)
     private val ownDiary = firstDay
@@ -52,16 +55,14 @@ class WeekViewModel(
     val state: StateFlow<WeekState> =
         combine(input, week, pantry.items, menus.menus, ownDiary) { input, week, items, menus, own ->
             val selected = week.flatMap { it.meals }.find { it.moment == input.selected }
-            WeekState(today, week, shortageFrom(today, week, items), selected, input.query, matches(input, menus), own.ration(selected))
+            WeekState(today, week, shortageFrom(today, week, items), selected, input.query, matches(input, menus), own.rations(selected))
         }.toState(viewModelScope, WeekState(today))
 
     private class OwnDiary(val entries: List<DiaryEntry>, val profile: Profile?) {
-        fun ration(meal: MealAtHome?): Ration {
-            val menu = meal?.menu
-            return when {
-                profile?.mode != AppMode.DIET || menu == null || !meal.isCooked -> Ration.NOT_OFFERED
-                entries.any { it.isFrom(meal.moment, menu) } -> Ration.RECORDED
-                else -> Ration.OFFERED
+        fun rations(meal: MealAtHome?): Map<MenuId, Ration> {
+            if (profile?.mode != AppMode.DIET || meal == null || !meal.isCooked) return emptyMap()
+            return meal.menus.associate { menu ->
+                menu.id to if (entries.any { it.isFrom(meal.moment, menu) }) Ration.RECORDED else Ration.OFFERED
             }
         }
 
@@ -75,11 +76,13 @@ class WeekViewModel(
 
     fun select(moment: MealMoment) = input.update { it.copy(selected = moment) }
 
-    fun close() = input.update { it.copy(selected = null, query = null) }
+    fun close() = input.update { it.copy(selected = null, query = null, replaced = null) }
 
     fun searchDish(query: String) = input.update { it.copy(query = query) }
 
-    fun stopSearching() = input.update { it.copy(query = null) }
+    fun replaceDish(menu: Menu) = input.update { it.copy(query = "", replaced = menu.id) }
+
+    fun stopSearching() = input.update { it.copy(query = null, replaced = null) }
 
     fun setHome(member: Member, isHome: Boolean) = withSelected { meal ->
         household.change { it.setHome(member.id, meal.moment, isHome) }
@@ -89,19 +92,25 @@ class WeekViewModel(
         changePlan { it.copy(guests = (it.guests + change).coerceIn(guestsRange)) }
 
     fun chooseDish(menu: Menu) {
-        changePlan { it.copy(menuId = menu.id) }
+        val replaced = input.value.replaced
+        changePlan { it.withDish(menu.id, replaced) }
         stopSearching()
     }
 
-    fun removeDish() = changePlan { it.copy(menuId = null) }
+    fun removeDish(menu: Menu) = changePlan { it.withoutDish(menu.id) }
 
-    fun cook() = withSelected { if (it.menu != null && !it.isCooked) pantry.cook(it) }
+    fun serve(member: Member, menu: Menu) = changePlan { it.withChoice(member.id, menu.id) }
+
+    fun changeDishGuests(dish: DishAtHome, change: Int) = changePlan { plan ->
+        plan.withGuests(dish.menu.id, (dish.guests + change).coerceIn(0..plan.guests))
+    }
+
+    fun cook() = withSelected { if (it.menus.isNotEmpty() && !it.isCooked) pantry.cook(it) }
 
     fun undoCooking() = withSelected { pantry.undoCooking(it.moment) }
 
-    fun recordRation() = withSelected { meal ->
-        val menu = meal.menu ?: return@withSelected
-        if (state.value.ration == Ration.OFFERED) {
+    fun recordRation(menu: Menu) = withSelected { meal ->
+        if (state.value.rations[menu.id] == Ration.OFFERED) {
             diary.save(menu.toFood().toEntry(menu.weight, meal.moment.date, meal.moment.meal.slot))
         }
     }

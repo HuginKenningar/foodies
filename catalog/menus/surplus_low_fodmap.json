@@ -1,0 +1,43 @@
+[
+  {"id": "pollo-arroz-zanahoria-superavit", "name": "Pollo con arroz integral y zanahoria asada", "slots": ["lunch", "dinner"], "minutes": 40,
+   "ingredients": {"pollo-pechuga": 170, "arroz-integral": 95, "zanahoria": 180, "aceite": 15, "tomillo": 0.5, "limon": 15, "sal": 1},
+   "steps": [
+     "Corta la zanahoria en bastones, mézclala con un tercio del aceite y el tomillo y hornéala a 200 °C durante 25 minutos.",
+     "Cuece el arroz 30 minutos.",
+     "Haz el pollo a la plancha con el resto del aceite.",
+     "Sirve todo junto con el limón."]},
+  {"id": "salmon-patata-acelgas-superavit", "name": "Salmón al horno con patata y acelgas", "slots": ["lunch", "dinner"], "minutes": 40,
+   "ingredients": {"salmon": 170, "patata": 380, "acelgas": 150, "aceite": 9, "limon": 15, "eneldo": 0.5, "sal": 1},
+   "steps": [
+     "Corta la patata en rodajas, mézclala con el aceite y hornéala a 200 °C durante 25 minutos.",
+     "Pon encima el salmón con el eneldo y el limón y hornea 12 minutos más.",
+     "Cuece las acelgas 6 minutos y sírvelas al lado."]},
+  {"id": "ternera-polenta-zanahoria-superavit", "name": "Guiso de ternera con polenta", "slots": ["lunch", "dinner"], "minutes": 90,
+   "ingredients": {"ternera-guiso": 170, "polenta": 90, "zanahoria": 150, "tomate": 50, "aceite": 14, "romero": 0.5, "laurel": 0.2, "agua": 600, "sal": 1},
+   "steps": [
+     "Dora la ternera con el aceite y añade el tomate rallado.",
+     "Cubre con la mitad del agua, añade las hierbas y cuece 50 minutos.",
+     "Incorpora la zanahoria y cuece 25 minutos más.",
+     "Cuece la polenta con el resto del agua 8 minutos y sirve el guiso encima."]},
+  {"id": "fideos-arroz-cerdo-cacahuete", "name": "Fideos de arroz con cerdo y cacahuetes", "slots": ["lunch", "dinner"], "minutes": 20,
+   "ingredients": {"fideos-arroz": 95, "cerdo-lomo": 140, "zanahoria": 150, "acelgas": 120, "cacahuetes": 15, "salsa-soja": 15, "jengibre": 4, "aceite": 7, "lima": 15},
+   "steps": [
+     "Remoja los fideos en agua caliente 8 minutos y escúrrelos.",
+     "Saltea el cerdo en tiras con el aceite y el jengibre 4 minutos.",
+     "Añade la zanahoria y las acelgas en tiras y saltea 6 minutos.",
+     "Mezcla con los fideos, la soja y la lima, y termina con los cacahuetes picados."]},
+  {"id": "arroz-integral-tofu-acelgas", "name": "Arroz integral con tofu, zanahoria y acelgas", "slots": ["lunch", "dinner"], "minutes": 35,
+   "ingredients": {"tofu": 95, "arroz-integral": 120, "zanahoria": 180, "acelgas": 150, "salsa-soja": 25, "aceite": 13, "jengibre": 3},
+   "steps": [
+     "Cuece el arroz 30 minutos o usa arroz ya cocido.",
+     "Dora el tofu en dados con el aceite y el jengibre.",
+     "Añade la zanahoria y las acelgas en tiras y saltea 7 minutos.",
+     "Mezcla con el arroz y la salsa de soja."]},
+  {"id": "tortilla-patata-grande-ensalada", "name": "Tortilla de patata con pan sin gluten y ensalada", "slots": ["lunch", "dinner"], "minutes": 35,
+   "ingredients": {"huevo": 165, "huevo-clara": 60, "patata": 250, "aceite": 16, "pan-sin-gluten": 45, "zanahoria": 100, "lechuga": 80, "vinagre": 5, "sal": 1},
+   "steps": [
+     "Corta la patata en láminas y hazla a fuego suave con tres cuartos del aceite y un poco de agua 20 minutos.",
+     "Mézclala con los huevos y las claras batidos y cuaja la tortilla.",
+     "Aliña la lechuga y la zanahoria rallada con el vinagre y el resto del aceite.",
+     "Sirve con el pan."]}
+]

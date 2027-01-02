@@ -5,6 +5,11 @@ import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import androidx.test.core.app.ApplicationProvider
+import foodies.domain.household.HomeMeal
+import foodies.domain.household.MealMoment
+import foodies.domain.household.PlannedDish
+import foodies.domain.household.PlannedMeal
+import foodies.domain.menu.MenuId
 import java.io.File
 import java.time.LocalDate
 import kotlin.test.Test
@@ -19,6 +24,8 @@ import kotlinx.serialization.json.jsonPrimitive
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
+private const val FIRST_VERSION_WITH_PLANS = 5
+
 @RunWith(RobolectricTestRunner::class)
 class MigrationTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
@@ -27,7 +34,7 @@ class MigrationTest {
     private val File.version get() = nameWithoutExtension.toInt()
 
     @Test
-    fun `AC-46-1 every previous version keeps its diary`() = databaseTest {
+    fun `AC-46-1 every previous version keeps its diary and its week`() = databaseTest {
         assertTrue(schemas.size > 1)
         schemas.forEach { schema ->
             val name = "version-${schema.version}.db"
@@ -35,6 +42,10 @@ class MigrationTest {
             val database = FoodiesDatabase.open(context, name)
             val entries = RoomDiaryRepository(database.diaryDao()).entriesOn(LocalDate.ofEpochDay(1)).first()
             assertEquals(listOf("Arroz"), entries.map { it.name }, schema.name)
+            if (schema.version >= FIRST_VERSION_WITH_PLANS) {
+                val plan = PlannedMeal(MealMoment(LocalDate.ofEpochDay(1), HomeMeal.LUNCH), listOf(PlannedDish(MenuId("rice"))), guests = 3)
+                assertEquals(listOf(plan), RoomHouseholdRepository(database.householdDao()).plans.first(), schema.name)
+            }
             database.close()
         }
     }
@@ -50,6 +61,9 @@ class MigrationTest {
                 "INSERT INTO diary_entry (epochDay, slot, foodId, name, amountMg, unit, milliKcal, proteinMg, " +
                     "carbsMg, fatMg, fiberMg) VALUES (1, 'LUNCH', 'rice', 'Arroz', 1, 'GRAM', 1, 1, 1, 1, 1)",
             )
+            if (schema.version >= FIRST_VERSION_WITH_PLANS) {
+                connection.execSQL("INSERT INTO planned_meal (epochDay, meal, menuId, guests, isCooked) VALUES (1, 'LUNCH', 'rice', 3, 0)")
+            }
         }
     }
 

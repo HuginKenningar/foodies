@@ -5,15 +5,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import foodies.app.R
-import foodies.app.common.Note
 import foodies.app.common.Stepper
 import foodies.app.common.dayName
 import foodies.app.common.label
@@ -25,7 +22,6 @@ import foodies.designsystem.component.FoodiesSheet
 import foodies.designsystem.component.FoodiesSwitchRow
 import foodies.designsystem.component.FoodiesTextField
 import foodies.domain.household.MealAtHome
-import foodies.presentation.home.Ration
 import foodies.presentation.home.WeekState
 import foodies.presentation.home.WeekViewModel
 
@@ -39,7 +35,7 @@ internal fun peopleText(meal: MealAtHome): String {
 }
 
 @Composable
-private fun guestsText(guests: Int) = pluralStringResource(R.plurals.guests, guests, guests)
+internal fun guestsText(guests: Int) = pluralStringResource(R.plurals.guests, guests, guests)
 
 @Composable
 fun MealSheet(state: WeekState, meal: MealAtHome, viewModel: WeekViewModel) {
@@ -57,8 +53,16 @@ fun MealSheet(state: WeekState, meal: MealAtHome, viewModel: WeekViewModel) {
         )
         FoodiesSheet(title, close, viewModel::close, scrolls = true) {
             People(meal, viewModel)
-            Dish(meal, viewModel)
-            if (meal.menu != null) Cooking(meal, state.ration, viewModel)
+            meal.dishes.forEach { DishCard(it, meal, state.rations[it.menu.id], viewModel) }
+            if (!meal.isCooked) {
+                FoodiesButton(
+                    text = stringResource(if (meal.dishes.isEmpty()) R.string.choose_dish else R.string.add_dish),
+                    onClick = { viewModel.searchDish("") },
+                    modifier = Modifier.fillMaxWidth(),
+                    style = ButtonStyle.SECONDARY,
+                )
+            }
+            if (meal.dishes.isNotEmpty()) Cooking(meal, viewModel)
         }
     }
 }
@@ -84,41 +88,13 @@ private fun People(meal: MealAtHome, viewModel: WeekViewModel) {
 }
 
 @Composable
-private fun Dish(meal: MealAtHome, viewModel: WeekViewModel) {
-    meal.menu?.let {
-        Text(it.name, style = MaterialTheme.typography.titleMedium)
-        Note(pluralStringResource(R.plurals.servings, meal.servings, meal.servings))
-    }
-    UnsuitedNote(meal)
-    if (meal.isCooked) return
-    FoodiesButton(
-        text = stringResource(if (meal.menu == null) R.string.choose_dish else R.string.change_dish),
-        onClick = { viewModel.searchDish("") },
-        modifier = Modifier.fillMaxWidth(),
-        style = ButtonStyle.SECONDARY,
-    )
-    if (meal.menu != null) {
-        FoodiesButton(
-            text = stringResource(R.string.remove_dish),
-            onClick = viewModel::removeDish,
-            modifier = Modifier.fillMaxWidth(),
-            style = ButtonStyle.SECONDARY,
-        )
-    }
-}
-
-@Composable
-private fun Cooking(meal: MealAtHome, ration: Ration, viewModel: WeekViewModel) {
+private fun Cooking(meal: MealAtHome, viewModel: WeekViewModel) {
     FoodiesSwitchRow(
         title = stringResource(R.string.cooked),
         detail = stringResource(R.string.cooked_detail),
         isOn = meal.isCooked,
         onChange = { if (it) viewModel.cook() else viewModel.undoCooking() },
     )
-    if (ration == Ration.OFFERED) {
-        FoodiesButton(stringResource(R.string.add_own_ration), viewModel::recordRation, Modifier.fillMaxWidth())
-    }
-    if (ration == Ration.RECORDED) Note(stringResource(R.string.ration_recorded))
 }
 
 @Composable

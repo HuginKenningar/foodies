@@ -1,9 +1,9 @@
 # Foodies: plan técnico
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.4
+- **Versión:** v0.6
 - **Fecha:** 2027-01-02
-- **Cumple:** `spec.md` v0.4
+- **Cumple:** `spec.md` v0.6
 
 Este documento dice **cómo** se cumple la spec. No añade requisitos: si al construir aparece una necesidad nueva, primero se cambia la spec. La lista de tareas se escribe después de aprobar los dos documentos.
 
@@ -77,9 +77,12 @@ Las carpetas van por función y no por tipo técnico: todo lo de un tema está j
 | `food_price` | Precio cambiado por la persona |
 | `menu`, `menu_ingredient` | Plato, pasos, tiempo, momento, origen y cantidades por ración |
 | `pantry_item` | Alimento, cantidad, lugar y caducidad |
+| `supply` | Producto de droguería o perfumería, con su sección y si hay, queda poco o se ha acabado |
+| `shopping_food`, `shopping_note` | Lo añadido a mano a la lista de la compra |
+| `shopping_purchase` | Lo tachado, con lo necesario para deshacerlo |
 | `member`, `attendance` | Familia con su costumbre semanal, y excepciones por día, con la versión de cada cambio |
 | `family_group`, `sync_peer` | Identificador de la familia; y última sincronización con cada móvil |
-| `planned_meal`, `pantry_deduction` | Plato por día y comida; y lo descontado, para poder deshacerlo |
+| `planned_meal`, `pantry_deduction` | Platos por día y comida, con quién cambia de plato y los invitados de cada uno; y lo descontado, para poder deshacerlo |
 
 - Los pesos y cantidades se guardan en enteros (gramos, miligramos, céntimos) para evitar errores de redondeo. Solo se redondea al mostrar.
 - Las fechas son días locales, sin hora, para que un viaje no mueva el diario.
@@ -87,7 +90,13 @@ Las carpetas van por función y no por tipo técnico: todo lo de un tema está j
 - Índices por fecha en el diario y por nombre normalizado en alimentos y menús.
 - Los esquemas de Room se guardan en el repositorio y cada migración se prueba desde todas las versiones publicadas.
 
-**Catálogo inicial.** Sale de los JSON de `catalog/`, versionados. En el primer arranque y tras una actualización se insertan o actualizan solo los elementos predefinidos, en una transacción. El validador comprueba en cada cambio cantidades, fuentes, recuentos y coherencia entre calorías y macros (AC-27.2, AC-30.1, AC-30.2, AC-30.3).
+**Catálogo inicial.** Sale de los JSON de `catalog/`, versionados. En el primer arranque y tras una actualización se insertan o actualizan solo los elementos predefinidos, en una transacción. El validador comprueba en cada cambio cantidades, fuentes, recuentos y coherencia entre calorías y macros (AC-27.2, AC-30.1 a AC-30.4).
+
+**Lista de la compra.** Lo que falta para la semana y los productos de casa que escasean no se guardan en la lista: se calculan cada vez, así que nunca se desactualizan. Solo se guarda lo añadido a mano y lo tachado. Tachar y destachar son una sola transacción con el cambio en la despensa.
+
+**Varios platos por comida.** `planned_meal` conserva su clave de día y comida y su plato, que pasa a ser el primero. Los demás platos y los cambios hechos a mano van en dos columnas nuevas, vacías al actualizar, así que lo ya planificado no cambia. El reparto propuesto no se guarda: se calcula, y se ajusta solo si cambia quién come. «Cocinado» vale para toda la comida.
+
+**Productos de casa.** Las propuestas salen de `catalog/supplies`, son nombres genéricos escritos para el proyecto y no se copian a la base hasta que se eligen.
 
 **Límites de FODMAP.** Cada alimento apto lleva en `catalog/foods` el campo `fodmapLimits`, con los gramos por ración y grupo. Si está vacío, no tiene límite; si falta, el alimento no es apto o no hay dato. Los alimentos sin límite son los que la guía del Departamento de Veteranos de Estados Unidos da por libres, y las carnes y pescados sin elaborar. Los demás llevan un límite propio, igual o más bajo que la ración de la guía de los servicios de salud de Alberta. No se copian las tablas de la Universidad Monash, que son de pago. Los límites son por grupo porque cada uno se tolera por separado, y se suman porque varios ingredientes del mismo grupo se acumulan en una comida.
 
@@ -108,6 +117,8 @@ Todos están en `domain`, son funciones puras y reciben la fecha de hoy como dat
 | Tendencia | Media móvil de 7 días con registro |
 | Bajo en FODMAP | Para cada grupo, `suma de (cantidad ÷ límite del alimento)` no pasa de 1. Un alimento sin dato de límites descarta el menú |
 | Para déficit | `kcal ≤ tope del momento`, `proteína × 4 ≥ 20 % de las kcal` y `fibra ≥ 1,5 g por 100 kcal` |
+| Para superávit | `kcal ≥ mínimo del momento`, `proteína × 4 ≥ 15 % de las kcal` y `fibra ≥ 1 g por 100 kcal` |
+| Reparto entre platos | Cada persona va al plato elegido a mano; si no hay, al de dieta más cercana a la suya entre los que puede comer; si no puede ninguno, al primero. Los invitados sin plato indicado van al primero |
 | Gasto observado | `media tomada − media de ejercicio − pendiente del peso × 7.700`, con regresión lineal de 28 días |
 
 El valor de 7.700 kcal por kg es una aproximación conocida. Por eso `FOOD-R-11` corrige el plan con los datos reales de cada persona. La precisión individual de estas ecuaciones es limitada y la aplicación lo dice.
@@ -119,8 +130,8 @@ Barra inferior con cinco destinos y un botón «Añadir» siempre a mano en «Ho
 | Destino | Contenido | Requisitos |
 |---|---|---|
 | **Hoy** | Anillo de calorías, tres barras de macros, comidas del día, ejercicio y peso. Flechas para cambiar de día | R-12 a R-21, R-24 |
-| **Menús** | Búsqueda, filtros, detalle con raciones, editor | R-30 a R-34, R-54, R-55 |
-| **Casa** | Semana con quién come y qué se cocina, qué falta, despensa, familia y unión de móviles | R-35 a R-42, R-52 |
+| **Menús** | Búsqueda, filtros, detalle con raciones, editor | R-30 a R-34, R-54, R-55, R-58 |
+| **Casa** | Semana con quién come y qué se cocina, qué falta, lista de la compra, despensa de alimentos y de productos de casa, familia y unión de móviles | R-35 a R-42, R-52, R-53, R-56, R-57, R-59 |
 | **Progreso** | Gráfica de peso, medias y ajuste propuesto | R-03, R-11, R-22, R-23 |
 | **Perfil** | Datos, objetivo, modo, tema, catálogos propios, copia y borrado | R-01, R-02, R-04 a R-10, R-25 a R-29, R-43 a R-46, R-48 |
 
@@ -184,7 +195,7 @@ Ciclo de trabajo: prueba que falla, código mínimo, limpieza. Cada prueba de un
 | Unitarias | `data`, `designsystem` y `app` | Robolectric y Compose Test | 100 % de líneas |
 | Mutación | `domain` y `presentation` | Pitest | 90 % o más; cada mutante vivo de `domain` se mata o se justifica en la pull request |
 | Integración | Room real, casos de uso y `ViewModel` juntos | JUnit con SQLite | Todas las consultas, migraciones y copia de seguridad |
-| De principio a fin | Recorridos `FOOD-S-01` a `FOOD-S-10` | Compose Test en emulador | Todos en verde antes de publicar |
+| De principio a fin | Recorridos `FOOD-S-01` a `FOOD-S-12` | Compose Test en emulador | Todos en verde antes de publicar |
 | Manual | Sincronización en un wifi real | Dos móviles | AC-41.1, AC-41.7 y AC-52.2 antes de publicar |
 | Rendimiento | AC-50.1 a AC-50.4 | Macrobenchmark en un móvil real | Cifras de la spec |
 | Manual | AC-49.2, AC-49.3 y uso real | TalkBack y letra al 200 % | Una pasada por versión |
@@ -211,9 +222,9 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | 1. Base | Proyecto, módulos, reglas, pruebas, estilo y navegación | Ninguno |
 | 2. Diario | Alimentos, registro de comidas y «Hoy» | S-09 en parte |
 | 3. Objetivo | Perfil, plan con fecha, límites, macros, peso y ejercicio | S-01, S-02, S-04 |
-| 4. Menús | 69 menús completados, editor y filtros; después, los 138 nuevos y los 43 bajos en FODMAP o para déficit | S-03, S-09 |
+| 4. Menús | 69 menús completados, editor y filtros; después, los 138 nuevos los 43 bajos en FODMAP o para déficit y los 40 para superávit | S-03, S-09 |
 | 5. Progreso | Gráfica, medias y ajuste del gasto | S-05 |
-| 6. Casa | Familia, sincronización, semana, despensa y «Solo comidas» | S-06, S-07, S-08 |
+| 6. Casa | Familia, sincronización, semana, despensa y «Solo comidas» | S-06, S-07, S-08, S-11, S-12 |
 | 7. Publicación | Copias, rendimiento, accesibilidad, README y primera versión | S-10 |
 
 ## 12. Riesgos
@@ -223,7 +234,7 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | Google exigirá verificar a los desarrolladores. Ya ocurre en algunos países y la extensión mundial está anunciada para 2027 | Sin verificación, instalar el APK exigirá a los usuarios un proceso avanzado | Antes de la entrega 7, Hugin decide: cuenta completa (25 $ y verificar identidad), cuenta gratuita limitada a 50 dispositivos o no registrarse |
 | Pitest puede generar mutantes sin sentido con Kotlin 2.5 | Ruido en los resultados | Prueba en la entrega 1, antes de fijar el 90 % |
 | Los datos de USDA son de alimentos de Estados Unidos | Diferencias con productos españoles | Elegir equivalentes básicos, anotar la fuente y permitir corregirlos con la etiqueta |
-| Completar 250 menús es mucho contenido | Errores de cantidades | Validador automático y revisión por tandas |
+| Completar 290 menús es mucho contenido | Errores de cantidades | Validador automático y revisión por tandas |
 | Algunos routers aíslan los móviles entre sí, sobre todo en redes de invitados | No se encuentran | Explicarlo en pantalla y permitir marcar a mano |
 | El emulador no reproduce bien el descubrimiento entre móviles | Un fallo real podría pasar las pruebas | Integración con dos instancias conectadas en la misma máquina y prueba manual con dos móviles |
 | La base es local | Perder el móvil supone perder los datos | Copia exportable y recordatorio visible de la última copia en el perfil |
@@ -240,9 +251,10 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | R-21 a R-23 | `domain/diary`, `designsystem/chart`, `presentation/progress` | Unitario y S-05 |
 | R-24 a R-26 | `domain/exercise`, `catalog/exercises` | Unitario, mutación y S-02, S-09 |
 | R-27 a R-29 | `domain/food`, `catalog/foods` | Validador, unitario y S-09 |
-| R-30 a R-34, R-54, R-55 | `domain/menu`, `catalog/menus` | Validador, unitario y S-03, S-08 |
+| R-30 a R-34, R-54, R-55, R-58 | `domain/menu`, `catalog/menus` | Validador, unitario y S-03, S-08 |
 | R-35 a R-38 | `domain/pantry` | Unitario, integración y S-07 |
-| R-39 a R-42, R-52 | `domain/household`, `data/sync` | Unitario, integración y S-06, S-07 |
+| R-56, R-57 | `domain/supply`, `domain/shopping`, `catalog/supplies` | Unitario, integración y S-11 |
+| R-39 a R-42, R-52, R-59 | `domain/household`, `data/sync` | Unitario, integración y S-06, S-07, S-12 |
 | R-43 a R-46 | `domain/backup`, `data/backup`, `data/database` | Integración y S-10 |
 | R-47 a R-49 | `designsystem`, `app` | Unitario de interfaz y manual |
 | R-50 | `benchmark` | Rendimiento en móvil real |
@@ -267,3 +279,5 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | v0.1 | 2027-01-01 | Primera propuesta |
 | v0.2 | 2027-01-01 | Asistencia por el wifi de casa en lugar de un enlace |
 | v0.4 | 2027-01-02 | Límites de FODMAP por alimento y cálculo de las dos categorías de menús |
+| v0.5 | 2027-01-02 | Lista de la compra y productos de casa |
+| v0.6 | 2027-01-02 | Menús para superávit, reparto entre varios platos y proteína en polvo |

@@ -19,7 +19,7 @@ class RoomPantryRepository(private val dao: PantryDao, foods: FoodRepository) : 
     override suspend fun delete(id: Long) = dao.delete(id)
 
     override suspend fun cook(meal: MealAtHome) {
-        val taken = items.first().takenBy(meal.dish?.ingredients.orEmpty())
+        val taken = items.first().takenBy(meal.ingredients)
         dao.cook(meal.plan.copy(isCooked = true).toEntity(), taken.map { it.toDeduction(meal.moment) })
     }
 

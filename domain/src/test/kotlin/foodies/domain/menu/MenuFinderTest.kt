@@ -73,4 +73,13 @@ class MenuFinderTest {
         assertEquals(listOf("both", "light"), find(gentle.toggled(MenuTag.DEFICIT).toggled(MenuTag.LOW_FODMAP)))
         assertEquals(emptyList(), find(gentle.copy(diet = DietChoice.MEAT)))
     }
+
+    @Test
+    fun `AC-33-7 deficit and surplus replace each other`() {
+        val deficit = MenuFilter(tags = setOf(MenuTag.LOW_FODMAP)).toggled(MenuTag.DEFICIT)
+        val surplus = deficit.toggled(MenuTag.SURPLUS)
+        assertEquals(setOf(MenuTag.LOW_FODMAP, MenuTag.SURPLUS), surplus.tags)
+        assertEquals(deficit, surplus.toggled(MenuTag.DEFICIT))
+        assertEquals(setOf(MenuTag.LOW_FODMAP), surplus.toggled(MenuTag.SURPLUS).tags)
+    }
 }

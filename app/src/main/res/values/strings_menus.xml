@@ -30,6 +30,7 @@
     <string name="diet_vegan">Vegano</string>
     <string name="low_fodmap">Bajo en FODMAP</string>
     <string name="for_deficit">Para déficit</string>
+    <string name="for_surplus">Para superávit</string>
     <string name="fodmap_notice">«Bajo en FODMAP» es una orientación según las cantidades de una ración. Esta dieta se sigue con un médico o dietista y no es para siempre.</string>
     <string name="origin_all">Todos</string>
     <string name="origin_catalog">Predefinidos</string>

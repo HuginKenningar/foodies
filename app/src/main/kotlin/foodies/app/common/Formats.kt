@@ -41,6 +41,10 @@ fun weightText(weight: Weight): String = stringResource(R.string.kilos, weight.t
 fun shortDateText(date: LocalDate): String =
     date.format(DateTimeFormatter.ofPattern(stringResource(R.string.short_date_pattern), spanish))
 
+@Composable
+fun dayMonthText(date: LocalDate): String =
+    date.format(DateTimeFormatter.ofPattern(stringResource(R.string.day_month_pattern), spanish))
+
 fun weekdayName(day: DayOfWeek): String =
     day.getDisplayName(TextStyle.FULL, spanish).replaceFirstChar { it.uppercase(spanish) }
 

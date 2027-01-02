@@ -11,7 +11,7 @@
     <string name="choose_place">Elegir dónde guardarla</string>
     <string name="delete_all">Borrar todos mis datos</string>
     <string name="all_your_data">todos tus datos</string>
-    <string name="delete_all_detail">Se borran perfil, diario, pesos, menús propios, despensa y familia de este móvil. No se puede deshacer si no tienes una copia.</string>
+    <string name="delete_all_detail">Se borran perfil, diario, pesos, menús propios, despensa, lista de la compra y familia de este móvil. No se puede deshacer si no tienes una copia.</string>
     <string name="backup_working">Un momento…</string>
     <string name="backup_saved">Copia guardada.</string>
     <string name="backup_not_saved">No he podido guardar la copia. Prueba en otro sitio.</string>

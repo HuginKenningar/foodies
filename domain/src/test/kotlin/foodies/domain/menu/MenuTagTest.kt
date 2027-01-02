@@ -26,6 +26,36 @@ class MenuTagTest {
         return MenuTag.DEFICIT in sampleMenu(slots = slots.toSet(), ingredients = listOf(ingredient(food, 100.0))).tags
     }
 
+    private fun suitsSurplus(kcal: Double, protein: Double = 60.0, fiber: Double = 20.0, vararg slots: MealSlot): Boolean {
+        val food = sampleFood(nutrition = Nutrition(kcal, protein, 0.0, 0.0, fiber))
+        return MenuTag.SURPLUS in sampleMenu(slots = slots.toSet(), ingredients = listOf(ingredient(food, 100.0))).tags
+    }
+
+    @Test
+    fun `AC-58-1 asks for the calories of each moment`() {
+        val minimums = mapOf(
+            MealSlot.BREAKFAST to 500.0, MealSlot.SNACK to 300.0, MealSlot.LUNCH to 700.0, MealSlot.DINNER to 700.0,
+        )
+        minimums.forEach { (slot, kcal) ->
+            assertEquals(true, suitsSurplus(kcal, slots = arrayOf(slot)), slot.name)
+            assertEquals(false, suitsSurplus(kcal - 1, slots = arrayOf(slot)), slot.name)
+        }
+    }
+
+    @Test
+    fun `AC-58-1 a surplus also needs protein and fiber`() {
+        assertEquals(true, suitsSurplus(800.0, protein = 30.0, fiber = 8.0, MealSlot.LUNCH))
+        assertEquals(false, suitsSurplus(800.0, protein = 29.9, fiber = 8.0, MealSlot.LUNCH))
+        assertEquals(false, suitsSurplus(800.0, protein = 30.0, fiber = 7.9, MealSlot.LUNCH))
+    }
+
+    @Test
+    fun `AC-58-2 AC-58-3 uses the highest minimum and needs a moment`() {
+        assertEquals(false, suitsSurplus(699.0, slots = arrayOf(MealSlot.SNACK, MealSlot.DINNER)))
+        assertEquals(true, suitsSurplus(700.0, slots = arrayOf(MealSlot.SNACK, MealSlot.DINNER)))
+        assertEquals(false, suitsSurplus(900.0))
+    }
+
     @Test
     fun `AC-54-1 adds the share of each FODMAP separately`() {
         val tomato = limits(Fodmap.FRUCTOSE to 65.0)

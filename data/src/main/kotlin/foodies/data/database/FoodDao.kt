@@ -25,6 +25,7 @@ interface FoodDao {
         DELETE FROM food WHERE id = :id AND source IS NULL
             AND NOT EXISTS (SELECT 1 FROM menu_ingredient WHERE foodId = :id)
             AND NOT EXISTS (SELECT 1 FROM pantry_item WHERE foodId = :id)
+            AND NOT EXISTS (SELECT 1 FROM shopping_food WHERE foodId = :id)
         """,
     )
     suspend fun deleteCustom(id: String): Int

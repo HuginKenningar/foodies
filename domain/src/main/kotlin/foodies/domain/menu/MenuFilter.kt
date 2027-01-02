@@ -29,7 +29,7 @@ data class MenuFilter(
             (maxKcal == null || menu.nutrition.wholeKcal <= maxKcal) &&
             menu.tags.containsAll(tags)
 
-    fun toggled(tag: MenuTag) = copy(tags = if (tag in tags) tags - tag else tags + tag)
+    fun toggled(tag: MenuTag) = copy(tags = if (tag in tags) tags - tag else tags - setOfNotNull(tag.opposite) + tag)
 }
 
 class MenuFinder(menus: List<Menu>) {

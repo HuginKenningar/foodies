@@ -32,7 +32,7 @@ fun List<PantryItem>.cookable(menus: List<Menu>, servings: Int): List<CookableMe
         .sortedWith(compareBy({ it.missing.size }, { it.menu.name.lowercase() }))
 
 fun List<PantryItem>.shortageFor(meals: List<MealAtHome>): Shortage {
-    val ingredients = meals.filterNot { it.isCooked }.flatMap { it.dish?.ingredients.orEmpty() }
+    val ingredients = meals.filterNot { it.isCooked }.flatMap { it.ingredients }
     return Shortage(missingFor(ingredients).sortedBy { it.food.name.lowercase() })
 }
 

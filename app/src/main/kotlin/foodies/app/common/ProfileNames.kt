@@ -17,6 +17,8 @@ import foodies.domain.profile.Activity
 import foodies.domain.profile.AppMode
 import foodies.domain.profile.Sex
 import foodies.domain.profile.ThemeChoice
+import foodies.domain.supply.Stock
+import foodies.domain.supply.SupplySection
 
 private val labels: Map<Enum<*>, Int> = mapOf(
     Sex.FEMALE to R.string.sex_female,
@@ -53,6 +55,12 @@ private val labels: Map<Enum<*>, Int> = mapOf(
     DietChoice.VEGAN to R.string.diet_vegan,
     MenuTag.LOW_FODMAP to R.string.low_fodmap,
     MenuTag.DEFICIT to R.string.for_deficit,
+    MenuTag.SURPLUS to R.string.for_surplus,
+    SupplySection.CLEANING to R.string.supply_cleaning,
+    SupplySection.TOILETRY to R.string.supply_toiletry,
+    Stock.ENOUGH to R.string.stock_enough,
+    Stock.LOW to R.string.stock_low,
+    Stock.OUT to R.string.stock_out,
     MenuOrigin.ALL to R.string.origin_all,
     MenuOrigin.CATALOG to R.string.origin_catalog,
     MenuOrigin.CUSTOM to R.string.origin_custom,

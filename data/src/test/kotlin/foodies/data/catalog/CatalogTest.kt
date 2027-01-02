@@ -23,6 +23,13 @@ class CatalogTest {
     }
 
     @Test
+    fun `AC-27-3 has protein powders measured by the scoop`() {
+        val powders = foods.map { it.food }.filter { it.name.startsWith("Proteína de") }
+        assertEquals(setOf("proteina-suero", "proteina-soja"), powders.map { it.id.value }.toSet())
+        assertTrue(powders.all { it.nutrition.protein.wholeGrams > 50 && it.piece?.weight?.grams == 30.0 })
+    }
+
+    @Test
     fun `finds every problem in a broken file`() {
         val broken = """
             [

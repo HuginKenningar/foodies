@@ -26,7 +26,7 @@ class MenusJourneyTest {
     private fun openMenus() {
         app.startWith(sampleProfile)
         app.tap("Menús")
-        app.sees("Todos (250)")
+        app.sees("Todos (290)")
     }
 
     private fun openMenu(name: String) {
@@ -90,7 +90,7 @@ class MenusJourneyTest {
         app.tap("Filtros (5)")
         app.tap("Hasta 300")
         app.tap("Quitar filtros")
-        app.tap("Ver 250 menús")
+        app.tap("Ver 290 menús")
         app.write("Buscar menú", "zzz")
         app.sees("No hay ningún menú con esos filtros.")
         app.tap("Míos (0)")
@@ -172,7 +172,8 @@ class MenusJourneyTest {
         app.tap("Filtros")
         app.sees("Bajo en FODMAP")
         app.doesNotSee("Para déficit")
-        app.tap("Ver 250 menús")
+        app.doesNotSee("Para superávit")
+        app.tap("Ver 290 menús")
         openMenu("Merluza con acelgas y patata")
         app.doesNotSee("Añadir al diario")
         app.sees("30 min · Con pescado · Comida · Cena · Bajo en FODMAP")

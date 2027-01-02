@@ -20,6 +20,8 @@ Marca cada línea con ✅ o ❌. Cada fallo se anota en `specs/tasks.md` como `F
 | `FOOD-S-08` | Cambia a «Solo comidas» en el perfil | No queda ninguna caloría ni peso en pantalla | |
 | `FOOD-S-09` | Crea un alimento, apúntalo y después cambia sus calorías | Lo apuntado antes no cambia | |
 | `FOOD-S-10` | Guarda una copia, borra todo y restaura la copia | Vuelven todos los datos | |
+| `FOOD-S-11` | En «Despensa», marca un producto de droguería como acabado; ábrelo en «Compra», añade algo más y táchalo todo | Lo tachado aparece en la despensa, y al destacharlo vuelve a la lista | |
+| `FOOD-S-12` | En «Semana», elige un plato de carne, añade otro de pescado y cambia a alguien de plato | Cada plato muestra quién lo come y sus raciones, y «Falta para la semana» suma los dos | |
 
 ## 2. Criterios que solo se ven en un móvil
 

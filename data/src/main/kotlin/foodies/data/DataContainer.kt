@@ -3,6 +3,7 @@ package foodies.data
 import android.content.Context
 import foodies.data.backup.DatabaseBackup
 import foodies.data.catalog.CatalogLoader
+import foodies.data.catalog.readSupplySuggestions
 import foodies.data.database.FoodiesDatabase
 import foodies.data.database.RoomDiaryRepository
 import foodies.data.database.RoomExerciseRepository
@@ -14,6 +15,8 @@ import foodies.data.database.RoomMenuRepository
 import foodies.data.database.RoomPantryRepository
 import foodies.data.database.RoomProductRepository
 import foodies.data.database.RoomProfileRepository
+import foodies.data.database.RoomShoppingRepository
+import foodies.data.database.RoomSupplyRepository
 import foodies.data.database.RoomWeightRepository
 import foodies.data.products.OpenFoodFacts
 import foodies.data.sync.CodeVault
@@ -32,6 +35,8 @@ import foodies.domain.pantry.PantryRepository
 import foodies.domain.product.ProductCatalog
 import foodies.domain.product.ProductRepository
 import foodies.domain.profile.ProfileRepository
+import foodies.domain.shopping.ShoppingRepository
+import foodies.domain.supply.SupplyRepository
 import foodies.domain.weight.WeightRepository
 
 class DataContainer(context: Context) {
@@ -48,6 +53,8 @@ class DataContainer(context: Context) {
     val exercises: ExerciseRepository = RoomExerciseRepository(database.exerciseDao())
     val household: HouseholdRepository = RoomHouseholdRepository(database.householdDao())
     val pantry: PantryRepository = RoomPantryRepository(database.pantryDao(), foods)
+    val supplies: SupplyRepository = RoomSupplyRepository(database.supplyDao(), assets::readSupplySuggestions)
+    val shopping: ShoppingRepository = RoomShoppingRepository(database.shoppingDao(), foods)
     val products: ProductRepository = RoomProductRepository(database.productDao(), foods)
     val productCatalog: ProductCatalog = OpenFoodFacts()
     val family: FamilyLinkRepository = RoomFamilyLinkRepository(database.familyLinkDao(), household, CodeVault())

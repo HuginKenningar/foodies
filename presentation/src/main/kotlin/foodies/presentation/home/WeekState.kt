@@ -6,12 +6,13 @@ import foodies.domain.household.MealMoment
 import foodies.domain.menu.Menu
 import foodies.domain.menu.MenuFilter
 import foodies.domain.menu.MenuFinder
+import foodies.domain.menu.MenuId
 import foodies.domain.pantry.PantryItem
 import foodies.domain.pantry.Shortage
 import foodies.domain.pantry.shortageFor
 import java.time.LocalDate
 
-enum class Ration { NOT_OFFERED, OFFERED, RECORDED }
+enum class Ration { OFFERED, RECORDED }
 
 data class WeekState(
     val today: LocalDate,
@@ -20,10 +21,15 @@ data class WeekState(
     val selected: MealAtHome? = null,
     val query: String? = null,
     val matches: List<Menu> = emptyList(),
-    val ration: Ration = Ration.NOT_OFFERED,
+    val rations: Map<MenuId, Ration> = emptyMap(),
 )
 
-internal data class WeekInput(val firstDay: LocalDate, val selected: MealMoment? = null, val query: String? = null)
+internal data class WeekInput(
+    val firstDay: LocalDate,
+    val selected: MealMoment? = null,
+    val query: String? = null,
+    val replaced: MenuId? = null,
+)
 
 internal fun matches(input: WeekInput, menus: List<Menu>): List<Menu> {
     if (input.query == null || input.selected == null) return emptyList()

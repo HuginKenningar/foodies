@@ -6,6 +6,8 @@ import foodies.domain.food.Price
 import foodies.domain.food.StoragePlace
 import foodies.domain.food.sampleFood
 import foodies.domain.household.MealAtHome
+import foodies.domain.household.PlannedDish
+import foodies.domain.household.PlannedMeal
 import foodies.domain.household.mondayLunch
 import foodies.domain.household.sampleMonday
 import foodies.domain.menu.MenuIngredient
@@ -25,8 +27,10 @@ class PantryTest {
     private fun item(food: Food, grams: Double, id: Long = 1, expiresOn: LocalDate? = null) =
         PantryItem(id, food, Amount.ofGrams(grams), expiresOn = expiresOn)
 
-    private fun meal(vararg ingredients: MenuIngredient, guests: Int = 1, isCooked: Boolean = false) =
-        MealAtHome(mondayLunch, emptyList(), guests, sampleMenu(ingredients = ingredients.toList()), isCooked)
+    private fun meal(vararg ingredients: MenuIngredient, guests: Int = 1, isCooked: Boolean = false): MealAtHome {
+        val dish = sampleMenu(ingredients = ingredients.toList())
+        return MealAtHome(PlannedMeal(mondayLunch, listOf(PlannedDish(dish.id)), guests, isCooked), menus = listOf(dish))
+    }
 
     @Test
     fun `AC-35-1 shows first what expires in three days or less`() {
@@ -63,7 +67,7 @@ class PantryTest {
         val first = meal(ingredient(rice, 90.0), ingredient(oil, 10.0))
         val second = meal(ingredient(rice, 60.0), guests = 2)
         val cooked = meal(ingredient(egg, 60.0), isCooked = true)
-        val empty = MealAtHome(mondayLunch, emptyList())
+        val empty = MealAtHome(PlannedMeal(mondayLunch))
         val shortage = listOf(item(rice, 100.0)).shortageFor(listOf(first, second, cooked, empty))
         assertEquals(listOf(ingredient(oil, 10.0), ingredient(rice, 110.0)), shortage.missing)
         assertEquals(22, shortage.cost.cents)

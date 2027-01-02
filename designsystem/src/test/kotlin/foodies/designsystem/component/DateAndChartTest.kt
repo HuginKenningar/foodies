@@ -1,6 +1,7 @@
 package foodies.designsystem.component
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -64,6 +65,23 @@ class DateAndChartTest {
         compose.setContent { FoodiesTheme { FoodiesSwitchRow("Done", "Detail", isOn = false, changes::add) } }
         compose.onNodeWithText("Done").performClick()
         assertEquals(listOf(true), changes)
+    }
+
+    @Test
+    fun `check row toggles from its surface and keeps its action apart`() {
+        val taps = mutableListOf<String>()
+        compose.setContent {
+            FoodiesTheme {
+                Column {
+                    FoodiesCheckRow("Milk", isChecked = false, { taps += "milk" }, detail = "1 l") {
+                        FoodiesButton("Edit", { taps += "edit" })
+                    }
+                    FoodiesCheckRow("Bread", isChecked = true, { taps += "bread" })
+                }
+            }
+        }
+        listOf("1 l", "Edit", "Bread").forEach { compose.onNodeWithText(it).performClick() }
+        assertEquals(listOf("milk", "edit", "bread"), taps)
     }
 
     @Test

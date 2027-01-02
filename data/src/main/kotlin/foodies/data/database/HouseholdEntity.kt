@@ -1,5 +1,6 @@
 package foodies.data.database
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Embedded
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
@@ -9,12 +10,10 @@ import foodies.domain.household.HomeMeal
 import foodies.domain.household.MealMoment
 import foodies.domain.household.Member
 import foodies.domain.household.MemberId
-import foodies.domain.household.PlannedMeal
 import foodies.domain.household.UsualMeal
 import foodies.domain.household.Version
 import foodies.domain.household.Versioned
 import foodies.domain.menu.Diet
-import foodies.domain.menu.MenuId
 import java.time.DayOfWeek
 import java.time.LocalDate
 
@@ -47,6 +46,8 @@ data class PlannedMealEntity(
     val menuId: String?,
     val guests: Int,
     val isCooked: Boolean,
+    @ColumnInfo(defaultValue = "") val otherDishes: String,
+    @ColumnInfo(defaultValue = "") val choices: String,
 )
 
 @Entity(tableName = "family_group")
@@ -89,7 +90,3 @@ internal fun toEntity(key: AttendanceKey, change: Versioned<Boolean>) =
     AttendanceEntity(key.member.value, key.moment.toColumns(), change.value, change.version.toColumns())
 
 internal fun AttendanceEntity.toKey() = AttendanceKey(MemberId(memberId), moment.toMoment())
-
-internal fun PlannedMeal.toEntity() = PlannedMealEntity(moment.toColumns(), menuId?.value, guests, isCooked)
-
-internal fun PlannedMealEntity.toPlan() = PlannedMeal(moment.toMoment(), menuId?.let(::MenuId), guests, isCooked)

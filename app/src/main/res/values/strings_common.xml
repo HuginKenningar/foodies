@@ -56,6 +56,7 @@
     <string name="category_prepared">Preparados</string>
     <string name="kilos">%1$s kg</string>
     <string name="macro_of_target">%1$s de %2$s</string>
+    <string name="day_month_pattern">d \'de\' MMMM</string>
     <string name="short_date_pattern">d \'de\' MMMM \'de\' yyyy</string>
     <string name="cost">%1$s €</string>
     <string name="incomplete_cost">%1$s € (falta algún precio)</string>

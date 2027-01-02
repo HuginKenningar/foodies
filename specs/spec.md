@@ -1,7 +1,7 @@
 # Foodies: especificación
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.4
+- **Versión:** v0.6
 - **Fecha:** 2027-01-02
 - **Prefijo:** `FOOD`
 
@@ -20,7 +20,8 @@ La aplicación es gratuita, de código abierto y cualquiera puede instalarla. To
 - Diario de comidas, peso y ejercicio.
 - Objetivo de déficit, mantenimiento o superávit, con un plan calculado para llegar a un peso en una fecha.
 - Catálogo de alimentos, menús y ejercicios, con elementos predefinidos y propios.
-- Despensa.
+- Despensa de alimentos y de productos de droguería y perfumería.
+- Lista de la compra.
 - Familia: quién come en casa, qué se cocina y para cuántos.
 - Copia de seguridad en un archivo.
 
@@ -28,7 +29,8 @@ La aplicación es gratuita, de código abierto y cualquiera puede instalarla. To
 
 - Cuentas de usuario, servidor propio y sincronización fuera del wifi de casa.
 - Búsqueda de alimentos por nombre en internet. Sí se consulta el código de barras de un producto (`FOOD-R-53`).
-- Lista de la compra completa. Sí se muestra qué falta y cuánto cuesta (`FOOD-R-38`).
+- Compartir la despensa o la lista de la compra entre móviles.
+- Precios de los productos de droguería y perfumería.
 - Precios actualizados desde un supermercado. Los precios son de referencia y se pueden editar.
 - Conexión con pulseras, relojes o Health Connect.
 - iPhone y versión web.
@@ -54,6 +56,7 @@ Cada móvil tiene **un solo perfil personal**. Los demás miembros de la familia
 | Ración | Cantidad de un menú para una persona. Admite fracciones |
 | Macros | Proteínas, hidratos de carbono y grasas |
 | FODMAP | Hidratos de carbono que fermentan en el intestino y que algunas personas digieren mal |
+| Producto de casa | Producto de droguería o perfumería. No tiene calorías ni aparece en menús ni en el diario |
 | Gasto diario | Calorías que se gastan en un día normal, sin contar el ejercicio registrado |
 | Objetivo diario | Calorías y macros que conviene tomar ese día, sin contar el ejercicio |
 | Calorías devueltas | Calorías que el ejercicio registrado añade a lo que se puede comer ese día |
@@ -198,6 +201,7 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 **FOOD-R-27.** El sistema DEBERÁ incluir al menos 300 alimentos con calorías, proteínas, hidratos, grasas, fibra y precio de referencia.
 - **AC-27.1** El sistema DEBERÁ guardar para cada alimento predefinido la fuente de sus datos nutricionales.
 - **AC-27.2** SI las calorías de un alimento predefinido se alejan más de un 20 % y de 20 kcal de las que dan sus macros y su fibra, ENTONCES la comprobación del catálogo DEBERÁ fallar, salvo que conste el motivo.
+- **AC-27.3** El sistema DEBERÁ incluir, sin marcas, proteína en polvo de suero y de soja, con el cacito de 30 g como pieza.
 
 **FOOD-R-28.** El sistema DEBERÁ permitir crear, editar y borrar alimentos propios.
 - **AC-28.1** SI faltan el nombre, las calorías o una macro, ENTONCES el sistema NO DEBERÁ guardar el alimento y DEBERÁ señalar el campo.
@@ -209,10 +213,11 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 
 ### 5.8 Menús
 
-**FOOD-R-30.** El sistema DEBERÁ incluir 250 menús predefinidos: los 69 de Comida en familia y 181 nuevos.
+**FOOD-R-30.** El sistema DEBERÁ incluir 290 menús predefinidos: los 69 de Comida en familia y 221 nuevos.
 - **AC-30.1** El sistema DEBERÁ incluir al menos 30 desayunos, 20 meriendas y 50 cenas entre los menús.
 - **AC-30.2** El sistema DEBERÁ indicar en todos los menús las cantidades de todo ingrediente que aporte calorías, incluido el aceite.
 - **AC-30.3** El sistema DEBERÁ incluir al menos 30 menús bajos en FODMAP, 55 para déficit y 18 que cumplan las dos cosas. Entre estos últimos habrá al menos 4 desayunos, 4 meriendas y 10 cenas.
+- **AC-30.4** El sistema DEBERÁ incluir al menos 40 menús para superávit, con al menos 8 desayunos, 7 meriendas y 20 cenas, y entre ellos al menos 12 bajos en FODMAP.
 
 **FOOD-R-31.** El sistema DEBERÁ calcular las calorías, macros y coste de cada menú por ración a partir de sus ingredientes.
 - **AC-31.1** CUANDO una ración tenga 100 g de un alimento de 350 kcal y 10 g de otro de 900 kcal por 100 g, el sistema DEBERÁ mostrar 440 kcal.
@@ -223,12 +228,13 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 - **AC-32.2** SI un menú no tiene nombre o ingredientes, ENTONCES el sistema NO DEBERÁ guardarlo.
 
 **FOOD-R-33.** El sistema DEBERÁ permitir filtrar los menús por «Todos», «Predefinidos» y «Míos».
-- **AC-33.1** CUANDO haya 250 predefinidos y 3 propios, el sistema DEBERÁ mostrar 253, 250 y 3 en cada filtro.
+- **AC-33.1** CUANDO haya 290 predefinidos y 3 propios, el sistema DEBERÁ mostrar 293, 290 y 3 en cada filtro.
 - **AC-33.2** El sistema DEBERÁ permitir combinar ese filtro con búsqueda, momento del día, tiempo, dieta y calorías máximas.
 - **AC-33.3** DONDE haya un objetivo, el sistema DEBERÁ permitir filtrar los menús que caben en las calorías que quedan hoy.
-- **AC-33.4** El sistema DEBERÁ permitir filtrar por «Bajo en FODMAP» y por «Para déficit», por separado o a la vez, y combinarlos con los demás filtros. Con los dos activos solo se muestran los menús que cumplen ambos.
+- **AC-33.4** El sistema DEBERÁ permitir filtrar por «Bajo en FODMAP», «Para déficit» y «Para superávit», y combinarlos con los demás filtros. Con varios activos solo se muestran los menús que los cumplen todos.
 - **AC-33.5** CUANDO se filtre por «Sin carne», el sistema DEBERÁ mostrar los menús con pescado, vegetarianos y veganos. CUANDO se filtre por «Vegetariano», DEBERÁ mostrar también los veganos.
-- **AC-33.6** MIENTRAS se use «Solo comidas», el sistema NO DEBERÁ mostrar el filtro ni la etiqueta «Para déficit».
+- **AC-33.6** MIENTRAS se use «Solo comidas», el sistema NO DEBERÁ mostrar los filtros ni las etiquetas «Para déficit» y «Para superávit».
+- **AC-33.7** CUANDO se active «Para déficit» o «Para superávit» con el otro activo, el sistema DEBERÁ quitar el anterior, porque ningún menú cumple los dos.
 
 **FOOD-R-34.** El sistema DEBERÁ clasificar cada menú como con carne, con pescado, vegetariano o vegano a partir de sus ingredientes.
 - **AC-34.1** CUANDO un menú lleve atún y ninguna carne, el sistema DEBERÁ clasificarlo como pescado.
@@ -243,6 +249,11 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 - **AC-55.1** El sistema DEBERÁ marcar un menú si su ración cumple las tres condiciones: no pasa de 350 kcal en el desayuno, 200 en la merienda y 500 en la comida o la cena; al menos el 20 % de sus calorías viene de las proteínas; y tiene al menos 1,5 g de fibra por cada 100 kcal.
 - **AC-55.2** CUANDO un menú sirva para varios momentos, el sistema DEBERÁ aplicar el límite de calorías más bajo.
 - **AC-55.3** SI un menú no tiene momento o lleva un alimento propio sin calorías, ENTONCES el sistema NO DEBERÁ marcarlo.
+
+**FOOD-R-58.** El sistema DEBERÁ marcar como «Para superávit» los menús, predefinidos o propios, que ayudan a comer más calorías sin perder calidad.
+- **AC-58.1** El sistema DEBERÁ marcar un menú si su ración cumple las tres condiciones: llega a 500 kcal en el desayuno, 300 en la merienda y 700 en la comida o la cena; al menos el 15 % de sus calorías viene de las proteínas; y tiene al menos 1 g de fibra por cada 100 kcal.
+- **AC-58.2** CUANDO un menú sirva para varios momentos, el sistema DEBERÁ aplicar el mínimo de calorías más alto.
+- **AC-58.3** SI un menú no tiene momento, ENTONCES el sistema NO DEBERÁ marcarlo.
 
 ### 5.9 Despensa
 
@@ -270,6 +281,22 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 **FOOD-R-38.** El sistema DEBERÁ mostrar qué falta para los platos de la semana y su coste aproximado.
 - **AC-38.1** CUANDO dos platos usen el mismo alimento, el sistema DEBERÁ sumar las cantidades antes de descontar la despensa.
 
+**FOOD-R-56.** El sistema DEBERÁ permitir llevar en la despensa, aparte de los alimentos, los productos de droguería y perfumería.
+- **AC-56.1** El sistema DEBERÁ guardar de cada producto su nombre, si es de droguería o de perfumería y si hay, queda poco o se ha acabado, sin pedir calorías ni cantidades.
+- **AC-56.2** El sistema DEBERÁ proponer productos habituales, sin marcas, y permitir crear otros.
+- **AC-56.3** El sistema DEBERÁ mostrar primero los que se han acabado y después los que quedan poco.
+- **AC-56.4** El sistema NO DEBERÁ usar estos productos en los menús, en «Cocinar» ni en el diario.
+
+**FOOD-R-57.** El sistema DEBERÁ ofrecer una lista de la compra con lo que hace falta en casa.
+- **AC-57.1** El sistema DEBERÁ incluir, sin tener que apuntarlo, lo que falta para los platos de los próximos 7 días y los productos de casa que quedan poco o se han acabado.
+- **AC-57.2** El sistema DEBERÁ permitir añadir a mano alimentos con su cantidad, productos de casa y cualquier otra cosa escrita.
+- **AC-57.3** CUANDO un alimento falte para la semana y además se haya añadido a mano, el sistema DEBERÁ mostrarlo una sola vez, con la suma de las dos cantidades.
+- **AC-57.4** CUANDO se tache un alimento, el sistema DEBERÁ añadirlo a la despensa con la cantidad de la lista, o con la que se indique si se compra otra.
+- **AC-57.5** CUANDO se tache un producto de casa, el sistema DEBERÁ marcar que hay.
+- **AC-57.6** CUANDO se destache algo, el sistema DEBERÁ deshacer lo que hizo al tacharlo y devolverlo a la lista.
+- **AC-57.7** SI se compra menos de lo que falta para la semana, ENTONCES el sistema DEBERÁ mantener en la lista lo que siga faltando.
+- **AC-57.8** El sistema DEBERÁ mostrar el coste aproximado de los alimentos pendientes y permitir quitar lo ya comprado de la lista sin cambiar la despensa.
+
 ### 5.10 Familia y quién come en casa
 
 **FOOD-R-39.** El sistema DEBERÁ permitir añadir miembros de la familia con nombre, dieta y días en los que suelen comer o cenar en casa.
@@ -279,6 +306,16 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 - **AC-40.1** CUANDO Ana suela comer en casa los lunes y cambie un lunes concreto a «No», el sistema DEBERÁ cambiar solo ese lunes.
 - **AC-40.2** CUANDO coman 3 miembros y 2 invitados, el sistema DEBERÁ calcular el plato para 5 raciones.
 - **AC-40.3** SI el plato no encaja con la dieta de alguien que come, ENTONCES el sistema DEBERÁ avisar y nombrar a esa persona.
+- **AC-40.4** El sistema DEBERÁ mostrar semanas completas de lunes a domingo, abrir la actual y situarse en el día de hoy.
+
+**FOOD-R-59.** El sistema DEBERÁ permitir preparar varios platos en la misma comida o cena y repartir a las personas entre ellos.
+- **AC-59.1** CUANDO haya un plato de carne y otro de pescado, y coman tres personas que comen de todo y una que solo come pescado, el sistema DEBERÁ proponer 3 raciones del primero y 1 del segundo.
+- **AC-59.2** El sistema DEBERÁ proponer a cada persona, entre los platos que puede comer, el más cercano a su dieta. Si no puede comer ninguno, va al primero y se aplica AC-40.3.
+- **AC-59.3** El sistema DEBERÁ permitir cambiar a una persona de plato y mantener ese cambio, solo en esa comida, mientras el plato siga en ella.
+- **AC-59.4** El sistema DEBERÁ dar a los invitados el primer plato y permitir indicar cuántos toman cada uno de los demás.
+- **AC-59.5** El sistema DEBERÁ calcular las raciones de cada plato por separado, y sumar los ingredientes de todos al descontar la despensa y al mostrar lo que falta.
+- **AC-59.6** CUANDO se quite un plato, el sistema DEBERÁ repartir a quienes lo comían entre los que queden.
+- **AC-59.7** CUANDO la comida esté cocinada, el sistema DEBERÁ ofrecer la ración propia de cualquiera de sus platos.
 
 **FOOD-R-41.** MIENTRAS dos móviles de la misma familia estén en el mismo wifi con la aplicación abierta, el sistema DEBERÁ compartir entre ellos quién come en casa, sin servidor ni cuentas.
 - **AC-41.1** CUANDO Ana cambie en su móvil la comida del martes a «No», el sistema DEBERÁ mostrarlo en el móvil de quien cocina en menos de 10 segundos.
@@ -334,6 +371,7 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 - **AC-49.1** El sistema DEBERÁ mantener un contraste mínimo de 4,5:1 en textos y zonas táctiles de al menos 48 dp.
 - **AC-49.2** CUANDO la letra del móvil esté al 200 %, el sistema DEBERÁ mantener visibles todos los textos y acciones.
 - **AC-49.3** El sistema DEBERÁ dar una etiqueta a cada control para el lector de pantalla.
+- **AC-49.4** CUANDO se desplace el contenido de «Casa», el sistema DEBERÁ mantener una separación visible con sus pestañas.
 
 **FOOD-R-50.** El sistema DEBERÁ responder con rapidez y fluidez en un móvil de gama media.
 - **AC-50.1** El sistema DEBERÁ mostrar «Hoy» en menos de 1 segundo desde un arranque en frío, en la mediana de 10 arranques.
@@ -361,6 +399,8 @@ Cada recorrido tendrá al menos una prueba de integración de principio a fin.
 | `FOOD-S-08` | Usar la aplicación solo para comidas | R-01, R-30, R-34, R-39, R-40 |
 | `FOOD-S-09` | Crear alimento, ejercicio y menú propios, editarlos y comprobar que el diario no cambia | R-18, R-20, R-25, R-28, R-29, R-32 |
 | `FOOD-S-10` | Exportar, borrar todo, restaurar y actualizar | R-43 a R-46 |
+| `FOOD-S-11` | Anotar que falta un producto de casa, completar la lista de la compra, tachar y verlo en la despensa | R-38, R-56, R-57 |
+| `FOOD-S-12` | Preparar dos platos para la misma comida, repartir a las personas, cocinar y descontar | R-37, R-38, R-40, R-59 |
 
 ## 7. Restricciones del proyecto
 
@@ -381,12 +421,15 @@ Cada recorrido tendrá al menos una prueba de integración de principio a fin.
 
 | Punto | Lectura |
 |---|---|
-| «El doble de los que ya tiene» | Se suman 138 menús a los 69 actuales: 207 en total. El 2027-01-02 se añaden 43 para las dietas bajas en FODMAP y para déficit: 250 |
+| «El doble de los que ya tiene» | Se suman 138 menús a los 69 actuales: 207 en total. El 2027-01-02 se añaden 43 para las dietas bajas en FODMAP y para déficit, y 40 para superávit: 290 |
+| «Menú de superhábit» | Menús para superávit calórico: con más calorías, pero con proteína y fibra suficientes |
+| «Un menú para cada uno de los casos el mismo día» | Varios platos en la misma comida, con un reparto propuesto según la dieta que se puede cambiar |
 | «Dietas Foodmaps» | Dieta baja en FODMAP |
 | «Sin carne» | Sin carne, pero puede llevar pescado. Para excluirlo está «Vegetariano» |
 | Límites de `FOOD-R-54` y `FOOD-R-55` | Los de FODMAP son iguales o más bajos que los de las guías sanitarias citadas en el plan. Las proporciones de proteína y fibra son las que la UE exige para anunciar «alto contenido de proteínas» y «fuente de fibra». Los topes de calorías son una elección del proyecto |
 | «Menú» | Un plato o combinación con cantidades por ración, no la planificación de un día entero |
-| Lista de la compra | No se pidió, así que solo se muestra qué falta y cuánto cuesta |
+| Lista de la compra | Al principio no se pidió. Hugin la pide el 2027-01-02, con los productos de droguería y perfumería (`FOOD-R-56`, `FOOD-R-57`) |
+| Cantidad de los productos de casa | No se cuentan unidades: basta con saber si hay, queda poco o se ha acabado |
 | Licencia | MIT, para que cualquiera pueda usar y modificar el código |
 | Límites de `FOOD-R-07` y factores de actividad | Valores prudentes elegidos para el proyecto, no una norma clínica. Conviene que los revise un profesional antes de darles mucha difusión |
 
@@ -398,3 +441,5 @@ Cada recorrido tendrá al menos una prueba de integración de principio a fin.
 | v0.2 | 2027-01-01 | La asistencia se comparte por el wifi de casa (`FOOD-Q-01`): cambian R-41 y AC-43.1, se añade R-52 |
 | v0.3 | 2027-01-01 | Lector de códigos de barras para la despensa con consulta a Open Food Facts, elegido por Hugin: se añade R-53 y cambia AC-43.1 |
 | v0.4 | 2027-01-02 | Menús bajos en FODMAP y para déficit, pedidos por Hugin: se añaden R-54 y R-55 y cambian R-30 y R-33 |
+| v0.5 | 2027-01-02 | Lista de la compra y productos de droguería y perfumería, pedidos por Hugin: se añaden R-56, R-57 y S-11, y cambia el alcance. Tras su primera prueba en un móvil, AC-40.4 (semanas de lunes a domingo) y AC-49.4 (margen bajo las pestañas) |
+| v0.6 | 2027-01-02 | Menús para superávit y varios platos en la misma comida, pedidos por Hugin: se añaden R-58, R-59 y S-12, y cambian R-30 y R-33. Proteína en polvo en el catálogo: AC-27.3 |

@@ -2,14 +2,20 @@ package foodies.domain.menu
 
 import foodies.domain.diary.MealSlot
 
-const val CATALOG_MENUS = 250
+const val CATALOG_MENUS = 290
 val minimumMenusBySlot = mapOf(MealSlot.BREAKFAST to 30, MealSlot.SNACK to 20, MealSlot.DINNER to 50)
 val minimumMenusByTags = mapOf(
     setOf(MenuTag.LOW_FODMAP) to 30,
     setOf(MenuTag.DEFICIT) to 55,
-    MenuTag.entries.toSet() to 18,
+    setOf(MenuTag.LOW_FODMAP, MenuTag.DEFICIT) to 18,
+    setOf(MenuTag.SURPLUS) to 40,
+    setOf(MenuTag.LOW_FODMAP, MenuTag.SURPLUS) to 12,
 )
-val minimumFullyTaggedMenusBySlot = mapOf(MealSlot.BREAKFAST to 4, MealSlot.SNACK to 4, MealSlot.DINNER to 10)
+val minimumTaggedMenusBySlot = mapOf(
+    setOf(MenuTag.LOW_FODMAP, MenuTag.DEFICIT) to
+        mapOf(MealSlot.BREAKFAST to 4, MealSlot.SNACK to 4, MealSlot.DINNER to 10),
+    setOf(MenuTag.SURPLUS) to mapOf(MealSlot.BREAKFAST to 8, MealSlot.SNACK to 7, MealSlot.DINNER to 20),
+)
 
 private val lightKcal = 80..650
 private val mainKcal = 250..1_100

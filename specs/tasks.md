@@ -2,7 +2,7 @@
 
 - **Estado:** PREPARADA
 - **Fecha:** 2027-01-01
-- **Cumple:** `spec.md` v0.4 y `plan.md` v0.4
+- **Cumple:** `spec.md` v0.6 y `plan.md` v0.6
 
 ## 1. Reglas
 
@@ -257,7 +257,7 @@ Perfil, plan con fecha, peso y ejercicio.
 
 ### Entrega 4. Menús
 
-Catálogo de 250 menús, menús propios y filtros.
+Catálogo de 290 menús, menús propios y filtros.
 
 - [x] `FOOD-T-37` Crear el menú y el cálculo de calorías, macros y coste por ración.
   - Hecha: 2027-01-01
@@ -337,6 +337,24 @@ Catálogo de 250 menús, menús propios y filtros.
   - Resultado: `catalog/menus`
   - Comprobación: El validador cuenta 250 menús y los mínimos de cada categoría
   - Depende de: T-46, T-75
+- [x] `FOOD-T-81` Marcar y filtrar los menús para superávit.
+  - Hecha: 2027-01-02
+  - Cumple: AC-33.4, AC-33.6, AC-33.7, AC-58.1, AC-58.2, AC-58.3; plan §5 y §6
+  - Resultado: `domain/menu`, `app/menus`
+  - Comprobación: Unitarias, mutación e interfaz
+  - Depende de: T-76
+- [x] `FOOD-T-82` Escribir 40 menús para superávit.
+  - Hecha: 2027-01-02
+  - Cumple: AC-30.1, AC-30.2, AC-30.4, AC-33.1; plan §4
+  - Resultado: `catalog/menus`
+  - Comprobación: El validador cuenta 290 menús y los mínimos de cada categoría
+  - Depende de: T-77, T-81
+- [x] `FOOD-T-84` Añadir proteína en polvo al catálogo de alimentos.
+  - Hecha: 2027-01-02
+  - Cumple: AC-27.1, AC-27.2, AC-27.3; plan §4
+  - Resultado: `catalog/foods`
+  - Comprobación: Validador del catálogo
+  - Depende de: T-45
 - [ ] `FOOD-T-47` Probar de principio a fin S-03 y S-09.
   - Cumple: AC-16.1, AC-17.1, AC-18.1, AC-20.1; plan §9
   - Resultado: `app/src/androidTest`
@@ -443,6 +461,38 @@ Semana, familia, sincronización por wifi y despensa.
   - Comprobación: Los tres recorridos en verde en el emulador, y S-06 con dos móviles reales
   - Depende de: T-58, T-61, T-62
 
+- [x] `FOOD-T-78` Llevar los productos de droguería y perfumería en la despensa.
+  - Hecha: 2027-01-02
+  - Cumple: AC-56.1, AC-56.2, AC-56.3, AC-56.4; plan §4 y §6
+  - Resultado: `domain/supply`, `catalog/supplies`, `data/database`, `presentation/home`, `app/home`
+  - Comprobación: Unitarias, integración e interfaz
+  - Depende de: T-61
+- [x] `FOOD-T-79` Crear la lista de la compra.
+  - Hecha: 2027-01-02
+  - Cumple: AC-57.1, AC-57.2, AC-57.3, AC-57.4, AC-57.5, AC-57.6, AC-57.7, AC-57.8; plan §4 y §6
+  - Resultado: `domain/shopping`, `data/database`, `presentation/home`, `app/shopping`
+  - Comprobación: Unitarias, mutación, integración y S-11
+  - Depende de: T-78
+
+- [x] `FOOD-T-80` Mostrar la semana de lunes a domingo.
+  - Hecha: 2027-01-02
+  - Cumple: AC-40.4; plan §6
+  - Resultado: `domain/household`, `presentation/home`, `app/home`
+  - Comprobación: Unitarias e interfaz
+  - Depende de: T-54
+- [x] `FOOD-T-83` Permitir varios platos en la misma comida.
+  - Hecha: 2027-01-02
+  - Cumple: AC-59.1, AC-59.2, AC-59.3, AC-59.4, AC-59.5, AC-59.6, AC-59.7; plan §4, §5 y §6
+  - Resultado: `domain/household`, `data/database`, `presentation/home`, `app/home`
+  - Comprobación: Unitarias, mutación, migración y S-12
+  - Depende de: T-80
+- [x] `FOOD-B-01` Las tarjetas de «Casa» se cortan pegadas a las pestañas al desplazar.
+  - Hecha: 2027-01-02
+  - Cumple: AC-49.4
+  - Resultado: `app/home`
+  - Comprobación: Interfaz y capturas
+  - Depende de: T-54
+
 ### Entrega 7. Publicación
 
 Primera versión instalable desde el repositorio.
@@ -507,6 +557,8 @@ Primera versión instalable desde el repositorio.
 | `FOOD-S-08` | T-63 |
 | `FOOD-S-09` | T-47 |
 | `FOOD-S-10` | T-66 |
+| `FOOD-S-11` | T-79 |
+| `FOOD-S-12` | T-83 |
 
 ## 4. Cambios
 
@@ -515,3 +567,5 @@ Primera versión instalable desde el repositorio.
 | v0.1 | 2027-01-01 | Primera lista: 72 tareas |
 | v0.2 | 2027-01-01 | Lector de códigos de barras (spec v0.3): T-73 y T-74 |
 | v0.3 | 2027-01-02 | Menús bajos en FODMAP y para déficit (spec v0.4): T-75, T-76 y T-77 |
+| v0.4 | 2027-01-02 | Productos de casa y lista de la compra (spec v0.5): T-78 y T-79. Semana de lunes a domingo (T-80) y margen bajo las pestañas (B-01) |
+| v0.5 | 2027-01-02 | Menús para superávit (T-81 y T-82), varios platos en la misma comida (T-83) y proteína en polvo (T-84), de la spec v0.6 |

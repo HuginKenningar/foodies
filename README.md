@@ -6,9 +6,10 @@ Aplicación Android para llevar tu dieta y organizar las comidas de la familia. 
 
 - **Diario.** Apunta comidas, peso y ejercicio, y ve las calorías y macros que te quedan.
 - **Objetivo.** Calcula las calorías para perder, mantener o ganar peso, con una fecha y unos límites prudentes.
-- **Menús.** 250 platos con cantidades, pasos, coste aproximado y filtros, también por dieta: sin carne, vegetariano, bajo en FODMAP o para déficit de calorías. También puedes crear los tuyos.
+- **Despensa y compra.** Lo que hay en casa, también de droguería y perfumería, y una lista de la compra que se rellena sola con lo que falta.
+- **Menús.** 290 platos con cantidades, pasos, coste aproximado y filtros, también por dieta: sin carne, vegetariano, bajo en FODMAP, para déficit o para superávit de calorías. También puedes crear los tuyos.
 - **Progreso.** Gráfica de peso, medias y ajuste del gasto según tus datos reales.
-- **Casa.** Quién come cada día, qué se cocina, qué falta y qué hay en la despensa. Los móviles de la familia lo comparten por el wifi de casa.
+- **Casa.** Quién come cada día, qué platos se cocinan y para quién, qué falta y qué hay en la despensa. Los móviles de la familia comparten quién come por el wifi de casa.
 - **Escáner.** Lee el código de barras de un producto para añadirlo a la despensa.
 
 También se puede usar solo para las comidas de casa, sin calorías ni peso.

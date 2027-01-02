@@ -1,0 +1,62 @@
+[
+  {"id": "gachas-platano-crema-cacahuete", "name": "Gachas con plátano y crema de cacahuete", "slots": ["breakfast"], "minutes": 10,
+   "ingredients": {"avena": 50, "leche": 300, "platano": 80, "crema-cacahuete": 25, "pipas-calabaza": 5, "canela": 0.5},
+   "steps": [
+     "Cuece la avena con la leche y la canela 5 minutos, sin dejar de remover.",
+     "Sirve con el plátano en rodajas.",
+     "Reparte por encima la crema de cacahuete y las pipas."]},
+  {"id": "tostadas-aguacate-huevos-queso", "name": "Tostadas de aguacate con huevos y queso fresco", "slots": ["breakfast"], "minutes": 12,
+   "ingredients": {"pan-integral": 90, "aguacate": 80, "huevo": 110, "queso-fresco": 30, "aceite": 4, "sal": 0.5},
+   "steps": [
+     "Tuesta el pan.",
+     "Machaca el aguacate con la sal y úntalo en el pan.",
+     "Haz los huevos a la plancha con el aceite.",
+     "Monta las tostadas con los huevos y el queso desmenuzado."]},
+  {"id": "yogur-griego-muesli-nueces", "name": "Yogur griego con muesli, nueces y pasas", "slots": ["breakfast"], "minutes": 5,
+   "ingredients": {"yogur-griego": 250, "muesli": 50, "nueces": 15, "pasas": 20, "arandanos": 60},
+   "steps": [
+     "Sirve el yogur en un cuenco grande.",
+     "Añade el muesli, las nueces troceadas y las pasas.",
+     "Termina con los arándanos."]},
+  {"id": "tortitas-avena-platano-yogur", "name": "Tortitas de avena y plátano con yogur griego", "slots": ["breakfast"], "minutes": 20,
+   "ingredients": {"avena": 60, "platano": 110, "huevo": 110, "yogur-griego": 100, "aceite": 5, "canela": 0.5},
+   "steps": [
+     "Tritura la avena con el plátano, los huevos y la canela.",
+     "Cuaja tortitas pequeñas en una sartén con el aceite, 2 minutos por cada lado.",
+     "Sirve con el yogur."]},
+  {"id": "bocadillo-tortilla-pavo", "name": "Bocadillo de tortilla con pavo y tomate", "slots": ["breakfast"], "minutes": 12,
+   "ingredients": {"pan-integral": 120, "huevo": 110, "pechuga-pavo-fiambre": 40, "tomate": 100, "aceite": 6, "sal": 0.5},
+   "steps": [
+     "Cuaja una tortilla con los huevos, la sal y la mitad del aceite.",
+     "Abre el pan, ralla el tomate encima y riega con el resto del aceite.",
+     "Rellena con la tortilla y el pavo."]},
+  {"id": "batido-avena-cacao-platano", "name": "Batido de avena, cacao y plátano con almendras", "slots": ["breakfast"], "minutes": 5,
+   "ingredients": {"leche": 300, "avena": 50, "platano": 120, "cacao": 8, "almendras": 20},
+   "steps": [
+     "Tritura la avena con las almendras hasta que queden finas.",
+     "Añade la leche, el plátano y el cacao y bate 1 minuto."]},
+  {"id": "revuelto-tofu-pan-aguacate", "name": "Revuelto de tofu con pan y aguacate", "slots": ["breakfast"], "minutes": 15,
+   "ingredients": {"tofu": 150, "pan-integral": 90, "aguacate": 50, "espinacas": 60, "aceite": 4, "pimenton": 0.5, "sal": 0.5},
+   "steps": [
+     "Desmenuza el tofu y saltéalo con el aceite y el pimentón 5 minutos.",
+     "Añade las espinacas y la sal y remueve hasta que se ablanden.",
+     "Sirve con el pan tostado y el aguacate en láminas."]},
+  {"id": "gachas-sin-lactosa-cacahuete-fresas", "name": "Gachas sin lactosa con crema de cacahuete y fresas", "slots": ["breakfast"], "minutes": 12,
+   "ingredients": {"avena": 15, "polenta": 45, "leche-sin-lactosa": 300, "huevo-clara": 90, "crema-cacahuete": 10, "fresas": 30, "azucar": 10, "canela": 0.5},
+   "steps": [
+     "Cuece la avena y la polenta con la leche y la canela 8 minutos, sin dejar de remover.",
+     "Baja el fuego, añade las claras y remueve 2 minutos, hasta que cuajen.",
+     "Endulza con el azúcar y sirve con la crema de cacahuete y las fresas."]},
+  {"id": "arroz-integral-huevos-salmon", "name": "Arroz integral con huevos y salmón ahumado", "slots": ["breakfast"], "minutes": 15,
+   "ingredients": {"arroz-integral": 75, "huevo": 110, "salmon-ahumado": 40, "zanahoria": 110, "pepino": 80, "aceite": 4, "salsa-soja": 8},
+   "steps": [
+     "Calienta el arroz ya cocido o cuécelo el día anterior.",
+     "Haz los huevos a la plancha con el aceite.",
+     "Sirve sobre el arroz con el salmón, la zanahoria rallada, el pepino y la salsa de soja."]},
+  {"id": "polenta-huevos-jamon-naranja", "name": "Polenta cremosa con huevos y jamón serrano", "slots": ["breakfast"], "minutes": 15,
+   "ingredients": {"polenta": 65, "leche-sin-lactosa": 200, "huevo": 110, "jamon-serrano": 20, "naranja": 120, "aceite": 3},
+   "steps": [
+     "Cuece la polenta con la leche y un poco de agua 8 minutos, sin dejar de remover.",
+     "Haz los huevos a la plancha con el aceite.",
+     "Sirve la polenta con los huevos y el jamón, y toma la naranja aparte."]}
+]
