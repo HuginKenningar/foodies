@@ -2,7 +2,7 @@
 
 - **Estado:** PREPARADA
 - **Fecha:** 2027-01-01
-- **Cumple:** `spec.md` v0.6 y `plan.md` v0.6
+- **Cumple:** `spec.md` v0.7 y `plan.md` v0.7
 
 ## 1. Reglas
 
@@ -479,19 +479,55 @@ Semana, familia, sincronización por wifi y despensa.
   - Cumple: AC-40.4; plan §6
   - Resultado: `domain/household`, `presentation/home`, `app/home`
   - Comprobación: Unitarias e interfaz
-  - Depende de: T-54
+  - Depende de: T-56
 - [x] `FOOD-T-83` Permitir varios platos en la misma comida.
   - Hecha: 2027-01-02
   - Cumple: AC-59.1, AC-59.2, AC-59.3, AC-59.4, AC-59.5, AC-59.6, AC-59.7; plan §4, §5 y §6
   - Resultado: `domain/household`, `data/database`, `presentation/home`, `app/home`
   - Comprobación: Unitarias, mutación, migración y S-12
   - Depende de: T-80
+- [x] `FOOD-B-03` La cobertura de `FamilyCode` dependía de un código al azar y fallaba en GitHub a veces.
+  - Hecha: 2027-01-02
+  - Cumple: AC-52.6; plan §9
+  - Resultado: `FamilyCodeTest` con un código fijo
+  - Comprobación: Unitarias y cobertura
+  - Depende de: T-56
+- [x] `FOOD-B-02` El escáner no enfoca los códigos cercanos.
+  - Hecha: 2027-01-02
+  - Cumple: AC-53.10; plan §8 bis
+  - Resultado: `app/scan`
+  - Comprobación: Interfaz; falta confirmarlo en un móvil real
+  - Depende de: T-74
+- [x] `FOOD-T-85` Mostrar calorías y macros en la despensa, con las de la etiqueta escaneada.
+  - Hecha: 2027-01-02
+  - Cumple: AC-35.2, AC-53.9; plan §4 y §6
+  - Resultado: `domain/pantry`, `domain/product`, `data/database`, `app/home`
+  - Comprobación: Unitarias, integración e interfaz
+  - Depende de: T-74
+- [x] `FOOD-T-86` Pedir el nombre en cada móvil y marcar desde la semana si se come en casa.
+  - Hecha: 2027-01-02
+  - Cumple: AC-52.1, AC-52.7, AC-52.8, AC-52.9; plan §6 y §8
+  - Resultado: `presentation/home`, `app/home`
+  - Comprobación: Unitarias e interfaz
+  - Depende de: T-58
+- [x] `FOOD-T-87` Elegir el tamaño de la ración de cada persona.
+  - Hecha: 2027-01-02
+  - Cumple: AC-61.1, AC-61.2, AC-61.3, AC-61.4, AC-61.5; plan §5 y §6
+  - Resultado: `domain/household`, `data/database`, `presentation/home`, `app/home`
+  - Comprobación: Unitarias, mutación e interfaz
+  - Depende de: T-83
+- [x] `FOOD-T-88` Compartir la despensa, la compra y los platos de la semana.
+  - Hecha: 2027-01-02
+  - Cumple: AC-41.5, AC-60.1, AC-60.2, AC-60.3, AC-60.4, AC-60.5, AC-60.6, AC-60.7; plan §4 y §8
+  - Resultado: `domain/household`, `data/shared`, `data/sync`, `data/database`
+  - Comprobación: Unitarias, mutación, migración y S-13
+  - Depende de: T-79, T-83, T-86
 - [x] `FOOD-B-01` Las tarjetas de «Casa» se cortan pegadas a las pestañas al desplazar.
   - Hecha: 2027-01-02
   - Cumple: AC-49.4
   - Resultado: `app/home`
   - Comprobación: Interfaz y capturas
-  - Depende de: T-54
+  - Depende de: T-56
 
 ### Entrega 7. Publicación
 
@@ -559,6 +595,7 @@ Primera versión instalable desde el repositorio.
 | `FOOD-S-10` | T-66 |
 | `FOOD-S-11` | T-79 |
 | `FOOD-S-12` | T-83 |
+| `FOOD-S-13` | T-88 |
 
 ## 4. Cambios
 
@@ -569,3 +606,4 @@ Primera versión instalable desde el repositorio.
 | v0.3 | 2027-01-02 | Menús bajos en FODMAP y para déficit (spec v0.4): T-75, T-76 y T-77 |
 | v0.4 | 2027-01-02 | Productos de casa y lista de la compra (spec v0.5): T-78 y T-79. Semana de lunes a domingo (T-80) y margen bajo las pestañas (B-01) |
 | v0.5 | 2027-01-02 | Menús para superávit (T-81 y T-82), varios platos en la misma comida (T-83) y proteína en polvo (T-84), de la spec v0.6 |
+| v0.6 | 2027-01-02 | Lo visto en la prueba con dos móviles (spec v0.7): B-02, B-03 y T-85 a T-88 |

@@ -9,7 +9,7 @@ Aplicación Android para llevar tu dieta y organizar las comidas de la familia. 
 - **Despensa y compra.** Lo que hay en casa, también de droguería y perfumería, y una lista de la compra que se rellena sola con lo que falta.
 - **Menús.** 290 platos con cantidades, pasos, coste aproximado y filtros, también por dieta: sin carne, vegetariano, bajo en FODMAP, para déficit o para superávit de calorías. También puedes crear los tuyos.
 - **Progreso.** Gráfica de peso, medias y ajuste del gasto según tus datos reales.
-- **Casa.** Quién come cada día, qué platos se cocinan y para quién, qué falta y qué hay en la despensa. Los móviles de la familia comparten quién come por el wifi de casa.
+- **Casa.** Quién come cada día, qué platos se cocinan y para quién, qué falta y qué hay en la despensa. Los móviles de la familia comparten por el wifi de casa quién come, la despensa, la lista de la compra y los platos de la semana.
 - **Escáner.** Lee el código de barras de un producto para añadirlo a la despensa.
 
 También se puede usar solo para las comidas de casa, sin calorías ni peso.
@@ -39,7 +39,7 @@ Todo se guarda solo en tu móvil: perfil, pesos, diario, menús propios, despens
 
 | Cuándo sale algo del móvil | Qué sale | A dónde |
 |---|---|---|
-| Compartes la familia | Nombres, dietas y quién come en casa, cifrados. Nunca peso ni diario | A los móviles de tu familia en el mismo wifi |
+| Compartes la familia | Nombres, dietas, quién come en casa, despensa, lista de la compra y platos con su tamaño de ración, cifrados. Nunca peso, diario ni objetivo | A los móviles de tu familia en el mismo wifi |
 | Escaneas un producto nuevo | Solo el número del código de barras | A [Open Food Facts](https://world.openfoodfacts.org), que también ve tu dirección IP, como cualquier web |
 | Guardas una copia | Todos tus datos, sin cifrar | Al archivo que tú elijas |
 

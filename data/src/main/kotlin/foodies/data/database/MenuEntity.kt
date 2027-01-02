@@ -12,11 +12,13 @@ import foodies.domain.food.Food
 import foodies.domain.menu.Menu
 import foodies.domain.menu.MenuId
 import foodies.domain.menu.MenuIngredient
+import kotlinx.serialization.Serializable
 
 private const val SLOT_SEPARATOR = ","
 private const val STEP_SEPARATOR = "\n"
 
 @Entity(tableName = "menu")
+@Serializable
 data class MenuEntity(
     @PrimaryKey val id: String,
     val name: String,
@@ -39,8 +41,10 @@ data class MenuEntity(
     ],
     indices = [Index("foodId")],
 )
+@Serializable
 data class MenuIngredientEntity(val menuId: String, val position: Int, val foodId: String, val amountMg: Long)
 
+@Serializable
 data class MenuRow(
     @Embedded val menu: MenuEntity,
     @Relation(parentColumns = ["id"], entityColumns = ["menuId"]) val ingredients: List<MenuIngredientEntity>,

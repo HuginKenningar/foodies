@@ -11,9 +11,16 @@ class RoomProductRepository(private val dao: ProductDao, private val foods: Food
     override suspend fun find(barcode: Barcode): KnownProduct? {
         val saved = dao.find(barcode.digits) ?: return null
         val food = foods.foods.first().find { it.id.value == saved.foodId }
-        return food?.let { KnownProduct(it, Amount(saved.packMg)) }
+        return food?.let { KnownProduct(it, Amount(saved.packMg), saved.label?.toLabel()) }
     }
 
     override suspend fun remember(barcode: Barcode, product: KnownProduct) =
-        dao.save(ScannedProductEntity(barcode.digits, product.food.id.value, product.pack.milligrams))
+        dao.save(
+            ScannedProductEntity(
+                barcode = barcode.digits,
+                foodId = product.food.id.value,
+                packMg = product.pack.milligrams,
+                label = product.label?.toColumns(),
+            ),
+        )
 }

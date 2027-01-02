@@ -34,7 +34,7 @@ interface ShoppingDao {
     suspend fun deleteNote(id: Long): Int
 
     @Insert
-    suspend fun insertPantryItem(item: PantryItemEntity): Long
+    suspend fun insertPantryItem(item: PantryItemEntity)
 
     @Query("DELETE FROM pantry_item WHERE id = :id")
     suspend fun deletePantryItem(id: Long)
@@ -60,7 +60,7 @@ interface ShoppingDao {
 
     @Transaction
     suspend fun buyFood(name: String, item: PantryItemEntity) {
-        val pantryItemId = insertPantryItem(item)
+        insertPantryItem(item)
         val extra = extraOf(item.foodId)
         insertPurchase(
             ShoppingPurchaseEntity(
@@ -68,7 +68,7 @@ interface ShoppingDao {
                 foodId = item.foodId,
                 amountMg = item.amountMg,
                 extraMg = extra,
-                pantryItemId = pantryItemId,
+                pantryItemId = item.id,
             ),
         )
         deleteFood(item.foodId)
@@ -92,7 +92,7 @@ interface ShoppingDao {
         when {
             purchase.foodId != null -> undoFood(purchase, purchase.foodId)
             purchase.supplyId != null -> setStock(purchase.supplyId, checkNotNull(purchase.previousStock))
-            else -> insertNote(ShoppingNoteEntity(id = 0, name = purchase.name))
+            else -> insertNote(ShoppingNoteEntity(newId(), name = purchase.name))
         }
     }
 

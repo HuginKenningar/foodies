@@ -1,9 +1,9 @@
 # Foodies: plan técnico
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.6
+- **Versión:** v0.7
 - **Fecha:** 2027-01-02
-- **Cumple:** `spec.md` v0.6
+- **Cumple:** `spec.md` v0.7
 
 Este documento dice **cómo** se cumple la spec. No añade requisitos: si al construir aparece una necesidad nueva, primero se cambia la spec. La lista de tareas se escribe después de aprobar los dos documentos.
 
@@ -80,6 +80,7 @@ Las carpetas van por función y no por tipo técnico: todo lo de un tema está j
 | `supply` | Producto de droguería o perfumería, con su sección y si hay, queda poco o se ha acabado |
 | `shopping_food`, `shopping_note` | Lo añadido a mano a la lista de la compra |
 | `shopping_purchase` | Lo tachado, con lo necesario para deshacerlo |
+| `shared_record` | Última versión conocida de cada cosa compartida: tipo, clave, contenido, contador y móvil |
 | `member`, `attendance` | Familia con su costumbre semanal, y excepciones por día, con la versión de cada cambio |
 | `family_group`, `sync_peer` | Identificador de la familia; y última sincronización con cada móvil |
 | `planned_meal`, `pantry_deduction` | Platos por día y comida, con quién cambia de plato y los invitados de cada uno; y lo descontado, para poder deshacerlo |
@@ -119,6 +120,7 @@ Todos están en `domain`, son funciones puras y reciben la fecha de hoy como dat
 | Para déficit | `kcal ≤ tope del momento`, `proteína × 4 ≥ 20 % de las kcal` y `fibra ≥ 1,5 g por 100 kcal` |
 | Para superávit | `kcal ≥ mínimo del momento`, `proteína × 4 ≥ 15 % de las kcal` y `fibra ≥ 1 g por 100 kcal` |
 | Reparto entre platos | Cada persona va al plato elegido a mano; si no hay, al de dieta más cercana a la suya entre los que puede comer; si no puede ninguno, al primero. Los invitados sin plato indicado van al primero |
+| Raciones de un plato | Suma de los tamaños de quienes lo comen, más `invitados × su tamaño` |
 | Gasto observado | `media tomada − media de ejercicio − pendiente del peso × 7.700`, con regresión lineal de 28 días |
 
 El valor de 7.700 kcal por kg es una aproximación conocida. Por eso `FOOD-R-11` corrige el plan con los datos reales de cada persona. La precisión individual de estas ecuaciones es limitada y la aplicación lo dice.
@@ -131,7 +133,7 @@ Barra inferior con cinco destinos y un botón «Añadir» siempre a mano en «Ho
 |---|---|---|
 | **Hoy** | Anillo de calorías, tres barras de macros, comidas del día, ejercicio y peso. Flechas para cambiar de día | R-12 a R-21, R-24 |
 | **Menús** | Búsqueda, filtros, detalle con raciones, editor | R-30 a R-34, R-54, R-55, R-58 |
-| **Casa** | Semana con quién come y qué se cocina, qué falta, lista de la compra, despensa de alimentos y de productos de casa, familia y unión de móviles | R-35 a R-42, R-52, R-53, R-56, R-57, R-59 |
+| **Casa** | Semana con quién come y qué se cocina, qué falta, lista de la compra, despensa de alimentos y de productos de casa, familia y unión de móviles | R-35 a R-42, R-52, R-53, R-56, R-57, R-59 a R-61 |
 | **Progreso** | Gráfica de peso, medias y ajuste propuesto | R-03, R-11, R-22, R-23 |
 | **Perfil** | Datos, objetivo, modo, tema, catálogos propios, copia y borrado | R-01, R-02, R-04 a R-10, R-25 a R-29, R-43 a R-46, R-48 |
 
@@ -170,13 +172,22 @@ Los móviles se buscan y se hablan directamente por el wifi, sin pasar por inter
 
 La mezcla de cambios y el formato de los mensajes viven en `domain/household`, con cobertura y mutación completas. `data/sync` solo mueve bytes.
 
+**Despensa, compra y platos.** Las pantallas siguen leyendo sus tablas de siempre. Antes de cada intercambio, y al cambiar cualquiera de ellas, se comparan con `shared_record`: lo distinto recibe una versión nueva y lo que ya no está se anota como borrado. Lo que llega se guarda y se copia a su tabla, todo en la misma transacción.
+
+- Las claves unen la fecha y un número aleatorio, para que dos móviles no usen la misma. Las que ya existían se cambian al actualizar. La de un producto de casa sale de su nombre, y así no se duplica.
+- Los alimentos y menús propios se envían solo si algo compartido los usa, y nunca se borran en el otro móvil.
+- El plato lleva lo descontado de la despensa, para poder deshacerlo desde cualquier móvil.
+- Si dos móviles cambian el mismo artículo sin verse, queda el último cambio entero, no la suma.
+- Lo compartido lleva su propia cuenta de versiones, al final de cada mensaje. Las versiones anteriores de la aplicación ignoran esa parte y la reciben completa al actualizarse.
+- Un contenido que no se entiende se descarta.
+
 **Permisos.** Android obliga a declarar el permiso de internet para cualquier conexión, también la del wifi de casa. Desde Android 17 se pide además el de red local, que se solicita al unirse a una familia. La cámara se pide solo al leer el QR o un código de barras. Quien no use esta función no verá ninguna pregunta.
 
 **Descartado.** Enlace por WhatsApp (hay que acordarse de enviarlo), que solo lo marque quien cocina (sigue disponible a mano) y un servidor (coste y datos fuera del móvil).
 
 ## 8 bis. Códigos de barras
 
-La cámara lee el código en el propio móvil con CameraX y ZXing, sin guardar ni enviar imágenes. Se comprueba el dígito de control antes de buscar.
+La cámara lee el código en el propio móvil con CameraX y ZXing, sin guardar ni enviar imágenes. Se amplía al doble, porque muchas cámaras no enfocan a menos de 10 cm, se analiza a 1280 × 720 y se vuelve a enfocar el centro cada dos segundos. Se comprueba el dígito de control antes de buscar.
 
 1. Si el código ya está en `scanned_product`, se propone el alimento y la cantidad guardados, sin red.
 2. Si no, `data/products` pide el producto a la API pública de Open Food Facts por HTTPS. Solo viajan el código y el nombre de la aplicación. La dirección IP la ve el servidor, como en cualquier conexión.
@@ -195,7 +206,7 @@ Ciclo de trabajo: prueba que falla, código mínimo, limpieza. Cada prueba de un
 | Unitarias | `data`, `designsystem` y `app` | Robolectric y Compose Test | 100 % de líneas |
 | Mutación | `domain` y `presentation` | Pitest | 90 % o más; cada mutante vivo de `domain` se mata o se justifica en la pull request |
 | Integración | Room real, casos de uso y `ViewModel` juntos | JUnit con SQLite | Todas las consultas, migraciones y copia de seguridad |
-| De principio a fin | Recorridos `FOOD-S-01` a `FOOD-S-12` | Compose Test en emulador | Todos en verde antes de publicar |
+| De principio a fin | Recorridos `FOOD-S-01` a `FOOD-S-13` | Compose Test en emulador | Todos en verde antes de publicar |
 | Manual | Sincronización en un wifi real | Dos móviles | AC-41.1, AC-41.7 y AC-52.2 antes de publicar |
 | Rendimiento | AC-50.1 a AC-50.4 | Macrobenchmark en un móvil real | Cifras de la spec |
 | Manual | AC-49.2, AC-49.3 y uso real | TalkBack y letra al 200 % | Una pasada por versión |
@@ -224,7 +235,7 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | 3. Objetivo | Perfil, plan con fecha, límites, macros, peso y ejercicio | S-01, S-02, S-04 |
 | 4. Menús | 69 menús completados, editor y filtros; después, los 138 nuevos los 43 bajos en FODMAP o para déficit y los 40 para superávit | S-03, S-09 |
 | 5. Progreso | Gráfica, medias y ajuste del gasto | S-05 |
-| 6. Casa | Familia, sincronización, semana, despensa y «Solo comidas» | S-06, S-07, S-08, S-11, S-12 |
+| 6. Casa | Familia, sincronización, semana, despensa y «Solo comidas» | S-06, S-07, S-08, S-11, S-12, S-13 |
 | 7. Publicación | Copias, rendimiento, accesibilidad, README y primera versión | S-10 |
 
 ## 12. Riesgos
@@ -254,7 +265,7 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | R-30 a R-34, R-54, R-55, R-58 | `domain/menu`, `catalog/menus` | Validador, unitario y S-03, S-08 |
 | R-35 a R-38 | `domain/pantry` | Unitario, integración y S-07 |
 | R-56, R-57 | `domain/supply`, `domain/shopping`, `catalog/supplies` | Unitario, integración y S-11 |
-| R-39 a R-42, R-52, R-59 | `domain/household`, `data/sync` | Unitario, integración y S-06, S-07, S-12 |
+| R-39 a R-42, R-52, R-59 a R-61 | `domain/household`, `data/sync`, `data/shared` | Unitario, integración y S-06, S-07, S-12, S-13 |
 | R-43 a R-46 | `domain/backup`, `data/backup`, `data/database` | Integración y S-10 |
 | R-47 a R-49 | `designsystem`, `app` | Unitario de interfaz y manual |
 | R-50 | `benchmark` | Rendimiento en móvil real |
@@ -281,3 +292,4 @@ Cada entrega termina en algo que se puede abrir y probar en el móvil.
 | v0.4 | 2027-01-02 | Límites de FODMAP por alimento y cálculo de las dos categorías de menús |
 | v0.5 | 2027-01-02 | Lista de la compra y productos de casa |
 | v0.6 | 2027-01-02 | Menús para superávit, reparto entre varios platos y proteína en polvo |
+| v0.7 | 2027-01-02 | Despensa, compra y platos compartidos, tamaño de ración, datos de la etiqueta y enfoque |

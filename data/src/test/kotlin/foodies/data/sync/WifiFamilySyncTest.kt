@@ -1,10 +1,12 @@
 package foodies.data.sync
 
+import foodies.domain.household.DeviceId
 import foodies.domain.household.FamilyCode
 import foodies.domain.household.HomeMeal
 import foodies.domain.household.MealMoment
 import foodies.domain.household.Member
 import foodies.domain.household.MemberId
+import foodies.domain.household.SharedKey
 import foodies.domain.household.SyncStatus
 import java.io.DataOutputStream
 import java.io.IOException
@@ -60,8 +62,26 @@ class WifiFamilySyncTest {
         cook.home.household.first { !it.isHome(ana, tuesday) }
         assertEquals(ana.id, cook.family.peers.first { it.isNotEmpty() }.single().member)
         cook.waitFor(SyncStatus.CONNECTED)
+        cook.sync.connected.first { it == setOf(DeviceId("ana")) }
         jobs.forEach { it.cancelAndJoin() }
         cook.waitFor(SyncStatus.STOPPED)
+        assertTrue(cook.sync.connected.value.isEmpty())
+    }
+
+    @Test
+    fun `AC-60-1 AC-60-2 shares what both phones had and stops when there is nothing new`() = syncTest {
+        val rice = SharedKey("pantry", "1") to "500"
+        val soap = SharedKey("supply", "2") to "LOW"
+        val cook = phone("cook").apply { shared.put(rice, SharedKey("future", "3") to "odd") }
+        val anaPhone = phone("ana").apply { shared.put(soap) }
+        val jobs = listOf(open(cook), open(anaPhone))
+        anaPhone.shared.records.first { it.contents == mapOf(rice, soap) }
+        cook.shared.records.first { soap.first in it.contents }
+        delay(500)
+        val lastSync = anaPhone.family.peers.value
+        delay(500)
+        assertEquals(lastSync, anaPhone.family.peers.value)
+        jobs.forEach { it.cancelAndJoin() }
     }
 
     @Test

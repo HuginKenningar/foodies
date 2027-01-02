@@ -34,10 +34,10 @@ data class Menu(
 
     val weight: Amount = ingredients.fold(Amount(0)) { total, ingredient -> total + ingredient.amount }
 
-    fun forServings(servings: Int): Menu {
-        val portions = Portions.of(servings.toDouble())
-        return copy(ingredients = ingredients.map { it.copy(amount = it.amount.times(portions)) })
-    }
+    fun forServings(servings: Int) = forPortions(Portions.of(servings.toDouble()))
+
+    fun forPortions(portions: Portions) =
+        copy(ingredients = ingredients.map { it.copy(amount = it.amount.times(portions)) })
 }
 
 private fun dietOf(origins: List<FoodOrigin>): Diet = when {

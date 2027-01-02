@@ -9,5 +9,5 @@ interface HouseholdRepository {
 
     suspend fun change(transform: (Household) -> Household)
 
-    suspend fun save(plan: PlannedMeal)
+    suspend fun changePlan(moment: MealMoment, transform: (PlannedMeal) -> PlannedMeal)
 }

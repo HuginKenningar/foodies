@@ -50,6 +50,8 @@ data class FoodDraft(
         )
     }
 
+    fun nutritionOrNull(): Nutrition? = nutrition().takeIf { errors().keys.none(nutritionFields::contains) }
+
     private fun errorOf(field: FoodField): FieldError? = when {
         text(field).isEmpty() -> FieldError.REQUIRED.takeIf { field in required }
         isValid(field) -> null

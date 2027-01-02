@@ -49,13 +49,17 @@ class SharingJourneyTest {
     fun `AC-41-6 AC-52-1 AC-52-4 creates a family and changes its code`() {
         openFamily()
         app.tap("Crear familia")
-        app.sees("¿Quién usa este móvil?")
+        app.sees("¿Cómo te llamas?")
+        app.sees("Buscando los nombres de tu familia", substring = true)
+        app.tap("Cerrar")
+        app.doesNotSee("¿Cómo te llamas?")
         addAna()
         app.doesNotSee("Nombre")
+        app.tap("Poner mi nombre")
         app.tapInSheet("Ana")
         app.sees("Este móvil es de Ana")
         runBlocking { application.container.family.record(SyncPeer(DeviceId("leo"), null, Instant.now())) }
-        app.sees("Otro móvil:", substring = true)
+        app.sees("Un móvil sin nombre:", substring = true)
         app.tap("Unir otro móvil")
         app.sees("Código de la familia")
         app.tap("Cerrar")
@@ -68,6 +72,20 @@ class SharingJourneyTest {
     }
 
     @Test
+    fun `AC-52-7 AC-52-9 a linked phone asks the name and marks who eats at home`() {
+        app.startWith(sampleProfile)
+        runBlocking { application.container.family.useCode(FamilyCode.random()) }
+        app.tap("Casa")
+        app.write("Tu nombre", "Eva")
+        app.tap("Guardar mi nombre")
+        app.doesNotSee("¿Cómo te llamas?")
+        app.tapBelow("Hoy", "Yo como en casa")
+        app.sees("Nadie", substring = true)
+        app.tapBelow("Hoy", "Yo como en casa")
+        app.doesNotSee("Nadie", substring = true)
+    }
+
+    @Test
     fun `AC-41-7 AC-52-6 joins by writing the code without the camera`() {
         openFamily()
         app.tap("Unirme a una familia")
@@ -77,7 +95,7 @@ class SharingJourneyTest {
         app.sees("Ese código no es correcto", substring = true)
         app.write("Código de la familia", FamilyCode.random().text)
         app.tap("Unirme")
-        app.sees("¿Quién usa este móvil?")
+        app.sees("¿Cómo te llamas?")
     }
 
     @Test

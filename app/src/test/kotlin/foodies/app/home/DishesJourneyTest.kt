@@ -42,7 +42,7 @@ class DishesJourneyTest {
     }
 
     @Test
-    fun `FOOD-S-12 AC-59-1 AC-59-3 AC-59-4 AC-59-7 cooks two dishes for the same meal`() {
+    fun `FOOD-S-12 AC-59-1 AC-59-3 AC-59-4 AC-59-7 AC-61-1 AC-61-3 cooks two dishes for the same meal`() {
         app.startWith(sampleProfile)
         app.tap("Casa")
         app.tap("Familia")
@@ -62,7 +62,13 @@ class DishesJourneyTest {
         app.doesNotSee("3 raciones")
         app.tapInSheet("Ana")
         app.sees("3 raciones")
+        app.tap("Más ración para Ana", substring = true)
+        app.sees("Ana: 1,25 raciones · ", substring = true)
+        app.sees("3,25 raciones")
+        app.tap("Menos ración para Cada invitado", substring = true)
+        app.sees("Cada invitado: 0,75 raciones · ", substring = true)
         app.tap("Ya está cocinado")
+        app.doesNotSee("Más ración para Ana", substring = true)
         app.tap("Añadir mi ración al diario")
         app.sees("Tu ración ya está en el diario.")
         app.tap("Cerrar")

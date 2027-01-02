@@ -1,5 +1,6 @@
 package foodies.domain.household
 
+import java.security.SecureRandom
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -8,7 +9,11 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 
 class FamilyCodeTest {
-    private val code = FamilyCode.random()
+    private val code = FamilyCode.random(CountingRandom())
+
+    private class CountingRandom : SecureRandom() {
+        override fun nextBytes(bytes: ByteArray) = bytes.indices.forEach { bytes[it] = it.toByte() }
+    }
 
     @Test
     fun `AC-52-6 a code can be written by hand`() {

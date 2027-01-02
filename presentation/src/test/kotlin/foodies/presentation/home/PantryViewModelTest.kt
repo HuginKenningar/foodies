@@ -1,9 +1,11 @@
 package foodies.presentation.home
 
 import foodies.domain.food.Amount
+import foodies.domain.food.Nutrition
 import foodies.domain.food.StoragePlace
 import foodies.domain.pantry.PantryItem
 import foodies.domain.product.Barcode
+import foodies.domain.product.FoodLabel
 import foodies.domain.product.KnownProduct
 import foodies.presentation.FakeFoodRepository
 import foodies.presentation.FakeHouseholdRepository
@@ -107,5 +109,19 @@ class PantryViewModelTest : ViewModelTest() {
     fun `uses the current day`() {
         val current = PantryViewModel(pantry, FakeFoodRepository(), products)
         observing(current.state) { assertTrue(current.state.value.items.isEmpty()) }
+    }
+
+    @Test
+    fun `AC-35-2 shows the calories of the label and of the amount`() = observing(viewModel.state) {
+        val facts = FoodLabel("Caldo", Nutrition(5.0, 0.3, 0.5, 0.2, 0.0))
+        viewModel.add(rice)
+        assertEquals(rice.nutrition, state.editor?.nutrition)
+        assertNull(state.editor?.total)
+        viewModel.change { copy(amount = "1000", label = facts) }
+        assertEquals(facts.nutrition, state.editor?.nutrition)
+        assertEquals(50, state.editor?.total?.wholeKcal)
+        viewModel.save()
+        viewModel.edit(state.items.single())
+        assertEquals(facts, state.editor?.label)
     }
 }

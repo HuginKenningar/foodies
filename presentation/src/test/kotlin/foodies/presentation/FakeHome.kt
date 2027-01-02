@@ -36,8 +36,10 @@ class FakeHouseholdRepository(vararg members: Member) : HouseholdRepository {
 
     override suspend fun change(transform: (Household) -> Household) = household.update(transform)
 
-    override suspend fun save(plan: PlannedMeal) =
-        plans.update { all -> all.filter { it.moment != plan.moment } + plan }
+    override suspend fun changePlan(moment: MealMoment, transform: (PlannedMeal) -> PlannedMeal) = plans.update { all ->
+        val plan = all.find { it.moment == moment } ?: PlannedMeal(moment)
+        all - plan + transform(plan)
+    }
 }
 
 class FakePantryRepository(
@@ -56,12 +58,12 @@ class FakePantryRepository(
 
     override suspend fun cook(meal: MealAtHome) {
         cooked += items.value.takenBy(meal.ingredients)
-        household.save(meal.plan.copy(isCooked = true))
+        household.changePlan(meal.moment) { meal.plan.copy(isCooked = true) }
     }
 
     override suspend fun undoCooking(moment: MealMoment) {
         cooked.removeLast()
-        household.save(household.plans.value.first { it.moment == moment }.copy(isCooked = false))
+        household.changePlan(moment) { it.copy(isCooked = false) }
     }
 }
 
@@ -84,6 +86,7 @@ class FakeFamilyLinkRepository : FamilyLinkRepository {
 
 class FakeFamilySync : FamilySync {
     override val status = MutableStateFlow(SyncStatus.STOPPED)
+    override val connected = MutableStateFlow(emptySet<DeviceId>())
 
     override suspend fun run() = Unit
 }

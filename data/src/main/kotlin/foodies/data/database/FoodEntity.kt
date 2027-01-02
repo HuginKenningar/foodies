@@ -4,8 +4,10 @@ import androidx.room3.Embedded
 import androidx.room3.Entity
 import androidx.room3.ForeignKey
 import androidx.room3.PrimaryKey
+import kotlinx.serialization.Serializable
 
 @Entity(tableName = "food")
+@Serializable
 data class FoodEntity(
     @PrimaryKey val id: String,
     val name: String,
@@ -21,6 +23,7 @@ data class FoodEntity(
     val fodmapLimits: String?,
 )
 
+@Serializable
 data class NutritionColumns(
     val milliKcal: Long,
     val proteinMg: Long,

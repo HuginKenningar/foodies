@@ -5,8 +5,10 @@ import androidx.room3.PrimaryKey
 import foodies.domain.supply.Stock
 import foodies.domain.supply.Supply
 import foodies.domain.supply.SupplySection
+import kotlinx.serialization.Serializable
 
 @Entity(tableName = "supply")
+@Serializable
 data class SupplyEntity(
     @PrimaryKey(autoGenerate = true) val id: Long,
     val name: String,

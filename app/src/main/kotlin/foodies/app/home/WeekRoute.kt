@@ -29,6 +29,7 @@ import foodies.app.common.dayName
 import foodies.app.common.label
 import foodies.data.DataContainer
 import foodies.designsystem.component.FoodiesCard
+import foodies.designsystem.component.FoodiesChip
 import foodies.designsystem.component.FoodiesIconButton
 import foodies.designsystem.component.FoodiesListItem
 import foodies.designsystem.icon.FoodiesIcon
@@ -47,7 +48,14 @@ internal val SectionPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.
 @Composable
 fun WeekRoute(container: DataContainer) {
     val viewModel = viewModel {
-        WeekViewModel(container.household, container.pantry, container.menus, container.diary, container.profile)
+        WeekViewModel(
+            household = container.household,
+            pantry = container.pantry,
+            menus = container.menus,
+            diary = container.diary,
+            profiles = container.profile,
+            family = container.family,
+        )
     }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val monday = state.days.firstOrNull()?.date ?: mondayOf(state.today)
@@ -57,7 +65,7 @@ fun WeekRoute(container: DataContainer) {
         WeekHeader(monday, viewModel::previousWeek, viewModel::nextWeek)
         LazyColumn(Modifier.weight(1f), list, SectionPadding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item(key = "shortage") { ShortageCard(state.shortage) }
-            items(state.days, key = { it.date.toEpochDay() }) { DayCard(it, state.today, viewModel::select) }
+            items(state.days, key = { it.date.toEpochDay() }) { DayCard(it, state, viewModel) }
         }
     }
     state.selected?.let { MealSheet(state, it, viewModel) }
@@ -83,10 +91,15 @@ private fun WeekHeader(monday: LocalDate, onPrevious: () -> Unit, onNext: () -> 
 }
 
 @Composable
-private fun DayCard(day: DayAtHome, today: LocalDate, onSelect: (MealMoment) -> Unit) {
+private fun DayCard(day: DayAtHome, state: WeekState, viewModel: WeekViewModel) {
     FoodiesCard {
-        Text(dayName(day.date, today), style = MaterialTheme.typography.titleMedium)
-        day.meals.forEach { MealRow(it, onSelect) }
+        Text(dayName(day.date, state.today), style = MaterialTheme.typography.titleMedium)
+        day.meals.forEach { meal ->
+            MealRow(meal, viewModel::select)
+            state.ownAttendance(meal)?.let { own ->
+                FoodiesChip(stringResource(R.string.own_attendance), own.isHome, { viewModel.setOwnHome(meal.moment, !own.isHome) })
+            }
+        }
     }
 }
 

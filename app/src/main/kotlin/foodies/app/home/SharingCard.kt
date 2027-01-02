@@ -21,7 +21,6 @@ import foodies.app.common.rememberPermission
 import foodies.designsystem.component.ButtonStyle
 import foodies.designsystem.component.FoodiesButton
 import foodies.designsystem.component.FoodiesCard
-import foodies.designsystem.component.FoodiesListItem
 import foodies.domain.household.SyncStatus
 import foodies.presentation.home.SharingState
 import foodies.presentation.home.SharingViewModel
@@ -61,8 +60,9 @@ fun SharingCard(state: SharingState, viewModel: SharingViewModel) {
                 },
             )
         } else {
-            if (state.asksIdentity) Identity(state, viewModel)
+            if (state.lacksName) FoodiesButton(stringResource(R.string.put_name), viewModel::askName, Modifier.fillMaxWidth())
             Connection(state, network)
+            Note(stringResource(R.string.how_sharing_works))
             SharingActions { step = it }
         }
     }
@@ -78,13 +78,6 @@ private fun NotSharing(onCreate: () -> Unit, onJoin: () -> Unit) {
 }
 
 @Composable
-private fun Identity(state: SharingState, viewModel: SharingViewModel) {
-    Text(stringResource(R.string.who_are_you), style = MaterialTheme.typography.titleMedium)
-    state.members.forEach { member -> FoodiesListItem(member.name, { viewModel.identify(member) }) }
-    Note(stringResource(R.string.who_are_you_detail))
-}
-
-@Composable
 private fun Connection(state: SharingState, network: Permission) {
     state.me?.let { Note(stringResource(R.string.this_phone, it.name)) }
     if (network.isGranted) {
@@ -95,7 +88,8 @@ private fun Connection(state: SharingState, network: Permission) {
     }
     state.peers.forEach { peer ->
         val name = peer.name ?: stringResource(R.string.unknown_phone)
-        Note(stringResource(R.string.last_sync, name, momentText(peer.lastSync)))
+        val moment = if (peer.isConnected) stringResource(R.string.connected_now) else momentText(peer.lastSync)
+        Note(stringResource(R.string.last_sync, name, moment))
     }
 }
 

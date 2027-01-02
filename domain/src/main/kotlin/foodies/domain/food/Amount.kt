@@ -27,6 +27,8 @@ value class Portions(val thousandths: Long) {
     val value: Double get() = thousandths.toDouble() / THOUSAND
 
     companion object {
+        val ONE = Portions(THOUSAND)
+
         fun of(value: Double) = Portions(value.toThousandths())
 
         fun parse(text: String): Portions? = parseThousandths(text, portionsRange)?.let(::Portions)

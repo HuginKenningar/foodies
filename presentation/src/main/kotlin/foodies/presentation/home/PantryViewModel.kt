@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import foodies.domain.food.Amount
 import foodies.domain.food.Food
 import foodies.domain.food.FoodRepository
+import foodies.domain.food.Nutrition
 import foodies.domain.food.SearchIndex
 import foodies.domain.food.StoragePlace
 import foodies.domain.food.toText
@@ -13,6 +14,7 @@ import foodies.domain.pantry.PantryItem
 import foodies.domain.pantry.PantryRepository
 import foodies.domain.pantry.inOrder
 import foodies.domain.product.Barcode
+import foodies.domain.product.FoodLabel
 import foodies.domain.product.KnownProduct
 import foodies.domain.product.ProductRepository
 import foodies.presentation.common.toState
@@ -31,10 +33,15 @@ data class PantryItemEditor(
     val place: StoragePlace = food.place,
     val expiresOn: LocalDate? = null,
     val barcode: Barcode? = null,
+    val label: FoodLabel? = null,
 ) {
+    val nutrition: Nutrition get() = if (label == null) food.nutrition else label.nutrition
+
+    val total: Nutrition? get() = Amount.parse(amount)?.let(nutrition::forAmount)
+
     val isNew: Boolean get() = id == NEW_ITEM_ID
 
-    fun toItem(): PantryItem? = Amount.parse(amount)?.let { PantryItem(id, food, it, place, expiresOn) }
+    fun toItem(): PantryItem? = Amount.parse(amount)?.let { PantryItem(id, food, it, place, expiresOn, label) }
 }
 
 data class PantryState(
@@ -66,7 +73,7 @@ class PantryViewModel(
 
     fun edit(item: PantryItem) = input.update {
         val amount = if (item.isUsedUp) "" else item.amount.toText()
-        it.copy(editor = PantryItemEditor(item.food, item.id, amount, item.place, item.expiresOn))
+        it.copy(editor = PantryItemEditor(item.food, item.id, amount, item.place, item.expiresOn, label = item.label))
     }
 
     fun change(change: PantryItemEditor.() -> PantryItemEditor) =
@@ -79,7 +86,7 @@ class PantryViewModel(
         val item = editor.toItem() ?: return
         viewModelScope.launch {
             pantry.save(item)
-            if (editor.barcode != null) products.remember(editor.barcode, KnownProduct(item.food, item.amount))
+            if (editor.barcode != null) products.remember(editor.barcode, KnownProduct(item.food, item.amount, item.label))
         }
         close()
     }

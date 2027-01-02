@@ -9,6 +9,7 @@ import foodies.domain.menu.MenuIngredient
 import foodies.domain.pantry.PantryItem
 import foodies.domain.profile.AppMode
 import foodies.presentation.FakeDiaryRepository
+import foodies.presentation.FakeFamilyLinkRepository
 import foodies.presentation.FakeHouseholdRepository
 import foodies.presentation.FakeMenuRepository
 import foodies.presentation.FakePantryRepository
@@ -34,8 +35,9 @@ class WeekViewModelTest : ViewModelTest() {
     private val pantry = FakePantryRepository(household, PantryItem(1, rice, Amount.ofGrams(150.0)))
     private val diary = FakeDiaryRepository()
     private val profiles = FakeProfileRepository()
+    private val family = FakeFamilyLinkRepository()
     private val viewModel =
-        WeekViewModel(household, pantry, FakeMenuRepository(risotto, soup), diary, profiles, sampleToday)
+        WeekViewModel(household, pantry, FakeMenuRepository(risotto, soup), diary, profiles, family, sampleToday)
     private val state get() = viewModel.state.value
     private val dish get() = checkNotNull(state.selected).dishes.single()
     private val ration get() = state.rations.values.singleOrNull()
@@ -61,9 +63,9 @@ class WeekViewModelTest : ViewModelTest() {
     fun `AC-40-2 counts the guests without going below zero`() = observing(viewModel.state) {
         selectRisotto()
         repeat(3) { viewModel.changeGuests(1) }
-        assertEquals(5, dish.servings)
+        assertEquals(5.0, dish.servings.value)
         viewModel.changeGuests(-9)
-        assertEquals(2, dish.servings)
+        assertEquals(2.0, dish.servings.value)
         assertEquals(200.0, state.selected?.ingredients?.single()?.amount?.grams)
     }
 
@@ -157,14 +159,14 @@ class WeekViewModelTest : ViewModelTest() {
     fun `AC-59-3 AC-59-4 AC-59-7 shares two dishes`() = observing(viewModel.state) {
         selectRisotto()
         viewModel.chooseDish(soup)
-        fun servings() = state.selected?.dishes?.map { it.servings }
-        assertEquals(listOf(2, 0), servings())
+        fun servings() = state.selected?.dishes?.map { it.servings.value }
+        assertEquals(listOf(2.0, 0.0), servings())
         viewModel.serve(ana, soup)
         repeat(2) { viewModel.changeGuests(1) }
         viewModel.changeDishGuests(checkNotNull(state.selected).dishes.last(), 9)
-        assertEquals(listOf(1, 3), servings())
+        assertEquals(listOf(1.0, 3.0), servings())
         viewModel.changeDishGuests(checkNotNull(state.selected).dishes.last(), -9)
-        assertEquals(listOf(3, 1), servings())
+        assertEquals(listOf(3.0, 1.0), servings())
         viewModel.cook()
         viewModel.recordRation(soup)
         assertEquals(mapOf(risotto.id to Ration.OFFERED, soup.id to Ration.RECORDED), state.rations)
@@ -182,7 +184,7 @@ class WeekViewModelTest : ViewModelTest() {
 
     @Test
     fun `AC-40-4 starts on the monday of this week`() {
-        val current = WeekViewModel(household, pantry, FakeMenuRepository(), diary, profiles)
+        val current = WeekViewModel(household, pantry, FakeMenuRepository(), diary, profiles, family)
         observing(current.state) { assertEquals(mondayOf(LocalDate.now()), current.state.value.days.first().date) }
     }
 }

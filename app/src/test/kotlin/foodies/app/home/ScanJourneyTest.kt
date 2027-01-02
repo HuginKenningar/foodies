@@ -137,4 +137,28 @@ class ScanJourneyTest {
         app.sees("Número del código de barras")
         app.doesNotSee("Usar la cámara")
     }
+
+    @Test
+    fun `AC-35-2 AC-53-9 shows the calories of the label in the pantry`() {
+        val nutrients = mapOf(
+            FoodField.KCAL to 345.0, FoodField.PROTEIN to 6.5, FoodField.CARBS to 77.0, FoodField.FAT to 0.8,
+        )
+        found("Arroz redondo Sample", grams = 1000.0, nutrients = nutrients)
+        openPantry()
+        scan("3017620422003")
+        app.tap("Arroz", substring = true)
+        app.sees("Por 100 g: 345 kcal · 6,5 g prot. · 77 g hidr. · 0,8 g grasa")
+        app.sees("En total: 3.450 kcal", substring = true)
+        app.sees("Datos de la etiqueta de «Arroz redondo Sample».")
+    }
+
+    @Test
+    fun `AC-53-10 explains how to focus and keeps focusing`() {
+        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
+        openPantry()
+        app.tap("Escanear un producto")
+        app.sees("aleja el móvil", substring = true)
+        compose.mainClock.advanceTimeBy(5_000)
+        app.sees("Número del código de barras")
+    }
 }

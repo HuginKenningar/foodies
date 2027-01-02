@@ -12,9 +12,11 @@ import kotlin.test.assertTrue
 
 class SyncExchangeTest {
     private val code = FamilyCode.random()
-    private val cook = household("cook", leo)
-    private val anaPhone = household("ana", ana).setHome(ana.id, mondayLunch, isHome = false)
+    private val cook = familyOf(household("cook", leo), soap to "secret-soap")
+    private val anaPhone = familyOf(household("ana", ana).setHome(ana.id, mondayLunch, isHome = false), rice to "500")
     private val frames = mutableListOf<ByteArray>()
+
+    private val FamilyData.all get() = FamilyChanges(home.changes, shared.changes)
 
     private class QueueWire(
         private val outgoing: LinkedBlockingQueue<ByteArray>,
@@ -57,15 +59,15 @@ class SyncExchangeTest {
     }
 
     @Test
-    fun `AC-41-1 both phones end with the same family`() {
+    fun `AC-41-1 AC-60-1 both phones end with the same family`() {
         val (received, sent) = exchange(SyncExchange(code, ana.id, anaPhone), SyncExchange(code, null, cook))
-        assertEquals(SyncResult(cook.device, null, cook.changes), received)
-        assertEquals(SyncResult(anaPhone.device, ana.id, anaPhone.changes), sent)
-        val both = cook.merge(anaPhone.changes)
-        assertEquals(both.changes, anaPhone.merge(cook.changes).changes)
-        assertFalse(both.isHome(ana, mondayLunch))
-        val (nothing) = exchange(SyncExchange(code, null, both), SyncExchange(code, null, anaPhone.merge(cook.changes)))
-        assertEquals(HouseholdChanges(), nothing?.changes)
+        assertEquals(SyncResult(cook.home.device, null, cook.all), received)
+        assertEquals(SyncResult(anaPhone.home.device, ana.id, anaPhone.all), sent)
+        val both = cook.merge(anaPhone.all)
+        assertEquals(both.all, anaPhone.merge(cook.all).all)
+        assertFalse(both.home.isHome(ana, mondayLunch))
+        val (nothing) = exchange(SyncExchange(code, null, both), SyncExchange(code, null, anaPhone.merge(cook.all)))
+        assertEquals(FamilyChanges(), nothing?.changes)
     }
 
     @Test
@@ -80,7 +82,7 @@ class SyncExchangeTest {
     fun `AC-52-3 never sends names in the clear`() {
         exchange(SyncExchange(code, null, anaPhone), SyncExchange(code, leo.id, cook))
         assertEquals(3, frames.size)
-        assertTrue(frames.none { "leo" in it.decodeToString() || "cook" in it.decodeToString() })
+        assertTrue(frames.none { frame -> listOf("leo", "cook", "secret").any { it in frame.decodeToString() } })
         assertNotEquals(frames[1].toList(), frames[2].toList())
     }
 
@@ -123,7 +125,7 @@ class SyncExchangeTest {
                 if (frames.isNotEmpty()) return
                 cipher = SyncCipher(code, ownId, frame)
                 frames += ownId
-                frames += cipher.seal(SyncGreeting(DeviceId("odd"), null, emptyMap()).encode())
+                frames += cipher.seal(SyncGreeting(DeviceId("odd"), null, FamilyKnowledge(emptyMap())).encode())
                 frames += cipher.seal(byteArrayOf(1))
             }
 

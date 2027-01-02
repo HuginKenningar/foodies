@@ -5,7 +5,6 @@ import foodies.domain.food.Food
 import foodies.domain.food.FoodId
 import foodies.domain.food.FoodRepository
 import foodies.domain.menu.MenuIngredient
-import foodies.domain.pantry.NEW_ITEM_ID
 import foodies.domain.pantry.PantryItem
 import foodies.domain.shopping.Purchase
 import foodies.domain.shopping.ShoppingNote
@@ -31,7 +30,7 @@ class RoomShoppingRepository(private val dao: ShoppingDao, foods: FoodRepository
 
     override suspend fun add(food: Food, amount: Amount) = dao.addFood(food.id.value, amount.milligrams)
 
-    override suspend fun addNote(name: String) = dao.insertNote(ShoppingNoteEntity(id = 0, name = name))
+    override suspend fun addNote(name: String) = dao.insertNote(ShoppingNoteEntity(newId(), name))
 
     override suspend fun removeExtra(id: FoodId) = dao.deleteFood(id.value)
 
@@ -40,7 +39,7 @@ class RoomShoppingRepository(private val dao: ShoppingDao, foods: FoodRepository
     }
 
     override suspend fun buy(food: Food, amount: Amount) =
-        dao.buyFood(food.name, PantryItem(NEW_ITEM_ID, food, amount).toEntity())
+        dao.buyFood(food.name, PantryItem(newId(), food, amount).toEntity())
 
     override suspend fun buy(supply: Supply) = dao.buySupply(supply.toEntity(), Stock.ENOUGH.name)
 

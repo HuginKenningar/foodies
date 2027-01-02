@@ -4,6 +4,7 @@ import foodies.domain.food.Food
 import foodies.domain.food.FoodRepository
 import foodies.domain.household.MealAtHome
 import foodies.domain.household.MealMoment
+import foodies.domain.pantry.NEW_ITEM_ID
 import foodies.domain.pantry.PantryItem
 import foodies.domain.pantry.PantryRepository
 import foodies.domain.pantry.takenBy
@@ -14,7 +15,10 @@ import kotlinx.coroutines.flow.first
 class RoomPantryRepository(private val dao: PantryDao, foods: FoodRepository) : PantryRepository {
     override val items: Flow<List<PantryItem>> = combine(dao.observeAll(), foods.foods, ::join)
 
-    override suspend fun save(item: PantryItem) = dao.upsert(item.toEntity())
+    override suspend fun save(item: PantryItem) {
+        val saved = item.toEntity()
+        dao.upsert(if (item.id == NEW_ITEM_ID) saved.copy(id = newId()) else saved)
+    }
 
     override suspend fun delete(id: Long) = dao.delete(id)
 

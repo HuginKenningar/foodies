@@ -26,10 +26,11 @@ import foodies.presentation.home.WeekViewModel
 internal fun DishCard(dish: DishAtHome, meal: MealAtHome, ration: Ration?, viewModel: WeekViewModel) {
     FoodiesCard {
         Text(dish.menu.name, style = MaterialTheme.typography.titleMedium)
-        Note(pluralStringResource(R.plurals.servings, dish.servings, dish.servings))
+        Note(rationsText(dish.servings))
         UnsuitedNote(dish.unsuited)
+        if (!meal.isCooked && meal.dishes.size > 1) Sharing(dish, meal, viewModel)
+        RationSizes(dish, meal, viewModel)
         if (!meal.isCooked) {
-            if (meal.dishes.size > 1) Sharing(dish, meal, viewModel)
             DishButtons(dish, viewModel)
         }
         if (ration == Ration.OFFERED) {

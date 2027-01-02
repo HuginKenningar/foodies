@@ -50,7 +50,7 @@ class ShoppingStorageTest {
         assertEquals(Supply(stored.id, "Lejía", SupplySection.CLEANING, Stock.LOW), stored)
         supplies.save(stored.copy(name = "Champú", section = SupplySection.TOILETRY))
         assertEquals(listOf("Champú"), supplies.supplies.first().map { it.name })
-        supplies.delete(stored.id)
+        supplies.delete(supplies.supplies.first().single().id)
         assertTrue(supplies.supplies.first().isEmpty())
     }
 

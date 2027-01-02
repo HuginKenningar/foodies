@@ -8,12 +8,12 @@ interface Wire {
     fun receive(): ByteArray
 }
 
-data class SyncResult(val device: DeviceId, val member: MemberId?, val changes: HouseholdChanges)
+data class SyncResult(val device: DeviceId, val member: MemberId?, val changes: FamilyChanges)
 
 class SyncExchange(
     private val code: FamilyCode,
     private val member: MemberId?,
-    private val household: Household,
+    private val family: FamilyData,
     private val random: SecureRandom = SecureRandom(),
 ) {
     fun call(wire: Wire): SyncResult? {
@@ -41,9 +41,9 @@ class SyncExchange(
         return if (isValid) SyncCipher(code, ownId, otherId) else null
     }
 
-    private fun greeting() = SyncGreeting(household.device, member, household.known)
+    private fun greeting() = SyncGreeting(family.home.device, member, family.known)
 
-    private fun changesFor(other: SyncGreeting) = household.changes.after(other.known).encode()
+    private fun changesFor(other: SyncGreeting) = family.changesAfter(other.known).encode()
 
     private fun receiveGreeting(wire: Wire, cipher: SyncCipher): SyncGreeting? =
         cipher.open(wire.receive())?.let(::decodeGreeting)

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="share_family">Compartir con otros móviles</string>
-    <string name="share_family_detail">Cada persona marca en su móvil si come en casa y todos lo veis. Los móviles se hablan por el wifi de casa, cifrado y sin internet.</string>
+    <string name="share_family_detail">Compartís quién come en casa, la despensa, la lista de la compra y los platos de la semana. Tu peso, tu diario y tu objetivo no salen de este móvil. Los móviles se hablan por el wifi de casa, cifrado y sin internet.</string>
     <string name="create_family">Crear familia</string>
     <string name="join_family">Unirme a una familia</string>
     <string name="family_code">Código de la familia</string>
@@ -12,8 +12,14 @@
     <string name="join">Unirme</string>
     <string name="read_qr">Leer el código QR</string>
     <string name="camera_denied">Sin permiso de cámara no puedo leer el QR. Puedes escribir o pegar el código.</string>
-    <string name="who_are_you">¿Quién usa este móvil?</string>
-    <string name="who_are_you_detail">Si no sales en la lista, usa «Añadir persona».</string>
+    <string name="who_are_you">¿Cómo te llamas?</string>
+    <string name="who_are_you_detail">Tu familia verá este nombre en «Semana», y tú podrás marcar si comes en casa. Si ya sales en la lista, tócalo.</string>
+    <string name="your_name">Tu nombre</string>
+    <string name="save_name">Guardar mi nombre</string>
+    <string name="put_name">Poner mi nombre</string>
+    <string name="waiting_names">Buscando los nombres de tu familia. Aparecerán aquí en cuanto se conecte otro móvil.</string>
+    <string name="how_sharing_works">En «Semana», cada persona toca «Yo como en casa» en las comidas que haga aquí. La despensa, la compra y los platos se ven en todos los móviles.</string>
+    <string name="connected_now">Conectado ahora</string>
     <string name="this_phone">Este móvil es de %1$s</string>
     <string name="change_family_code">Cambiar el código</string>
     <string name="change_family_code_detail">Los móviles con el código anterior dejarán de recibir cambios hasta que escribas en ellos el nuevo.</string>
@@ -27,6 +33,6 @@
     <string name="network_denied">Falta el permiso de red local. Mientras, marca a mano quién come en casa.</string>
     <string name="allow_network">Dar permiso</string>
     <string name="last_sync">%1$s: %2$s</string>
-    <string name="unknown_phone">Otro móvil</string>
+    <string name="unknown_phone">Un móvil sin nombre</string>
     <string name="date_time_pattern">d \'de\' MMMM, H:mm</string>
 </resources>

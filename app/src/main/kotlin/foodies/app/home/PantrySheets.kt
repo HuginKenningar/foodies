@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import foodies.app.R
 import foodies.app.common.ChipGroup
+import foodies.app.common.LocalShowsNutrition
 import foodies.app.common.label
 import foodies.app.common.shortDateText
 import foodies.app.common.symbol
@@ -71,6 +72,7 @@ private fun ItemForm(editor: PantryItemEditor, today: LocalDate, viewModel: Pant
         isNumeric = true,
         suffix = editor.food.unit.symbol(),
     )
+    if (LocalShowsNutrition.current) NutritionFacts(editor)
     ChipGroup(StoragePlace.entries, editor.place, StoragePlace::label, { viewModel.change { copy(place = it) } })
     ExpiryField(editor, today, viewModel)
     FoodiesButton(

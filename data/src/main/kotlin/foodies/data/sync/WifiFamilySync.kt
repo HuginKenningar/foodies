@@ -1,9 +1,11 @@
 package foodies.data.sync
 
+import foodies.domain.household.DeviceId
 import foodies.domain.household.FamilyCode
 import foodies.domain.household.FamilyLinkRepository
 import foodies.domain.household.FamilySync
 import foodies.domain.household.HouseholdRepository
+import foodies.domain.household.SharedRepository
 import foodies.domain.household.SyncStatus
 import java.io.IOException
 import java.net.ServerSocket
@@ -24,20 +26,27 @@ import kotlinx.coroutines.withContext
 class WifiFamilySync(
     private val family: FamilyLinkRepository,
     private val household: HouseholdRepository,
+    private val shared: SharedRepository,
     private val finder: PeerFinder,
     private val retryEvery: Duration = 3.seconds,
 ) : FamilySync {
     private val currentStatus = MutableStateFlow(SyncStatus.STOPPED)
 
+    private val currentDevices = MutableStateFlow(emptySet<DeviceId>())
+
     override val status: StateFlow<SyncStatus> = currentStatus.asStateFlow()
+
+    override val connected: StateFlow<Set<DeviceId>> = currentDevices.asStateFlow()
 
     override suspend fun run() = try {
         family.link.map { it?.code }.distinctUntilChanged().collectLatest { code ->
             currentStatus.value = SyncStatus.STOPPED
+            currentDevices.value = emptySet()
             if (code != null) withContext(Dispatchers.IO) { keepSyncing(code) }
         }
     } finally {
         currentStatus.value = SyncStatus.STOPPED
+        currentDevices.value = emptySet()
     }
 
     private suspend fun keepSyncing(code: FamilyCode) {
@@ -48,7 +57,7 @@ class WifiFamilySync(
     }
 
     private suspend fun syncWith(code: FamilyCode) {
-        val session = FamilySession(code, family, household, currentStatus)
+        val session = FamilySession(code, family, FamilyStore(household, shared), currentStatus, currentDevices)
         try {
             ServerSocket(0).use { meetPeers(session, it) }
         } catch (_: IOException) {

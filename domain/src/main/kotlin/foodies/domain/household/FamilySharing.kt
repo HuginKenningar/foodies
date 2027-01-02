@@ -26,5 +26,7 @@ interface FamilyLinkRepository {
 interface FamilySync {
     val status: Flow<SyncStatus>
 
+    val connected: Flow<Set<DeviceId>>
+
     suspend fun run()
 }

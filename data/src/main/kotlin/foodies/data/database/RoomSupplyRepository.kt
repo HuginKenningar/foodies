@@ -17,7 +17,8 @@ class RoomSupplyRepository(
 
     override val suggestions: Flow<List<SupplySuggestion>> = flow { emit(readSuggestions()) }.flowOn(Dispatchers.IO)
 
-    override suspend fun save(supply: Supply) = dao.upsert(supply.toEntity())
+    override suspend fun save(supply: Supply) =
+        dao.replace(supply.id, supply.toEntity().copy(id = supplyIdOf(supply.name)))
 
     override suspend fun delete(id: Long) = dao.delete(id)
 }

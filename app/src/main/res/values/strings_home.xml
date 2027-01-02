@@ -14,9 +14,9 @@
     <string name="eats_away">No come en casa</string>
     <string name="cooked_by">Cocinado. %1$s</string>
     <plurals name="guests">
-        <item quantity="one">%1$d invitado</item>
-        <item quantity="many">%1$d invitados</item>
-        <item quantity="other">%1$d invitados</item>
+        <item quantity="one">%1$d invitado de fuera</item>
+        <item quantity="many">%1$d invitados de fuera</item>
+        <item quantity="other">%1$d invitados de fuera</item>
     </plurals>
     <string name="fewer_guests">Un invitado menos</string>
     <string name="more_guests">Un invitado más</string>
@@ -38,6 +38,22 @@
     <string name="remove_dish">Quitar plato</string>
     <string name="cooked">Ya está cocinado</string>
     <string name="cooked_detail">Al marcarlo se descuentan los ingredientes de la despensa.</string>
+    <plurals name="rations">
+        <item quantity="one">%1$s ración</item>
+        <item quantity="many">%1$s raciones</item>
+        <item quantity="other">%1$s raciones</item>
+    </plurals>
+    <string name="ration_sizes">Tamaño de la ración</string>
+    <string name="ration_of">%1$s: %2$s</string>
+    <string name="each_guest">Cada invitado</string>
+    <string name="smaller_ration">Menos ración para %1$s en %2$s</string>
+    <string name="bigger_ration">Más ración para %1$s en %2$s</string>
+    <string name="own_attendance">Yo como en casa</string>
+    <string name="nutrition_per_100">Por 100 %1$s</string>
+    <string name="nutrition_total">En total</string>
+    <string name="precise_macros">%1$s g prot. · %2$s g hidr. · %3$s g grasa</string>
+    <string name="nutrition_from_label">Datos de la etiqueta de «%1$s».</string>
+    <string name="nutrition_from_food">Datos de referencia de «%1$s». Si escaneas el producto, verás los de su etiqueta.</string>
     <string name="add_own_ration">Añadir mi ración al diario</string>
     <string name="ration_recorded">Tu ración ya está en el diario.</string>
     <string name="empty_pantry">Aquí verás lo que tienes en casa. Añade lo primero.</string>

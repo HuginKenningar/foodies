@@ -9,7 +9,9 @@ import androidx.room3.Upsert
 import foodies.domain.household.DeviceId
 import foodies.domain.household.Household
 import foodies.domain.household.HouseholdChanges
+import foodies.domain.household.MealMoment
 import foodies.domain.household.MemberId
+import foodies.domain.household.PlannedMeal
 import foodies.domain.household.Versioned
 import kotlinx.coroutines.flow.Flow
 
@@ -45,8 +47,17 @@ interface HouseholdDao {
     @Upsert
     suspend fun saveAttendance(attendance: List<AttendanceEntity>)
 
+    @Query("SELECT * FROM planned_meal WHERE epochDay = :epochDay AND meal = :meal")
+    suspend fun plan(epochDay: Long, meal: String): PlannedMealEntity?
+
     @Upsert
     suspend fun savePlan(plan: PlannedMealEntity)
+
+    @Transaction
+    suspend fun changePlan(moment: MealMoment, transform: (PlannedMeal) -> PlannedMeal) {
+        val saved = plan(moment.date.toEpochDay(), moment.meal.name)
+        savePlan(transform(saved?.toPlan() ?: PlannedMeal(moment)).toEntity())
+    }
 
     @Transaction
     suspend fun change(transform: (Household) -> Household) {

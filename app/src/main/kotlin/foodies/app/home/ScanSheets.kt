@@ -51,6 +51,7 @@ private fun ColumnScope.Reading(step: ScanStep.Reading, viewModel: ScanViewModel
         texts = CameraTexts(stringResource(R.string.use_camera), stringResource(R.string.camera_denied_product)),
         onCode = viewModel::read,
     )
+    Note(stringResource(R.string.scan_hint))
     FoodiesTextField(
         value = step.text,
         onValueChange = viewModel::changeText,

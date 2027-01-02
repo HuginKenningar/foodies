@@ -25,6 +25,15 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 private const val FIRST_VERSION_WITH_PLANS = 5
+private const val LAST_VERSION_WITH_LOCAL_IDS = 8
+private val homeRows = listOf(
+    "INSERT INTO pantry_item (id, foodId, amountMg, place) VALUES (1, 'rice', 1, 'PANTRY')",
+    "INSERT INTO pantry_deduction (epochDay, meal, itemId, foodId, amountMg, place) VALUES (1, 'LUNCH', 1, 'rice', 1, 'PANTRY')",
+    "INSERT INTO supply (id, name, section, stock) VALUES (1, 'Lejía', 'CLEANING', 'LOW'), (2, 'lejia', 'CLEANING', 'OUT')",
+    "INSERT INTO shopping_note (id, name) VALUES (1, 'Leche'), (2, 'Pan')",
+    "INSERT INTO shopping_purchase (id, name, foodId, pantryItemId) VALUES (1, 'Arroz', 'rice', 1)",
+    "INSERT INTO shopping_purchase (id, name, supplyId, previousStock) VALUES (2, 'Lejía', 2, 'LOW')",
+)
 
 @RunWith(RobolectricTestRunner::class)
 class MigrationTest {
@@ -46,8 +55,22 @@ class MigrationTest {
                 val plan = PlannedMeal(MealMoment(LocalDate.ofEpochDay(1), HomeMeal.LUNCH), listOf(PlannedDish(MenuId("rice"))), guests = 3)
                 assertEquals(listOf(plan), RoomHouseholdRepository(database.householdDao()).plans.first(), schema.name)
             }
+            if (schema.version == LAST_VERSION_WITH_LOCAL_IDS) checkSharedIds(database)
             database.close()
         }
+    }
+
+    private suspend fun checkSharedIds(database: FoodiesDatabase) {
+        val dao = database.sharedDao()
+        val item = dao.pantry().single()
+        assertEquals(listOf(item.id), dao.deductions().map { it.itemId })
+        assertEquals(listOf("Leche", "Pan"), dao.notes().sortedBy { it.id }.map { it.name })
+        val soap = dao.supplies().single()
+        assertEquals(supplyIdOf("lejia"), soap.id)
+        val (food, supply) = dao.purchases().sortedBy { it.id }
+        assertEquals(item.id, food.pantryItemId)
+        assertEquals(soap.id, supply.supplyId)
+        assertTrue(listOf(item.id, food.id).all { it > 1L shl 40 })
     }
 
     private fun createOldDatabase(file: File, schema: File) {
@@ -64,6 +87,7 @@ class MigrationTest {
             if (schema.version >= FIRST_VERSION_WITH_PLANS) {
                 connection.execSQL("INSERT INTO planned_meal (epochDay, meal, menuId, guests, isCooked) VALUES (1, 'LUNCH', 'rice', 3, 0)")
             }
+            if (schema.version == LAST_VERSION_WITH_LOCAL_IDS) homeRows.forEach { connection.execSQL(it) }
         }
     }
 

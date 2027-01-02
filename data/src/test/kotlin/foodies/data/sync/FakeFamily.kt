@@ -6,8 +6,13 @@ import foodies.domain.household.FamilyLink
 import foodies.domain.household.FamilyLinkRepository
 import foodies.domain.household.Household
 import foodies.domain.household.HouseholdRepository
+import foodies.domain.household.MealMoment
 import foodies.domain.household.MemberId
 import foodies.domain.household.PlannedMeal
+import foodies.domain.household.SharedChanges
+import foodies.domain.household.SharedKey
+import foodies.domain.household.SharedRecords
+import foodies.domain.household.SharedRepository
 import foodies.domain.household.SyncPeer
 import java.net.InetAddress
 import java.net.InetSocketAddress
@@ -62,11 +67,22 @@ class FakeHome(name: String) : HouseholdRepository {
 
     override suspend fun change(transform: (Household) -> Household) = household.update(transform)
 
-    override suspend fun save(plan: PlannedMeal) = Unit
+    override suspend fun changePlan(moment: MealMoment, transform: (PlannedMeal) -> PlannedMeal) = Unit
+}
+
+class FakeShared(name: String) : SharedRepository {
+    override val records = MutableStateFlow(SharedRecords(DeviceId(name)))
+
+    override fun readable(changes: SharedChanges) = changes.filterKeys { it.kind != "future" }
+
+    override suspend fun merge(changes: SharedChanges) = records.update { it.merge(readable(changes)) }
+
+    fun put(vararg contents: Pair<SharedKey, String>) = records.update { it.updatedTo(it.contents + contents) }
 }
 
 class Phone(val name: String, code: FamilyCode?, finder: PeerFinder) {
     val home = FakeHome(name)
     val family = FakeFamilyLink(code)
-    val sync = WifiFamilySync(family, home, finder, retryEvery = 100.milliseconds)
+    val shared = FakeShared(name)
+    val sync = WifiFamilySync(family, home, shared, finder, retryEvery = 100.milliseconds)
 }

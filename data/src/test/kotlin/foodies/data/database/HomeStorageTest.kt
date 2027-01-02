@@ -8,6 +8,7 @@ import foodies.domain.food.FoodId
 import foodies.domain.food.FoodOrigin
 import foodies.domain.food.MeasureUnit
 import foodies.domain.food.Nutrition
+import foodies.domain.food.Portions
 import foodies.domain.food.StoragePlace
 import foodies.domain.household.DeviceId
 import foodies.domain.household.HomeMeal
@@ -26,6 +27,7 @@ import foodies.domain.menu.MenuIngredient
 import foodies.domain.pantry.NEW_ITEM_ID
 import foodies.domain.pantry.PantryItem
 import foodies.domain.product.Barcode
+import foodies.domain.product.FoodLabel
 import foodies.domain.product.KnownProduct
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -55,6 +57,7 @@ class HomeStorageTest {
         FoodId("rice"), "Arroz", FoodCategory.GRAIN, MeasureUnit.GRAM, StoragePlace.PANTRY, FoodOrigin.PLANT,
         Nutrition(350.0, 7.0, 78.0, 1.0, 1.0), price = null, piece = null, source = null,
     )
+    private val label = FoodLabel("Arroz redondo", Nutrition(345.0, 6.5, 77.0, 0.8, 1.2))
     private val dish = Menu(
         MenuId("rice"), "Arroz", setOf(MealSlot.LUNCH), 20,
         listOf(MenuIngredient(rice, Amount.ofGrams(90.0))), emptyList(), isCustom = true,
@@ -68,8 +71,8 @@ class HomeStorageTest {
         foods.saveCustom(rice)
         assertNull(products.find(barcode))
         products.remember(barcode, KnownProduct(rice, Amount.ofGrams(1000.0)))
-        products.remember(barcode, KnownProduct(rice, Amount.ofGrams(500.0)))
-        assertEquals(KnownProduct(rice, Amount.ofGrams(500.0)), products.find(barcode))
+        products.remember(barcode, KnownProduct(rice, Amount.ofGrams(500.0), label))
+        assertEquals(KnownProduct(rice, Amount.ofGrams(500.0), label), products.find(barcode))
         foods.deleteCustom(rice.id)
         assertNull(products.find(barcode))
     }
@@ -101,26 +104,28 @@ class HomeStorageTest {
     }
 
     @Test
-    fun `AC-59-3 AC-59-4 stores the dishes of a meal and who eats them`() = databaseTest {
+    fun `AC-59-3 AC-59-4 AC-61-1 stores the dishes of a meal and who eats them`() = databaseTest {
         val plan = PlannedMeal(
             moment = lunch,
             dishes = listOf(PlannedDish(MenuId("rice")), PlannedDish(MenuId("fish"), guests = 1), PlannedDish(MenuId("soup"))),
             guests = 2,
             choices = mapOf(ana.id to MenuId("soup"), leo.id to MenuId("fish")),
+            sizes = mapOf(ana.id to Portions.of(0.75)),
+            guestSizes = mapOf(MenuId("rice") to Portions.of(1.5)),
         )
-        household.save(PlannedMeal(lunch))
-        household.save(PlannedMeal(lunch.copy(meal = HomeMeal.DINNER)))
-        household.save(plan)
+        household.changePlan(lunch) { it }
+        household.changePlan(lunch.copy(meal = HomeMeal.DINNER)) { it }
+        household.changePlan(lunch) { plan }
         assertEquals(setOf(plan, PlannedMeal(lunch.copy(meal = HomeMeal.DINNER))), household.plans.first().toSet())
     }
 
     @Test
-    fun `AC-35-1 stores the pantry and protects its foods`() = databaseTest {
+    fun `AC-35-1 AC-53-9 stores the pantry and protects its foods`() = databaseTest {
         store(grams = 500.0, expiresOn = monday)
         val item = items().single()
         assertEquals(PantryItem(item.id, rice, Amount.ofGrams(500.0), StoragePlace.PANTRY, monday), item)
-        pantry.save(item.copy(amount = Amount.ofGrams(20.0), place = StoragePlace.FREEZER))
-        assertEquals(StoragePlace.FREEZER, items().single().place)
+        pantry.save(item.copy(amount = Amount.ofGrams(20.0), place = StoragePlace.FREEZER, label = label))
+        assertEquals(StoragePlace.FREEZER to label, items().single().run { place to this.label })
         assertFalse(foods.deleteCustom(rice.id))
         pantry.delete(item.id)
         assertTrue(foods.deleteCustom(rice.id))

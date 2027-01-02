@@ -1,7 +1,10 @@
 package foodies.presentation.home
 
 import foodies.domain.food.Amount
+import foodies.domain.food.FoodField
+import foodies.domain.food.Nutrition
 import foodies.domain.product.Barcode
+import foodies.domain.product.FoodLabel
 import foodies.domain.product.KnownProduct
 import foodies.domain.product.ProductLabel
 import foodies.domain.product.ProductLookup
@@ -25,6 +28,7 @@ class ScanViewModelTest : ViewModelTest() {
     private val barcode = checkNotNull(Barcode.parse(CODE))
     private val products = FakeProductRepository()
     private val label = ProductLabel("Arroz Sample", pack = Amount.ofGrams(1000.0))
+    private val eggLabel = FoodLabel("Huevos", egg.nutrition)
     private val catalog = FakeProductCatalog(ProductLookup.Found(label))
     private val viewModel = ScanViewModel(products, catalog, FakeFoodRepository(rice, egg))
     private val step get() = viewModel.step.value
@@ -48,9 +52,9 @@ class ScanViewModelTest : ViewModelTest() {
 
     @Test
     fun `AC-53-2 opens a known product without asking the internet`() {
-        products.known[barcode] = KnownProduct(egg, Amount.ofGrams(360.0))
+        products.known[barcode] = KnownProduct(egg, Amount.ofGrams(360.0), eggLabel)
         scan()
-        assertEquals(ScanStep.Ready(PantryItemEditor(egg, amount = "360", barcode = barcode)), step)
+        assertEquals(ScanStep.Ready(PantryItemEditor(egg, amount = "360", barcode = barcode, label = eggLabel)), step)
         assertTrue(catalog.asked.isEmpty())
         viewModel.correct(barcode)
         assertIs<ScanStep.Choosing>(step)
@@ -114,5 +118,30 @@ class ScanViewModelTest : ViewModelTest() {
         viewModel.close()
         gate.complete(Unit)
         assertNull(step)
+    }
+
+    @Test
+    fun `AC-53-9 keeps the nutrition of the label`() {
+        val stock = food("stock", "Caldo").copy(source = "table")
+        val nutrients = listOf(FoodField.KCAL, FoodField.PROTEIN, FoodField.CARBS, FoodField.FAT).associateWith { 1.0 }
+        val facts = FoodLabel(label.name, Nutrition(1.0, 1.0, 1.0, 1.0, 0.0))
+        catalog.answer = ProductLookup.Found(label.copy(nutrients = nutrients))
+        val ready = ScanStep.Ready(PantryItemEditor(stock, amount = "1000", barcode = barcode, label = facts))
+        scan()
+        viewModel.choose(stock)
+        assertEquals(ready, step)
+        products.known[barcode] = KnownProduct(stock, Amount.ofGrams(1000.0))
+        scan()
+        assertEquals(ready, step)
+        catalog.answer = ProductLookup.Unavailable
+        scan()
+        assertEquals(ready.copy(ready.editor.copy(label = null)), step)
+        products.known[barcode] = KnownProduct(stock, Amount.ofGrams(1000.0), facts)
+        scan()
+        assertEquals(ready, step)
+        products.known[barcode] = KnownProduct(stock.copy(source = null), Amount.ofGrams(1000.0))
+        scan()
+        assertNull(assertIs<ScanStep.Ready>(step).editor.label)
+        assertEquals(3, catalog.asked.size)
     }
 }

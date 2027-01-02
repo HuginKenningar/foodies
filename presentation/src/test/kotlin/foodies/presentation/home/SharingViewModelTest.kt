@@ -2,6 +2,8 @@ package foodies.presentation.home
 
 import foodies.domain.household.DeviceId
 import foodies.domain.household.FamilyCode
+import foodies.domain.household.Member
+import foodies.domain.household.MemberId
 import foodies.domain.household.SyncPeer
 import foodies.domain.household.SyncStatus
 import foodies.presentation.FakeFamilyLinkRepository
@@ -22,19 +24,20 @@ import kotlin.test.assertTrue
 class SharingViewModelTest : ViewModelTest() {
     private val family = FakeFamilyLinkRepository()
     private val sync = FakeFamilySync()
-    private val viewModel = SharingViewModel(family, FakeHouseholdRepository(ana, leo), sync)
+    private val household = FakeHouseholdRepository(ana, leo)
+    private val viewModel = SharingViewModel(family, household, sync) { "new" }
     private val state get() = viewModel.state.value
 
     @Test
     fun `AC-52-1 AC-52-4 creates a family and asks who uses the phone`() = observing(viewModel.state) {
-        assertFalse(state.asksIdentity)
+        assertFalse(state.asksName)
         viewModel.create()
         val first = assertNotNull(state.code)
-        assertTrue(state.asksIdentity)
+        assertTrue(state.asksName)
         assertEquals(listOf(ana, leo), state.members)
         viewModel.identify(ana)
         assertEquals(ana, state.me)
-        assertFalse(state.asksIdentity)
+        assertFalse(state.asksName)
         viewModel.create()
         assertNotEquals(first, state.code)
         viewModel.leave()
@@ -60,7 +63,34 @@ class SharingViewModelTest : ViewModelTest() {
         family.record(SyncPeer(DeviceId("one"), leo.id, Instant.EPOCH))
         family.record(SyncPeer(DeviceId("two"), null, Instant.EPOCH))
         sync.status.value = SyncStatus.CONNECTED
-        assertEquals(listOf(PeerRow("Leo", Instant.EPOCH), PeerRow(null, Instant.EPOCH)), state.peers)
+        sync.connected.value = setOf(DeviceId("one"))
+        assertEquals(listOf(PeerRow("Leo", Instant.EPOCH, isConnected = true), PeerRow(null, Instant.EPOCH, isConnected = false)), state.peers)
         assertEquals(SyncStatus.CONNECTED, state.status)
+    }
+
+    @Test
+    fun `AC-52-1 AC-52-8 writes a new name or finds the same person`() = observing(viewModel.state) {
+        viewModel.create()
+        viewModel.changeName(" ")
+        viewModel.saveName()
+        assertNull(state.me)
+        viewModel.changeName(" LEO ")
+        viewModel.saveName()
+        assertEquals(leo, state.me)
+        viewModel.changeName("Eva ")
+        viewModel.saveName()
+        assertEquals(Member(MemberId("new"), "Eva"), state.me)
+        assertEquals(listOf("Ana", "Eva", "Leo"), state.members.map { it.name })
+    }
+
+    @Test
+    fun `AC-52-7 insists on the name while it is missing`() = observing(viewModel.state) {
+        family.useCode(FamilyCode.random())
+        assertTrue(state.asksName)
+        viewModel.postponeName()
+        assertFalse(state.asksName)
+        assertTrue(state.lacksName)
+        viewModel.askName()
+        assertTrue(state.asksName)
     }
 }

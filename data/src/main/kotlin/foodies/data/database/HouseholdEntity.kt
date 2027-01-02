@@ -16,11 +16,13 @@ import foodies.domain.household.Versioned
 import foodies.domain.menu.Diet
 import java.time.DayOfWeek
 import java.time.LocalDate
+import kotlinx.serialization.Serializable
 
 private const val SEPARATOR = ","
 
 data class VersionColumns(val counter: Long, val device: String)
 
+@Serializable
 data class MomentColumns(val epochDay: Long, val meal: String)
 
 @Entity(tableName = "member")
@@ -41,6 +43,7 @@ data class AttendanceEntity(
 )
 
 @Entity(tableName = "planned_meal", primaryKeys = ["epochDay", "meal"])
+@Serializable
 data class PlannedMealEntity(
     @Embedded val moment: MomentColumns,
     val menuId: String?,
@@ -48,6 +51,8 @@ data class PlannedMealEntity(
     val isCooked: Boolean,
     @ColumnInfo(defaultValue = "") val otherDishes: String,
     @ColumnInfo(defaultValue = "") val choices: String,
+    @ColumnInfo(defaultValue = "") val sizes: String,
+    @ColumnInfo(defaultValue = "") val guestSizes: String,
 )
 
 @Entity(tableName = "family_group")

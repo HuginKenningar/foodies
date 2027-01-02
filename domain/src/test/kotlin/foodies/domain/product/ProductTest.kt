@@ -4,7 +4,9 @@ import foodies.domain.food.Amount
 import foodies.domain.food.Food
 import foodies.domain.food.FoodField
 import foodies.domain.food.MeasureUnit
+import foodies.domain.food.Nutrition
 import foodies.domain.food.sampleFood
+import foodies.domain.pantry.PantryItem
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -63,5 +65,22 @@ class ProductTest {
         assertEquals(listOf("Nata", "Nata agria", "Nata cocinar"), suggested("Nata", "Nata cocinar", "Nata agria", "Nata"))
         assertEquals(emptyList(), suggested("", "Arroz", "de"))
         assertEquals(emptyList(), suggested("Integral", "Arroz integral"))
+    }
+
+    @Test
+    fun `AC-53-9 keeps the nutrition of a complete label`() {
+        val food = sampleFood("stock").copy(source = "table")
+        val nutrients = mapOf(FoodField.KCAL to 5.0, FoodField.PROTEIN to 0.3, FoodField.CARBS to 0.5, FoodField.FAT to 0.2)
+        val label = ProductLabel("Caldo", unit = food.unit, nutrients = nutrients)
+        val facts = FoodLabel("Caldo", Nutrition(5.0, 0.3, 0.5, 0.2, 0.0))
+        assertEquals(facts, label.factsFor(food))
+        assertNull(label.factsFor(food.copy(source = null)))
+        assertNull(label.factsFor(food.copy(unit = MeasureUnit.entries.first { it != food.unit })))
+        assertNull(label.copy(nutrients = nutrients - FoodField.FAT).factsFor(food))
+        assertNull(label.copy(nutrients = nutrients + (FoodField.FAT to 500.0)).factsFor(food))
+        assertNull(label.copy(nutrients = nutrients + (FoodField.FAT to 99.9)).factsFor(food))
+        val item = PantryItem(1, food, Amount.ofGrams(1000.0))
+        assertEquals(food.nutrition, item.nutrition)
+        assertEquals(facts.nutrition, item.copy(label = facts).nutrition)
     }
 }

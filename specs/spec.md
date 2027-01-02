@@ -1,7 +1,7 @@
 # Foodies: especificación
 
 - **Estado:** APROBADO por Hugin el 2027-01-01
-- **Versión:** v0.6
+- **Versión:** v0.7
 - **Fecha:** 2027-01-02
 - **Prefijo:** `FOOD`
 
@@ -259,15 +259,18 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 
 **FOOD-R-35.** El sistema DEBERÁ permitir anotar qué alimentos hay, en qué cantidad, dónde (nevera, congelador o despensa) y su caducidad opcional.
 - **AC-35.1** CUANDO un alimento caduque en 3 días o menos, el sistema DEBERÁ mostrarlo primero y avisar con texto.
+- **AC-35.2** MIENTRAS se use la dieta, el sistema DEBERÁ mostrar en la ficha de cada alimento de la despensa sus calorías y macros por 100 g o 100 ml, y las de la cantidad guardada.
 
 **FOOD-R-53.** El sistema DEBERÁ permitir añadir productos a la despensa leyendo su código de barras con la cámara.
 - **AC-53.1** CUANDO se lea un código que el móvil no conoce, el sistema DEBERÁ buscarlo en Open Food Facts y proponer a qué alimento de la aplicación corresponde y la cantidad del envase, para confirmar antes de guardar.
-- **AC-53.2** CUANDO se lea un código ya guardado, el sistema DEBERÁ proponer el mismo alimento y cantidad sin usar internet.
+- **AC-53.2** CUANDO se lea un código ya guardado, el sistema DEBERÁ proponer el mismo alimento y cantidad sin usar internet. Solo vuelve a consultarlo si faltan los datos de la etiqueta, y si no hay respuesta sigue igual.
 - **AC-53.3** SI no hay conexión o el producto no aparece, ENTONCES el sistema DEBERÁ explicarlo, permitir elegir el alimento a mano y recordarlo para ese código.
 - **AC-53.4** CUANDO el producto no corresponda a ningún alimento de la aplicación, el sistema DEBERÁ permitir crearlo con los datos de su etiqueta ya rellenos.
 - **AC-53.5** El sistema DEBERÁ enviar a Open Food Facts solo el código de barras, y solo al leerlo, y decirlo en la pantalla.
 - **AC-53.6** SI no se da permiso de cámara, ENTONCES el sistema DEBERÁ permitir escribir el número del código.
 - **AC-53.7** SI el número leído o escrito no es un código válido, ENTONCES el sistema NO DEBERÁ buscarlo.
+- **AC-53.9** CUANDO la etiqueta del producto leído tenga calorías y macros, el sistema DEBERÁ guardarlas con él en la despensa y mostrarlas en lugar de las del alimento genérico, diciendo de dónde salen. El producto sigue contando como ese alimento en los menús y en la compra.
+- **AC-53.10** El sistema DEBERÁ enfocar el código de forma continua, ampliar la imagen para leerlo desde una distancia que la cámara pueda enfocar, y explicar cómo colocarlo.
 - **AC-53.8** El sistema DEBERÁ citar Open Food Facts, con enlace y licencia, junto a sus datos.
 
 **FOOD-R-36.** El sistema DEBERÁ mostrar qué menús se pueden cocinar con lo que hay y cuáles casi, con lo que les falta.
@@ -317,17 +320,36 @@ Los requisitos (`R`) y los criterios de aceptación (`AC`) están escritos en EA
 - **AC-59.6** CUANDO se quite un plato, el sistema DEBERÁ repartir a quienes lo comían entre los que queden.
 - **AC-59.7** CUANDO la comida esté cocinada, el sistema DEBERÁ ofrecer la ración propia de cualquiera de sus platos.
 
+**FOOD-R-61.** El sistema DEBERÁ permitir elegir el tamaño de la ración de cada persona en cada comida de la semana.
+- **AC-61.1** El sistema DEBERÁ ofrecer tamaños entre media ración y dos raciones, de cuarto en cuarto, con una ración al principio, y mostrar las calorías de cada una MIENTRAS se use la dieta.
+- **AC-61.2** CUANDO una persona tome 1,5 raciones y otra 0,75, el sistema DEBERÁ calcular el plato para 2,25 raciones al cocinar, al descontar la despensa, en lo que falta y en la compra.
+- **AC-61.3** El sistema DEBERÁ permitir un mismo tamaño para todos los invitados de un plato.
+- **AC-61.4** CUANDO se añada la ración propia al diario, el sistema DEBERÁ usar el tamaño de la persona que usa el móvil.
+- **AC-61.5** El sistema NO DEBERÁ enviar a otros móviles el motivo del tamaño ni el objetivo de nadie.
+
 **FOOD-R-41.** MIENTRAS dos móviles de la misma familia estén en el mismo wifi con la aplicación abierta, el sistema DEBERÁ compartir entre ellos quién come en casa, sin servidor ni cuentas.
 - **AC-41.1** CUANDO Ana cambie en su móvil la comida del martes a «No», el sistema DEBERÁ mostrarlo en el móvil de quien cocina en menos de 10 segundos.
 - **AC-41.2** CUANDO se haga un cambio sin el otro móvil cerca, el sistema DEBERÁ guardarlo y enviarlo en la siguiente coincidencia.
 - **AC-41.3** SI dos móviles cambian la misma comida de la misma persona, ENTONCES el sistema DEBERÁ dejar en ambos el cambio más reciente.
 - **AC-41.4** CUANDO un móvil reciba cambios de una tercera persona, el sistema DEBERÁ pasarlos también a los demás móviles de la familia.
-- **AC-41.5** El sistema DEBERÁ compartir solo identificadores aleatorios, nombres, dietas, costumbre semanal, fechas, comida o cena y sí o no.
-- **AC-41.6** El sistema DEBERÁ mostrar cuándo fue la última sincronización con cada persona.
+- **AC-41.5** El sistema DEBERÁ compartir solo identificadores aleatorios, nombres, dietas, costumbre semanal, quién come en casa y lo indicado en `FOOD-R-60`. NO DEBERÁ compartir el peso, el diario, el ejercicio, el perfil ni el objetivo.
+- **AC-41.6** El sistema DEBERÁ mostrar qué personas están conectadas ahora y cuándo fue la última sincronización con cada una.
 - **AC-41.7** SI no se concede el permiso de red local o el wifi impide la conexión, ENTONCES el sistema DEBERÁ explicarlo y permitir marcar la asistencia de todos a mano.
 
+**FOOD-R-60.** MIENTRAS dos móviles sean de la misma familia, el sistema DEBERÁ compartir entre ellos la despensa de alimentos, los productos de casa, la lista de la compra y los platos de la semana, por el mismo medio que `FOOD-R-41`.
+- **AC-60.1** CUANDO se añada, cambie o borre algo de lo compartido en un móvil, el sistema DEBERÁ reflejarlo en los demás.
+- **AC-60.2** CUANDO se unan dos móviles que ya tienen cosas en la despensa o en la lista, el sistema DEBERÁ conservar las de los dos.
+- **AC-60.3** SI los dos tienen un producto de casa con el mismo nombre, ENTONCES el sistema DEBERÁ mostrarlo una sola vez.
+- **AC-60.4** CUANDO algo compartido use un alimento o un menú propio, el sistema DEBERÁ enviarlo también, para que se vea completo en el otro móvil.
+- **AC-60.5** SI dos móviles cambian lo mismo sin estar conectados, ENTONCES el sistema DEBERÁ dejar en ambos el mismo cambio, el más reciente.
+- **AC-60.6** CUANDO se cocine una comida en un móvil, el sistema DEBERÁ descontar la despensa una sola vez y permitir deshacerlo desde cualquiera.
+- **AC-60.7** SI el otro móvil tiene una versión anterior de la aplicación, ENTONCES el sistema DEBERÁ seguir compartiendo quién come en casa, y enviar el resto cuando se actualice.
+
 **FOOD-R-52.** El sistema DEBERÁ permitir crear una familia y unir otros móviles con un código, mostrado también como QR.
-- **AC-52.1** CUANDO se una un móvil, el sistema DEBERÁ preguntar qué miembro es o permitir añadirlo.
+- **AC-52.1** CUANDO se cree una familia o se una un móvil, el sistema DEBERÁ preguntar el nombre de quien lo usa, dejando elegir a alguien ya apuntado o escribir uno nuevo.
+- **AC-52.7** MIENTRAS un móvil esté unido sin nombre, también tras actualizar la aplicación, el sistema DEBERÁ pedirlo al abrir «Casa».
+- **AC-52.8** SI se escribe el nombre de alguien ya apuntado, ENTONCES el sistema DEBERÁ usar a esa persona sin duplicarla.
+- **AC-52.9** El sistema DEBERÁ mostrar en «Familia» el nombre de la persona de cada móvil conectado, y en «Semana» un botón en cada comida de hoy en adelante para que quien usa el móvil marque si come en casa.
 - **AC-52.2** SI un móvil no tiene el código de la familia, ENTONCES el sistema NO DEBERÁ enviarle ni aceptarle ningún dato, aunque esté en el mismo wifi.
 - **AC-52.3** El sistema DEBERÁ cifrar todo lo que envía entre móviles.
 - **AC-52.4** CUANDO se cambie el código, el sistema DEBERÁ dejar de sincronizar con los móviles que tengan el anterior.
@@ -401,6 +423,7 @@ Cada recorrido tendrá al menos una prueba de integración de principio a fin.
 | `FOOD-S-10` | Exportar, borrar todo, restaurar y actualizar | R-43 a R-46 |
 | `FOOD-S-11` | Anotar que falta un producto de casa, completar la lista de la compra, tachar y verlo en la despensa | R-38, R-56, R-57 |
 | `FOOD-S-12` | Preparar dos platos para la misma comida, repartir a las personas, cocinar y descontar | R-37, R-38, R-40, R-59 |
+| `FOOD-S-13` | Unir dos móviles con su despensa, poner nombre, y ver en uno lo que se añade y cocina en el otro | R-41, R-52, R-60, R-61 |
 
 ## 7. Restricciones del proyecto
 
@@ -443,3 +466,4 @@ Cada recorrido tendrá al menos una prueba de integración de principio a fin.
 | v0.4 | 2027-01-02 | Menús bajos en FODMAP y para déficit, pedidos por Hugin: se añaden R-54 y R-55 y cambian R-30 y R-33 |
 | v0.5 | 2027-01-02 | Lista de la compra y productos de droguería y perfumería, pedidos por Hugin: se añaden R-56, R-57 y S-11, y cambia el alcance. Tras su primera prueba en un móvil, AC-40.4 (semanas de lunes a domingo) y AC-49.4 (margen bajo las pestañas) |
 | v0.6 | 2027-01-02 | Menús para superávit y varios platos en la misma comida, pedidos por Hugin: se añaden R-58, R-59 y S-12, y cambian R-30 y R-33. Proteína en polvo en el catálogo: AC-27.3 |
+| v0.7 | 2027-01-02 | Tras la prueba de Hugin con dos móviles: nombre obligatorio al unirse (R-52), despensa, compra y platos compartidos (R-60, cambia AC-41.5), tamaño de ración (R-61), calorías en la despensa (AC-35.2, AC-53.9) y enfoque del escáner (AC-53.10) |

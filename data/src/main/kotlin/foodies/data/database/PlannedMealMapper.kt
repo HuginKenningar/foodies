@@ -1,5 +1,6 @@
 package foodies.data.database
 
+import foodies.domain.food.Portions
 import foodies.domain.household.MemberId
 import foodies.domain.household.PlannedDish
 import foodies.domain.household.PlannedMeal
@@ -15,6 +16,8 @@ internal fun PlannedMeal.toEntity() = PlannedMealEntity(
     isCooked = isCooked,
     otherDishes = dishes.drop(1).map { it.menuId.value to it.guests.toString() }.toText(),
     choices = choices.map { (member, menu) -> member.value to menu.value }.toText(),
+    sizes = sizes.map { (member, size) -> member.value to size.thousandths.toString() }.toText(),
+    guestSizes = guestSizes.map { (menu, size) -> menu.value to size.thousandths.toString() }.toText(),
 )
 
 internal fun PlannedMealEntity.toPlan() = PlannedMeal(
@@ -24,6 +27,8 @@ internal fun PlannedMealEntity.toPlan() = PlannedMeal(
     guests = guests,
     isCooked = isCooked,
     choices = choices.toPairs().associate { (member, menu) -> MemberId(member) to MenuId(menu) },
+    sizes = sizes.toPairs().associate { (member, size) -> MemberId(member) to Portions(size.toLong()) },
+    guestSizes = guestSizes.toPairs().associate { (menu, size) -> MenuId(menu) to Portions(size.toLong()) },
 )
 
 private fun List<Pair<String, String>>.toText() = joinToString(PAIRS) { (key, value) -> key + VALUE + value }

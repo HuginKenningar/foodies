@@ -2,9 +2,9 @@ package foodies.data.sync
 
 import foodies.domain.household.DeviceId
 import foodies.domain.household.FamilyCode
+import foodies.domain.household.FamilyData
+import foodies.domain.household.FamilyKnowledge
 import foodies.domain.household.FamilyLinkRepository
-import foodies.domain.household.Household
-import foodies.domain.household.HouseholdRepository
 import foodies.domain.household.SyncExchange
 import foodies.domain.household.SyncPeer
 import foodies.domain.household.SyncResult
@@ -33,21 +33,26 @@ private const val CONNECT_TIMEOUT_MILLIS = 3_000
 internal class FamilySession(
     private val code: FamilyCode,
     private val family: FamilyLinkRepository,
-    private val household: HouseholdRepository,
+    private val store: FamilyStore,
     private val status: MutableStateFlow<SyncStatus>,
+    private val connected: MutableStateFlow<Set<DeviceId>>,
 ) {
-    private val delivered = mutableMapOf<InetSocketAddress, Map<DeviceId, Long>>()
+    private val delivered = mutableMapOf<InetSocketAddress, FamilyKnowledge>()
+
+    private val devices = mutableMapOf<InetSocketAddress, DeviceId>()
 
     init {
+        connected.value = emptySet()
         status.value = SyncStatus.SEARCHING
     }
 
     suspend fun callPeers(peers: Flow<Set<InetSocketAddress>>, retryEvery: Duration) {
-        combine(peers, household.household, ticks(retryEvery)) { found, home, _ ->
-            found.associateWith { home.known }
+        combine(peers, store.data, ticks(retryEvery)) { found, data, _ ->
+            found.associateWith { data.known }
         }.conflate().collect { current ->
             if (current.isEmpty()) status.value = SyncStatus.SEARCHING
             current.filter { (address, known) -> delivered[address] != known }.keys.forEach { call(it) }
+            connected.value = current.keys.mapNotNull(devices::get).toSet()
         }
     }
 
@@ -68,30 +73,32 @@ internal class FamilySession(
     private suspend fun call(address: InetSocketAddress) = try {
         Socket().use { socket ->
             socket.connect(address, CONNECT_TIMEOUT_MILLIS)
-            val home = household.household.first()
-            val result = exchangeOf(home).call(SocketWire(socket))
-            delivered[address] = if (result == null) home.known else home.merge(result.changes).known
+            val data = store.data.first()
+            val result = exchangeOf(data).call(SocketWire(socket))
+            delivered[address] = if (result == null) data.known else data.merge(store.readable(result.changes)).known
             accept(result)
+            if (result != null) devices[address] = result.device
         }
     } catch (_: IOException) {
+        devices.remove(address)
         status.value = SyncStatus.UNREACHABLE
     }
 
     private suspend fun answer(socket: Socket) = try {
         socket.use {
             if (it.inetAddress.isInLocalNetwork) {
-                accept(exchangeOf(household.household.first()).answer(SocketWire(it)))
+                accept(exchangeOf(store.data.first()).answer(SocketWire(it)))
             }
         }
     } catch (_: IOException) {
         status.value = SyncStatus.UNREACHABLE
     }
 
-    private suspend fun exchangeOf(home: Household) = SyncExchange(code, family.link.first()?.member, home)
+    private suspend fun exchangeOf(data: FamilyData) = SyncExchange(code, family.link.first()?.member, data)
 
     private suspend fun accept(result: SyncResult?) {
         if (result == null) return
-        household.change { it.merge(result.changes) }
+        store.merge(result.changes)
         family.record(SyncPeer(result.device, result.member, Instant.now()))
         status.value = SyncStatus.CONNECTED
     }

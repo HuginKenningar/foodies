@@ -8,6 +8,7 @@ import foodies.domain.food.FoodRepository
 import foodies.domain.food.SearchIndex
 import foodies.domain.food.toText
 import foodies.domain.product.Barcode
+import foodies.domain.product.FoodLabel
 import foodies.domain.product.ProductCatalog
 import foodies.domain.product.ProductLabel
 import foodies.domain.product.ProductLookup
@@ -76,7 +77,9 @@ class ScanViewModel(
 
     fun create() = onChoosing { mutableStep.value = it.copy(isCreating = true) }
 
-    fun choose(food: Food) = onChoosing { prepare(food, it.label?.packFor(food), it.barcode) }
+    fun choose(food: Food) = onChoosing { choosing ->
+        prepare(food, choosing.label?.packFor(food), choosing.barcode, choosing.label?.factsFor(food))
+    }
 
     fun correct(barcode: Barcode) = searchFor { ask(barcode) }
 
@@ -87,7 +90,11 @@ class ScanViewModel(
 
     private fun lookUp(barcode: Barcode) = searchFor {
         val known = products.find(barcode)
-        if (known == null) ask(barcode) else prepare(known.food, known.pack, barcode)
+        if (known == null) {
+            ask(barcode)
+        } else {
+            prepare(known.food, known.pack, barcode, known.label ?: askLabel(known.food, barcode))
+        }
     }
 
     private fun searchFor(search: suspend () -> Unit) {
@@ -101,13 +108,18 @@ class ScanViewModel(
         mutableStep.value = choosing.copy(foods = matches("", choosing.label))
     }
 
+    private suspend fun askLabel(food: Food, barcode: Barcode): FoodLabel? {
+        val answer = if (food.isCustom) ProductLookup.Missing else catalog.find(barcode)
+        return if (answer is ProductLookup.Found) answer.label.factsFor(food) else null
+    }
+
     private suspend fun matches(query: String, label: ProductLabel?): List<Food> {
         val all = foods.foods.first()
         return if (query.isBlank()) suggestFoods(label?.name.orEmpty(), all) else SearchIndex(all, Food::name).find(query)
     }
 
-    private fun prepare(food: Food, pack: Amount?, barcode: Barcode) {
-        val editor = PantryItemEditor(food, amount = pack?.toText().orEmpty(), barcode = barcode)
+    private fun prepare(food: Food, pack: Amount?, barcode: Barcode, label: FoodLabel?) {
+        val editor = PantryItemEditor(food, amount = pack?.toText().orEmpty(), barcode = barcode, label = label)
         mutableStep.value = ScanStep.Ready(editor)
     }
 

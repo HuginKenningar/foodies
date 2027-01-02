@@ -1,12 +1,22 @@
 package foodies.domain.household
 
+import foodies.domain.food.Portions
 import foodies.domain.menu.Menu
 import foodies.domain.menu.MenuId
 import foodies.domain.menu.MenuIngredient
 
 data class Attendance(val member: Member, val isHome: Boolean)
 
-data class DishAtHome(val menu: Menu, val eaters: List<Member>, val guests: Int, val servings: Int) {
+data class Serving(val size: Portions, val menu: Menu) {
+    val kcal: Int get() = menu.nutrition.forPortions(size).wholeKcal
+}
+
+data class DishAtHome(
+    val menu: Menu,
+    val eaters: List<Member>,
+    val guests: Int,
+    val servings: Portions,
+) {
     val unsuited: List<Member> get() = eaters.filterNot { it.canEat(menu.diet) }
 }
 
@@ -27,7 +37,11 @@ data class MealAtHome(
 
     val unsuited: List<Member> get() = dishes.flatMap { it.unsuited }
 
-    val ingredients: List<MenuIngredient> get() = dishes.flatMap { it.menu.forServings(it.servings).ingredients }
+    val ingredients: List<MenuIngredient> get() = dishes.flatMap { it.menu.forPortions(it.servings).ingredients }
+
+    fun servingOf(member: Member, dish: DishAtHome) = Serving(plan.sizeOf(member.id), dish.menu)
+
+    fun guestServingOf(dish: DishAtHome) = Serving(plan.guestSizeOf(dish.menu.id), dish.menu)
 
     private fun serve(): List<DishAtHome> {
         val eatersByMenu = eaters.groupBy { menuFor(it)?.id }
@@ -36,7 +50,9 @@ data class MealAtHome(
         return menus.map { menu ->
             val dishEaters = eatersByMenu[menu.id].orEmpty()
             val dishGuests = guestsByMenu.getValue(menu.id)
-            DishAtHome(menu, dishEaters, dishGuests, if (isNobodyHome) 1 else dishEaters.size + dishGuests)
+            val eaten = dishEaters.sumOf { plan.sizeOf(it.id).thousandths } +
+                dishGuests * plan.guestSizeOf(menu.id).thousandths
+            DishAtHome(menu, dishEaters, dishGuests, if (isNobodyHome) Portions.ONE else Portions(eaten))
         }
     }
 

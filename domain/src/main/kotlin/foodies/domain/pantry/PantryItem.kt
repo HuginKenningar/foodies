@@ -2,7 +2,9 @@ package foodies.domain.pantry
 
 import foodies.domain.food.Amount
 import foodies.domain.food.Food
+import foodies.domain.food.Nutrition
 import foodies.domain.food.StoragePlace
+import foodies.domain.product.FoodLabel
 import java.time.LocalDate
 
 const val EXPIRY_WARNING_DAYS = 3L
@@ -14,7 +16,10 @@ data class PantryItem(
     val amount: Amount,
     val place: StoragePlace = food.place,
     val expiresOn: LocalDate? = null,
+    val label: FoodLabel? = null,
 ) {
+    val nutrition: Nutrition get() = if (label == null) food.nutrition else label.nutrition
+
     val isUsedUp: Boolean get() = amount.milligrams == 0L
 
     fun expiresSoon(today: LocalDate): Boolean =

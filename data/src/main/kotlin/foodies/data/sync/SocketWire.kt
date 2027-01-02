@@ -6,7 +6,7 @@ import java.io.DataOutputStream
 import java.io.IOException
 import java.net.Socket
 
-private const val MAX_FRAME_BYTES = 1 shl 20
+private const val MAX_FRAME_BYTES = 1 shl 23
 private const val READ_TIMEOUT_MILLIS = 5_000
 
 internal class SocketWire(socket: Socket) : Wire {

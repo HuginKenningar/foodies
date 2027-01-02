@@ -42,7 +42,7 @@ class ShoppingViewModelTest : ViewModelTest() {
     private val amounts get() = state.list.foods.map { it.food.name to it.amount.toText() }
 
     private suspend fun plan(daysFromToday: Long) =
-        household.save(PlannedMeal(MealMoment(sampleToday.plusDays(daysFromToday), HomeMeal.LUNCH), listOf(PlannedDish(risotto.id))))
+        household.changePlan(MealMoment(sampleToday.plusDays(daysFromToday), HomeMeal.LUNCH)) { it.withDish(risotto.id) }
 
     @Test
     fun `AC-57-1 lists what is missing for the next seven days and the supplies`() = observing(viewModel.state) {

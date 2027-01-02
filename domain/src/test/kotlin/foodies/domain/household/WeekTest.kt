@@ -39,7 +39,7 @@ class WeekTest {
     @Test
     fun `AC-40-2 cooks for three members and two guests`() {
         val meal = mondayLunch(household("one", ana, leo, vegan), planOf(fish, guests = 2))
-        assertEquals(5, meal.dishes.single().servings)
+        assertEquals(5.0, meal.dishes.single().servings.value)
         assertEquals(450.0, meal.ingredients.single().amount.grams)
         assertEquals(planOf(fish, guests = 2), meal.plan)
     }

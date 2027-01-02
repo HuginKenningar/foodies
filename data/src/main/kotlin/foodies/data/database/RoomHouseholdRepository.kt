@@ -2,6 +2,7 @@ package foodies.data.database
 
 import foodies.domain.household.Household
 import foodies.domain.household.HouseholdRepository
+import foodies.domain.household.MealMoment
 import foodies.domain.household.PlannedMeal
 import java.util.UUID
 import kotlinx.coroutines.flow.Flow
@@ -22,7 +23,8 @@ class RoomHouseholdRepository(private val dao: HouseholdDao) : HouseholdReposito
         dao.change(transform)
     }
 
-    override suspend fun save(plan: PlannedMeal) = dao.savePlan(plan.toEntity())
+    override suspend fun changePlan(moment: MealMoment, transform: (PlannedMeal) -> PlannedMeal) =
+        dao.changePlan(moment, transform)
 
     private suspend fun createGroup() = dao.createGroup(FamilyGroupEntity(id = 0, device = UUID.randomUUID().toString()))
 }

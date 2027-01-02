@@ -1,8 +1,10 @@
 package foodies.presentation.home
 
+import foodies.domain.household.Attendance
 import foodies.domain.household.DayAtHome
 import foodies.domain.household.MealAtHome
 import foodies.domain.household.MealMoment
+import foodies.domain.household.MemberId
 import foodies.domain.menu.Menu
 import foodies.domain.menu.MenuFilter
 import foodies.domain.menu.MenuFinder
@@ -22,7 +24,13 @@ data class WeekState(
     val query: String? = null,
     val matches: List<Menu> = emptyList(),
     val rations: Map<MenuId, Ration> = emptyMap(),
-)
+    val me: MemberId? = null,
+) {
+    fun ownAttendance(meal: MealAtHome): Attendance? {
+        val owner = me ?: return null
+        return if (meal.moment.date < today) null else meal.attendance.find { it.member.id == owner }
+    }
+}
 
 internal data class WeekInput(
     val firstDay: LocalDate,

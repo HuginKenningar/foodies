@@ -10,3 +10,9 @@ val leo = Member(MemberId("leo"), "leo")
 
 fun household(device: String = "one", vararg members: Member) =
     members.fold(Household(DeviceId(device))) { household, member -> household.save(member) }
+
+val rice = SharedKey("pantry", "1")
+val soap = SharedKey("supply", "2")
+
+fun familyOf(home: Household, vararg contents: Pair<SharedKey, String>) =
+    FamilyData(home, SharedRecords(home.device).updatedTo(contents.toMap()))
